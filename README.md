@@ -13,6 +13,10 @@
 ╚══════════════════════════════════════════════════════════════════════════════╝
 ```
 
+## **ARCH HYPRLAND**
+
+> Tiling Wayland desktop · Fully explained · Ready to install
+
 <div align="center">
 
 [![WM](https://img.shields.io/badge/WM-Hyprland-🟢-89b4fa?style=for-the-badge&logo=linux&logoColor=white)](https://hyprland.org)
