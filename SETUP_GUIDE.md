@@ -1,95 +1,197 @@
-# Setup Guide — Fresh Arch Linux Install
+# 🚀 Setup Guide — New Machine Installation
 
-## What Each Part Does
+> See README.md → "Install On Any Distro" for the quick version.
+> This file has the complete step-by-step for setting up on a fresh system.
 
-### Core System (must have)
-| Component | What it is | How to get it |
-|-----------|-----------|---------------|
-| **Hyprland** | Window manager (tiling/compositor) | `illogical-impulse-hyprland` meta-package |
-| **Quickshell** | Widget/shell system (panel, notifications) | `quickshell` — part of Illogical-Impulse |
-| **Kitty** | GPU-accelerated terminal | `kitty.conf` + Dank theme files |
-| **SDDM** | Login/display manager | `sddm` package |
-| **Fish shell** | Primary shell with custom functions | `fish` package + our configs |
+---
 
-### Illogical-Impulse Theme Suite (the "implause" you mentioned)
-This is the visual foundation. It's a meta-package collection that installs:
-- Hyprland with pre-configured settings
-- Quickshell (widgets, panels, notifications)
-- Waybar (status bar)
-- Wofi (app launcher)
-- Cava (audio visualizer)
-- Kvantum + GTK theme (appearance)
-- Fonts (Space Grotesk, Readex Pro, Material Symbols)
-- SDDM theme
-- Cursor theme (Bibata Modern)
+## 📋 Before You Start
 
-**Our dotfiles customize these defaults** — they override specific settings (keybinds, mouse, exec-once, etc.) on top of Illogical-Impulse.
+You need:
+- ✅ An Arch-based distro (Arch, EndeavourOS, Manjaro)
+- ✅ Hyprland installed and running
+- ✅ Internet connection
+- ✅ This repo cloned: `git clone https://github.com/jeevannar16-web/arch-hyprland-dotfiles.git`
 
-### Customizations (our files)
-| File | What it changes |
-|------|----------------|
-| `hypr/custom/general.lua` | Mouse speed, accel profile |
-| `hypr/custom/execs.lua` | Auto-start mouse accel script |
-| `hypr/custom/keybinds.lua` | Custom keybinds (wallpaper, calendar) |
-| `hypr/hypridle.conf` | Lock after 5min, display off after 10min |
-| `hypr/hyprlock.conf` | Lock screen appearance |
-| `kitty/*` | Terminal colors, tabs, search |
-| `shell/fish/*` | Fish shell config + opencode helpers |
-| `scripts/*` | Wallpaper randomizer, mouse speed booster |
+---
 
-## Best Approach for a Fresh Install
+## 📦 Step 1: Install Packages
 
-### Option A: Full Illogical-Impulse (recommended — 1 hour)
+### Arch (pacman)
 ```bash
-# 1. Install Arch Linux base
-# 2. Install Illogical-Impulse (brings everything)
-yay -S illogical-impulse-hyprland illogical-impulse-basic \
-       illogical-impulse-fonts-themes illogical-impulse-kde
-
-# 3. Apply our dotfiles
-git clone https://github.com/jeevannar16-web/arch-hyprland-dotfiles ~/dotfiles
-cp -r ~/dotfiles/shell/* ~/.config/
-cp -r ~/dotfiles/hypr/* ~/.config/hypr/
-cp -r ~/dotfiles/kitty/* ~/.config/kitty/
-cp ~/dotfiles/misc/gitconfig ~/.gitconfig
-
-# 4. Install our extras
-sudo pacman -S opencode python-evdev
-pip3 install --user --break-system-packages evdev
-cp ~/dotfiles/opencode/* ~/.config/opencode/
-cp ~/dotfiles/scripts/* ~/.local/bin/
+sudo pacman -S --needed - < ~/dotfiles/packages/official-packages.txt
 ```
 
-### Option B: Minimal (just the dotfiles, no bloat — 15 min)
+### AUR (yay)
 ```bash
-# 1. Install Arch + Hyprland + Fish
-sudo pacman -S hyprland kitty fish git
-
-# 2. Copy only the configs you want
-git clone https://github.com/jeevannar16-web/arch-hyprland-dotfiles ~/dotfiles
-cp ~/dotfiles/shell/fish/config.fish ~/.config/fish/
-cp ~/dotfiles/kitty/kitty.conf ~/.config/kitty/
-# ... pick what you need
-
-# 3. Skip Illogical-Impulse parts (Quickshell, widgets)
-#    You'll need your own status bar / launcher
+yay -S --needed - < ~/dotfiles/packages/aur-packages.txt
 ```
 
-### Option C: Use the package lists as reference
-The `packages/` folder has everything installed on THIS machine. On a new machine, install only what you need:
+> ⚠️ If yay isn't installed: `sudo pacman -S --needed base-devel git && git clone https://aur.archlinux.org/yay.git && cd yay && makepkg -si`
+
+### Other Distros
+Install these manually via your package manager:
+- `kitty` (terminal)
+- `fish` (shell)
+- `waybar` (bar — optional, II uses quickshell)
+- `quickshell` (widget engine — required for II/DMS)
+- `python-evdev` (mouse speed booster)
+- `illogical-impulse` (from AUR/GitHub releases)
+
+---
+
+## 📁 Step 2: Copy Config Files
+
 ```bash
-# Don't blindly install all 117 packages — pick selectively
-sudo pacman -S --needed base-devel git fish kitty hyprland opencode
-yay -S illogical-impulse-hyprland  # only if you want the theme
+# Create directories if they don't exist
+mkdir -p ~/.config/hypr ~/.config/kitty ~/.config/opencode ~/.config/fish/functions ~/.config/fish/completions ~/.config/illogical-impulse ~/.local/bin ~/Pictures/Wallpapers
+
+# Copy everything
+cp -r ~/dotfiles/hypr/*           ~/.config/hypr/
+cp -r ~/dotfiles/kitty/*          ~/.config/kitty/
+cp -r ~/dotfiles/opencode/*       ~/.config/opencode/
+cp -r ~/dotfiles/shell/fish/*     ~/.config/fish/
+cp    ~/dotfiles/illogical-impulse/config.json  ~/.config/illogical-impulse/config.json
+cp -r ~/dotfiles/scripts/*        ~/.local/bin/
+cp    ~/dotfiles/misc/gitconfig   ~/.gitconfig
+
+# Make scripts executable
+chmod +x ~/.local/bin/*
 ```
 
-## What NOT to copy blindly
-| File | Reason |
-|------|--------|
-| `packages/*` | Reference only — has everything from this machine |
-| `shell/fish/fish_variables` | Contains session IDs, machine-specific data |
-| `hypr/hyprland/hyprland/` | Default LL logical-Impulse modules (re-installed with package) |
-| `misc/gitconfig` | Update username/email for your new machine |
+---
 
-## Key Decision
-Do you want the **Illogical-Impulse** look (panels, widgets, themes) on the new machine? If yes, Option A. If you want a clean Hyprland with just the essential configs, Option B.
+## 👤 Step 3: Update Git Identity
+
+```bash
+# Edit with YOUR name and email
+nano ~/.gitconfig
+```
+
+Change these lines:
+```
+[user]
+    name = Your Name
+    email = your@email.com
+```
+
+---
+
+## 🖼️ Step 4: Add Wallpapers
+
+```bash
+# Copy your wallpapers
+cp /path/to/your/wallpapers/* ~/Pictures/Wallpapers/
+```
+
+Or just download a few:
+```bash
+mkdir -p ~/Pictures/Wallpapers
+# Put any .jpg/.png files there
+```
+
+---
+
+## 🔄 Step 5: Reload and Test
+
+```bash
+# Reload Hyprland config
+hyprctl reload
+
+# Start the II bar
+quickshell --config ii
+
+# Test that shortcuts work
+# Super+W → should change wallpaper
+# Super+Return → should open Kitty
+```
+
+---
+
+## 🐭 Step 6: Test Mouse Speed
+
+If your mouse feels slow:
+```bash
+bash ~/.local/bin/mouse-accel-start
+```
+
+To change the multiplier (3x is default):
+```bash
+nano ~/.local/bin/mouse-accel.py
+# Find "multiplier = 3.0" and change the number
+```
+
+---
+
+## 🎯 What To Customize First
+
+```
+┌────────────────────────────────────────────────────┐
+│  1️⃣  🔤 Change terminal font size                 │
+│      → ~/.config/kitty/kitty.conf                  │
+│      → Find "font_size" → change number            │
+│                                                     │
+│  2️⃣  🖼️ Change wallpaper                          │
+│      → Drop images in ~/Pictures/Wallpapers/       │
+│      → Press Super+W                               │
+│                                                     │
+│  3️⃣  ⌨️ Add an alias                               │
+│      → ~/.config/fish/config.fish                  │
+│      → Add: alias ll "ls -la"                      │
+│                                                     │
+│  4️⃣  🎨 Change bar style                           │
+│      → ~/.config/illogical-impulse/config.json     │
+│      → Try "panelFamily": "waffle" or vertical     │
+│                                                     │
+│  5️⃣  😴 Change sleep timing                        │
+│      → ~/.config/hypr/hypridle.conf                │
+│      → Change the timeout numbers                  │
+└────────────────────────────────────────────────────┘
+```
+
+---
+
+## 🔁 Switching Bars On The New Machine
+
+```bash
+# II (default — recommended)
+quickshell --config ii
+
+# Waybar (simple)
+killall quickshell
+waybar
+```
+
+---
+
+## 🆘 Something Broke?
+
+```
+┌────────────────────────────────────────────────────────┐
+│                                                        │
+│  🔧 No bar showing?                                    │
+│  → Run: quickshell --config ii                        │
+│                                                        │
+│  🔧 Shortcuts not working?                             │
+│  → Run: hyprctl reload                                │
+│                                                        │
+│  🔧 Wallpaper not changing?                            │
+│  → Check ~/Pictures/Wallpapers/ has images             │
+│                                                        │
+│  🔧 Worst case: copy from GitHub                       │
+│  → cp ~/dotfiles/illogical-impulse/config.json ~/.config/illogical-impulse/config.json
+│  → killall quickshell && quickshell --config ii       │
+│                                                        │
+└────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 📚 Related Files
+
+| File | 🏷️ What it covers |
+|------|------------------|
+| `README.md` | 🏁 Start here — beginner guide |
+| `DIRECTORY_GUIDE.md` | 🗺️ Linux filesystem for beginners |
+| `FILE_GUIDE.md` | 📋 What every file does |
+| `KNOWLEDGE_BASE.md` | 🧠 Deep system explanation |

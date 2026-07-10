@@ -242,11 +242,10 @@ waybar
 
 | File | What it explains |
 |------|-----------------|
-| `KNOWLEDGE_BASE.md` | Everything — system stack, Wayland, bars, keybinds |
-| `DIRECTORY_GUIDE.md` | Linux filesystem for beginners |
-| `WHY_EVERYTHING.md` | Why each program exists on your system |
-| `FILE_GUIDE.md` | What every file in the repo does |
-| `SYSTEM_MAP.md` | Where everything lives on disk |
+| `KNOWLEDGE_BASE.md` | 🧠 Everything — system stack, Wayland, bars, keybinds |
+| `DIRECTORY_GUIDE.md` | 🗺️ Linux filesystem for beginners |
+| `FILE_GUIDE.md` | 📋 What every file in the repo does |
+| `SETUP_GUIDE.md` | 🚀 Install on a new machine |
 
 ---
 
