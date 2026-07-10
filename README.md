@@ -18,7 +18,7 @@
 [![WM](https://img.shields.io/badge/WM-Hyprland-🟢-89b4fa?style=for-the-badge&logo=linux&logoColor=white)](https://hyprland.org)
 [![Shell](https://img.shields.io/badge/Shell-Fish-🐟-a6e3a1?style=for-the-badge&logo=gnubash&logoColor=white)](https://fishshell.com)
 [![Term](https://img.shields.io/badge/Terminal-Kitty-🖥️-f9e2af?style=for-the-badge&logo=windowsterminal&logoColor=white)](https://sw.kovidgoyal.net/kitty)
-[![Desktop](https://img.shields.io/badge/Desktop-II-🎨-f38ba8?style=for-the-badge&logo=materialdesignicons&logoColor=white)](https://github.com/outfoxxed/illogical-impulse)
+[![Desktop](https://img.shields.io/badge/Desktop-II-🎨-f38ba8?style=for-the-badge&logo=materialdesignicons&logoColor=white)](https://ii.clsty.link/en/ii-qs/01setup/)
 [![OS](https://img.shields.io/badge/OS-Arch-🔵-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)](https://archlinux.org)
 [![License](https://img.shields.io/badge/License-MIT-📜-f9e2af?style=for-the-badge)](LICENSE)
 
