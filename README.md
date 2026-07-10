@@ -1,17 +1,17 @@
 <div align="center">
 
 ```
-╔══════════════════════════════════════════════════════════════════════════════╗
-║     █████╗ ██████╗  ██████╗██╗  ██╗    ██╗  ██╗██╗   ██╗██████╗ ██████╗   ║
-║    ██╔══██╗██╔══██╗██╔════╝██║  ██║    ██║  ██║╚██╗ ██╔╝██╔══██╗██╔══██╗  ║
-║    ███████║██████╔╝██║     ███████║    ███████║ ╚████╔╝ ██████╔╝██████╔╝  ║
-║    ██╔══██║██╔══██╗██║     ██╔══██║    ██╔══██║  ╚██╔╝  ██╔══██╗██╔═══╝   ║
-║    ██║  ██║██║  ██║╚██████╗██║  ██║    ██║  ██║   ██║   ██║  ██║██║       ║
-║    ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝    ╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝       ║
-║                                                                              ║
-║    🚀  Arch  │  🪟  Hyprland  │  ⚡  Quickshell  │  🎨  II  │  🐟  Fish    ║
-║                                                                              ║
-╚══════════════════════════════════════════════════════════════════════════════╝
+╔════════════════════════════════════════════════════════════════════════╗
+║   █████╗ ██████╗  ██████╗██╗  ██╗  ██╗  ██╗██╗   ██╗██████╗ ██████╗ ║
+║  ██╔══██╗██╔══██╗██╔════╝██║  ██║  ██║  ██║╚██╗ ██╔╝██╔══██╗██╔══██╗║
+║  ███████║██████╔╝██║     ███████║  ███████║ ╚████╔╝ ██████╔╝██████╔╝║
+║  ██╔══██║██╔══██╗██║     ██╔══██║  ██╔══██║  ╚██╔╝  ██╔══██╗██╔═══╝ ║
+║  ██║  ██║██║  ██║╚██████╗██║  ██║  ██║  ██║   ██║   ██║  ██║██║     ║
+║  ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝  ╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝     ║
+║                                                                        ║
+║     🚀 Arch · 🪟 Hyprland · ⚡ Quickshell · 🎨 II · 🐟 Fish          ║
+║                                                                        ║
+╚════════════════════════════════════════════════════════════════════════╝
 
 </div>
 
@@ -19,61 +19,36 @@
 
 <div align="center">
 
-<!-- BADGES -->
-<a href="https://hyprland.org"><img src="https://img.shields.io/badge/WM-Hyprland-🟢-89b4fa?style=for-the-badge&logo=linux&logoColor=white"/></a>
-<a href="https://fishshell.com"><img src="https://img.shields.io/badge/Shell-Fish-🐟-a6e3a1?style=for-the-badge&logo=gnubash&logoColor=white"/></a>
-<a href="https://sw.kovidgoyal.net/kitty"><img src="https://img.shields.io/badge/Terminal-Kitty-🖥️-f9e2af?style=for-the-badge&logo=windowsterminal&logoColor=white"/></a>
-<a href="https://github.com/outfoxxed/illogical-impulse"><img src="https://img.shields.io/badge/Desktop-II-🎨-f38ba8?style=for-the-badge&logo=materialdesignicons&logoColor=white"/></a>
-<a href="https://archlinux.org"><img src="https://img.shields.io/badge/OS-Arch-🔵-1793D1?style=for-the-badge&logo=archlinux&logoColor=white"/></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-📜-f9e2af?style=for-the-badge"/></a>
+[![Hyprland](https://img.shields.io/badge/WM-Hyprland-🟢-89b4fa?style=for-the-badge&logo=linux&logoColor=white)](https://hyprland.org)
+[![Fish](https://img.shields.io/badge/Shell-Fish-🐟-a6e3a1?style=for-the-badge&logo=gnubash&logoColor=white)](https://fishshell.com)
+[![Kitty](https://img.shields.io/badge/Terminal-Kitty-🖥️-f9e2af?style=for-the-badge&logo=windowsterminal&logoColor=white)](https://sw.kovidgoyal.net/kitty)
+[![II](https://img.shields.io/badge/Desktop-II-🎨-f38ba8?style=for-the-badge&logo=materialdesignicons&logoColor=white)](https://github.com/outfoxxed/illogical-impulse)
+[![Arch](https://img.shields.io/badge/OS-Arch-🔵-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)](https://archlinux.org)
+[![MIT](https://img.shields.io/badge/License-MIT-📜-f9e2af?style=for-the-badge)](LICENSE)
 
-<br><br>
+<br>
 
-<!-- NAVIGATION BAR -->
-<a href="#distros"><img src="https://img.shields.io/badge/🐧+Distros-1e1e2e?style=for-the-badge&logoColor=white&color=1e1e2e"/></a>
-<a href="#display-servers"><img src="https://img.shields.io/badge/🪟+Display+Servers-1e1e2e?style=for-the-badge&logoColor=white&color=1e1e2e"/></a>
-<a href="#architecture"><img src="https://img.shields.io/badge/🏗️+Architecture-1e1e2e?style=for-the-badge&logoColor=white&color=1e1e2e"/></a>
-<a href="#bars"><img src="https://img.shields.io/badge/🎯+3+Bars-1e1e2e?style=for-the-badge&logoColor=white&color=1e1e2e"/></a>
-<a href="#features"><img src="https://img.shields.io/badge/✨+Features-1e1e2e?style=for-the-badge&logoColor=white&color=1e1e2e"/></a>
-<a href="#install"><img src="https://img.shields.io/badge/🚀+Install-1e1e2e?style=for-the-badge&logoColor=white&color=1e1e2e"/></a>
-<a href="#customize"><img src="https://img.shields.io/badge/🎨+Customize-1e1e2e?style=for-the-badge&logoColor=white&color=1e1e2e"/></a>
-<a href="#repo"><img src="https://img.shields.io/badge/🗺️+Repo-1e1e2e?style=for-the-badge&logoColor=white&color=1e1e2e"/></a>
-<a href="KEYBINDS.md"><img src="https://img.shields.io/badge/⌨️+Shortcuts-1e1e2e?style=for-the-badge&logoColor=white&color=1e1e2e"/></a>
-<a href="#learn"><img src="https://img.shields.io/badge/📚+Learn-1e1e2e?style=for-the-badge&logoColor=white&color=1e1e2e"/></a>
-
-<br><br>
-
-<pre align="center" style="background:#1e1e2e;color:#89b4fa;padding:12px 24px;border-radius:12px;border:1.5px solid #89b4fa55;font-family:'Fira Code',monospace;font-size:14px;letter-spacing:0.5px;">
-jeevan@arch:~$ <span style="color:#a6e3a1;">cat welcome_message.txt</span>
-</pre>
-
-<table style="background:#1e1e2e;border:1.5px solid #89b4fa55;border-radius:12px;padding:20px;width:90%;margin:0 auto;">
-  <tr>
-    <td style="padding:20px;color:#cdd6f4;font-family:'Inter','Segoe UI',sans-serif;font-size:15px;line-height:1.7;">
-      Hey there! 👋 This repo is <strong style="color:#f9e2af;">two things in one</strong>:
-      <br><br>
-      <strong style="color:#89b4fa;">①</strong> A fully-configured <strong style="color:#a6e3a1;">Arch + Hyprland desktop</strong> — clone, install, copy, done.
-      <br>
-      <strong style="color:#89b4fa;">②</strong> A <strong style="color:#f9e2af;">Linux course</strong> — every file explained, every concept broken down.
-      <br><br>
-      Whether you've been using Linux for 10 years or you just installed it yesterday, <strong style="color:#a6e3a1;">this repo meets you where you are.</strong>
-    </td>
-  </tr>
-</table>
+[🐧 Distros](#distros) **·** [🪟 Display Servers](#display-servers) **·** [🏗️ Architecture](#architecture) **·** [🎯 3 Bars](#bars)
+[✨ Features](#features) **·** [🚀 Install](#install) **·** [🎨 Customize](#customize) **·** [🗺️ Repo](#repo)
+[⌨️ Shortcuts](KEYBINDS.md) **·** [📚 Learn](#learn)
 
 </div>
 
 ---
 
-<!-- ====== 1. DISTROS ====== -->
-<a id="distros"></a>
-<pre align="center" style="background:#1e1e2e;color:#89b4fa;padding:10px 22px;border-radius:12px;border:1.5px solid #f9e2af55;font-family:'Fira Code',monospace;font-size:14px;letter-spacing:0.5px;">
-jeevan@arch:~$ <span style="color:#a6e3a1;">./explain.sh --topic=distros</span>
-</pre>
+Hey there! 👋 This repo is **two things in one**:
 
-<div align="center">
-  <table style="background:#1e1e2e;border:1.5px solid #f9e2af55;border-radius:12px;width:95%;font-family:'Fira Code',monospace;font-size:13px;">
-    <tr><td style="padding:20px;line-height:1.3;">
+- **①** A fully-configured **Arch + Hyprland desktop** — install in 2 commands
+- **②** A **Linux course** — every file explained, every concept broken down
+
+Whether you've been using Linux for 10 years or you just installed it yesterday, **this repo meets you where you are.**
+
+> ⭐ **The only dotfiles repo that teaches you Linux as you go**
+
+---
+
+## 🐧 Linux Distros — The Family Tree
+<a id="distros"></a>
 
 ```
                     ┌─────────────────────────────────┐
@@ -97,43 +72,24 @@ jeevan@arch:~$ <span style="color:#a6e3a1;">./explain.sh --topic=distros</span>
   ┌────────────┐             ┌────────────┐             ┌────────────┐
   │ ★ ARCH ★  │             │  DEBIAN    │             │  FEDORA    │
   │  ═══════  │             │            │             │            │
-  │ You Are   │             │  Ubuntu    │             │            │
-  │ Here 🎯  │             │  Mint      │             │            │
+  │ YOU ARE   │             │  Ubuntu    │             │            │
+  │ HERE 🎯  │             │  Mint      │             │            │
   └───────────┘             │  Pop!_OS   │             └────────────┘
                             └────────────┘
 ```
 
-  </td></tr>
-  </table>
-</div>
+**What is a distro?** A **distro** = the Linux kernel + a package manager + default apps. Every distro runs the same kernel — the difference is how you install software and what comes pre-installed.
 
-<table style="background:#1e1e2e;border:1.5px solid #313244;border-radius:12px;width:85%;margin:16px auto;font-size:14px;">
-  <tr>
-    <td style="padding:16px 20px;color:#cdd6f4;">
-      <span style="color:#f9e2af;font-weight:600;">❓ What is a distro?</span>
-      <br><br>
-      A <strong style="color:#a6e3a1;">distro</strong> = Linux kernel + package manager + default apps. Every distro runs the same kernel — the difference is how you install software and what comes pre-installed.
-      <br><br>
-      <span style="color:#89b4fa;">★ Arch</span> <span style="color:#585b70;">← You are here. Total control. You build everything.</span><br>
-      <span style="color:#89b4fa;">★ Debian/Ubuntu</span> <span style="color:#585b70;">← Pre-configured. Just works. Best for beginners.</span><br>
-      <span style="color:#89b4fa;">★ Fedora</span> <span style="color:#585b70;">← Latest packages, pre-configured. Middle ground.</span>
-      <br><br>
-      <span style="color:#585b70;font-size:13px;">📖 Filesystem deep-dive →</span> <a href="DIRECTORY_GUIDE.md" style="color:#89b4fa;font-size:13px;">DIRECTORY_GUIDE.md</a>
-    </td>
-  </tr>
-</table>
+- **★ Arch** ← You are here. Total control. You build everything yourself.
+- **★ Debian/Ubuntu** ← Pre-configured. Just works. Best for beginners.
+- **★ Fedora** ← Latest packages + pre-configured. Middle ground.
+
+> 📖 Filesystem deep-dive → [DIRECTORY_GUIDE.md](DIRECTORY_GUIDE.md)
 
 ---
 
-<!-- ====== 2. DISPLAY SERVERS ====== -->
+## 🪟 Display Servers & Compositors — The Family Tree
 <a id="display-servers"></a>
-<pre align="center" style="background:#1e1e2e;color:#89b4fa;padding:10px 22px;border-radius:12px;border:1.5px solid #89b4fa55;font-family:'Fira Code',monospace;font-size:14px;letter-spacing:0.5px;">
-jeevan@arch:~$ <span style="color:#a6e3a1;">./explain.sh --topic=display-servers</span>
-</pre>
-
-<div align="center">
-  <table style="background:#1e1e2e;border:1.5px solid #89b4fa55;border-radius:12px;width:95%;font-family:'Fira Code',monospace;font-size:13px;">
-    <tr><td style="padding:20px;line-height:1.3;">
 
 ```
                     ┌─────────────────────────────────┐
@@ -173,35 +129,16 @@ jeevan@arch:~$ <span style="color:#a6e3a1;">./explain.sh --topic=display-servers
   └──────────────────┘    └──────────────────┘
 ```
 
-  </td></tr>
-  </table>
-</div>
+**What is a compositor?** A **compositor** draws windows, runs animations, and handles input. It runs on top of a display server (Wayland or X11).
 
-<table style="background:#1e1e2e;border:1.5px solid #313244;border-radius:12px;width:85%;margin:16px auto;font-size:14px;">
-  <tr>
-    <td style="padding:16px 20px;color:#cdd6f4;">
-      <span style="color:#89b4fa;font-weight:600;">❓ What is a compositor?</span>
-      <br><br>
-      A <strong style="color:#a6e3a1;">compositor</strong> draws windows, runs animations, handles input. It sits on top of a display server (Wayland or X11).
-      <br><br>
-      <span style="color:#f9e2af;">Hyprland</span> is a <strong style="color:#a6e3a1;">tiling</strong> compositor — windows auto-arrange, nothing overlaps. Keyboard controls everything.
-      <br><br>
-      <span style="color:#585b70;font-size:13px;">📖 All compositors compared →</span> <a href="KNOWLEDGE_BASE.md" style="color:#89b4fa;font-size:13px;">KNOWLEDGE_BASE.md</a>
-    </td>
-  </tr>
-</table>
+**Hyprland** is a **tiling compositor** — windows auto-arrange so nothing overlaps. Keyboard controls everything.
+
+> 📖 All compositors compared → [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md)
 
 ---
 
-<!-- ====== 3. ARCHITECTURE ====== -->
+## 🏗️ System Architecture — How Everything Fits
 <a id="architecture"></a>
-<pre align="center" style="background:#1e1e2e;color:#89b4fa;padding:10px 22px;border-radius:12px;border:1.5px solid #a6e3a155;font-family:'Fira Code',monospace;font-size:14px;letter-spacing:0.5px;">
-jeevan@arch:~$ <span style="color:#a6e3a1;">./explain.sh --topic=architecture</span>
-</pre>
-
-<div align="center">
-  <table style="background:#1e1e2e;border:1.5px solid #a6e3a155;border-radius:12px;width:95%;font-family:'Fira Code',monospace;font-size:12px;">
-    <tr><td style="padding:20px;line-height:1.3;">
 
 ```
                ┌──────────────────────────────────────────────────────┐
@@ -249,34 +186,16 @@ jeevan@arch:~$ <span style="color:#a6e3a1;">./explain.sh --topic=architecture</s
                └──────────────────────────────────────────────────────┘
 ```
 
-  </td></tr>
-  </table>
-</div>
+**💡 Analogy: Quickshell = Chrome Browser**
 
-<table style="background:#1e1e2e;border:1.5px solid #313244;border-radius:12px;width:85%;margin:16px auto;font-size:14px;">
-  <tr>
-    <td style="padding:16px 20px;color:#cdd6f4;">
-      <span style="color:#a6e3a1;font-weight:600;">💡 Analogy: Quickshell = Chrome Browser</span>
-      <br><br>
-      <span style="color:#89b4fa;">Quickshell</span> is the engine (like Chrome). <span style="color:#f9e2af;">II</span> and <span style="color:#f38ba8;">DMS</span> are websites running inside it. Switch "websites" without changing the browser.
-      <br><br>
-      <span style="color:#585b70;font-size:13px;">📖 Full deep-dive →</span> <a href="KNOWLEDGE_BASE.md" style="color:#89b4fa;font-size:13px;">KNOWLEDGE_BASE.md</a>
-      <span style="color:#585b70;font-size:13px;">&nbsp;·&nbsp; Every file explained →</span> <a href="FILE_GUIDE.md" style="color:#89b4fa;font-size:13px;">FILE_GUIDE.md</a>
-    </td>
-  </tr>
-</table>
+Quickshell is the engine (like Chrome). **II** and **DMS** are websites that run inside it. Switch "websites" without changing the browser.
+
+> 📖 Full deep-dive → [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) **·** Every file explained → [FILE_GUIDE.md](FILE_GUIDE.md)
 
 ---
 
-<!-- ====== 4. BARS ====== -->
+## 🎯 The 3 Bars — Side By Side
 <a id="bars"></a>
-<pre align="center" style="background:#1e1e2e;color:#89b4fa;padding:10px 22px;border-radius:12px;border:1.5px solid #f38ba855;font-family:'Fira Code',monospace;font-size:14px;letter-spacing:0.5px;">
-jeevan@arch:~$ <span style="color:#a6e3a1;">./compare.sh --bars</span>
-</pre>
-
-<div align="center">
-  <table style="background:#1e1e2e;border:1.5px solid #f38ba855;border-radius:12px;width:95%;font-family:'Fira Code',monospace;font-size:12px;">
-    <tr><td style="padding:16px 20px;line-height:1.3;">
 
 ```
   ┌──────────────────────────────────────────────────────────────────────────┐
@@ -312,306 +231,149 @@ jeevan@arch:~$ <span style="color:#a6e3a1;">./compare.sh --bars</span>
   └──────────────────────────────────────────────────────────────────────────┘
 ```
 
-  </td></tr>
-  </table>
-</div>
-
-<table style="background:#1e1e2e;border:1.5px solid #313244;border-radius:12px;width:85%;margin:16px auto;font-size:14px;">
-  <tr>
-    <td style="padding:16px 20px;color:#cdd6f4;">
-      <span style="color:#585b70;font-size:13px;">📖 How to switch bars →</span> <a href="KNOWLEDGE_BASE.md" style="color:#89b4fa;font-size:13px;">KNOWLEDGE_BASE.md</a>
-      <span style="color:#585b70;font-size:13px;">&nbsp;·&nbsp; All shortcuts →</span> <a href="KEYBINDS.md" style="color:#89b4fa;font-size:13px;">KEYBINDS.md</a>
-    </td>
-  </tr>
-</table>
+> 📖 How to switch bars → [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) **·** All shortcuts → [KEYBINDS.md](KEYBINDS.md)
 
 ---
 
-<!-- ====== 5. FEATURES ====== -->
+## ✨ Features That Set This Apart
 <a id="features"></a>
-<pre align="center" style="background:#1e1e2e;color:#89b4fa;padding:10px 22px;border-radius:12px;border:1.5px solid #a6e3a155;font-family:'Fira Code',monospace;font-size:14px;letter-spacing:0.5px;">
-jeevan@arch:~$ <span style="color:#a6e3a1;">ls ./features/</span>
-</pre>
 
-<div align="center">
-  <table style="background:#1e1e2e;border:1.5px solid #a6e3a155;border-radius:12px;width:95%;font-size:14px;">
-    <tr>
-      <td style="padding:14px;width:50%;vertical-align:top;">
-        <span style="color:#f9e2af;font-weight:600;font-size:16px;">⚡ Keyboard-First</span>
-        <br><br>
-        <span style="color:#585b70;font-family:'Fira Code',monospace;font-size:13px;">Super+Enter</span> → terminal<br>
-        <span style="color:#585b70;font-family:'Fira Code',monospace;font-size:13px;">Super+W</span> → switch wallpaper<br>
-        <span style="color:#585b70;font-family:'Fira Code',monospace;font-size:13px;">Super+Q</span> → close window<br>
-        <span style="color:#585b70;font-family:'Fira Code',monospace;font-size:13px;">Super+[1-9]</span> → switch workspace<br>
-        <span style="color:#585b70;font-family:'Fira Code',monospace;font-size:13px;">Alt+N</span> → Nepali calendar
-        <br><br>
-        <span style="color:#585b70;font-size:12px;">📖</span> <a href="KEYBINDS.md" style="color:#89b4fa;font-size:12px;">Full shortcut list</a>
-      </td>
-      <td style="padding:14px;width:50%;vertical-align:top;">
-        <span style="color:#a6e3a1;font-weight:600;font-size:16px;">🎨 3 Looks, 1 Switch</span>
-        <br><br>
-        <span style="color:#585b70;font-family:'Fira Code',monospace;font-size:13px;">Top bar</span> → <span style="color:#89b4fa;font-family:'Fira Code',monospace;font-size:13px;">"panelFamily": "ii"</span><br>
-        <span style="color:#585b70;font-family:'Fira Code',monospace;font-size:13px;">Side bar</span> → <span style="color:#89b4fa;font-family:'Fira Code',monospace;font-size:13px;">"vertical": true</span><br>
-        <span style="color:#585b70;font-family:'Fira Code',monospace;font-size:13px;">Waffle</span> → <span style="color:#89b4fa;font-family:'Fira Code',monospace;font-size:13px;">"panelFamily": "waffle"</span>
-        <br><br>
-        <span style="color:#585b70;font-size:12px;">Change → restart bar → done</span>
-      </td>
-    </tr>
-    <tr>
-      <td style="padding:14px;width:50%;vertical-align:top;">
-        <span style="color:#f38ba8;font-weight:600;font-size:16px;">🖱️ Mouse Speed Fix</span>
-        <br><br>
-        <span style="color:#cdd6f4;">Slow mouse? </span><span style="color:#a6e3a1;font-family:'Fira Code',monospace;">mouse-accel.py</span><span style="color:#cdd6f4;"> boosts it 3x.</span>
-        <br><br>
-        <span style="color:#585b70;">Before: 🐢 10cm to cross screen</span><br>
-        <span style="color:#a6e3a1;">After:  🐇 3cm to cross screen</span>
-      </td>
-      <td style="padding:14px;width:50%;vertical-align:top;">
-        <span style="color:#94e2d5;font-weight:600;font-size:16px;">🌐 Nepali Calendar</span>
-        <br><br>
-        <span style="color:#cdd6f4;">Press </span><span style="color:#f9e2af;font-family:'Fira Code',monospace;">Alt+N</span><span style="color:#cdd6f4;"> → instant Nepali date.</span>
-        <br><br>
-        <span style="color:#585b70;font-size:12px;">II bar only.</span>
-      </td>
-    </tr>
-    <tr>
-      <td style="padding:14px;width:50%;vertical-align:top;">
-        <span style="color:#cba6f7;font-weight:600;font-size:16px;">🤖 AI Assistant</span>
-        <br><br>
-        <span style="color:#cdd6f4;">Ask me anything about this repo.</span><br>
-        <span style="color:#585b70;font-family:'Fira Code',monospace;font-size:13px;">"opencode what does X do?"</span><br>
-        <span style="color:#cdd6f4;">I answer instantly.</span>
-      </td>
-      <td style="padding:14px;width:50%;vertical-align:top;">
-        <span style="color:#fab387;font-weight:600;font-size:16px;">📦 One-Command Reinstall</span>
-        <br><br>
-        <span style="color:#cdd6f4;">All 100+ packages listed.</span><br>
-        <span style="color:#585b70;">New PC → install packages</span><br>
-        <span style="color:#585b70;">→ copy configs → you're home.</span>
-      </td>
-    </tr>
-  </table>
-</div>
+| ⚡ Keyboard-First | 🎨 3 Looks, 1 Switch |
+|---|---|
+| `Super+Enter` → terminal<br>`Super+W` → switch wallpaper<br>`Super+Q` → close window<br>`Super+[1-9]` → switch workspace<br>`Alt+N` → Nepali calendar | **Top bar** → `"panelFamily": "ii"`<br>**Side bar** → `"vertical": true`<br>**Waffle** → `"panelFamily": "waffle"`<br><br>Change → restart bar → done |
+| 📖 [Full shortcut list](KEYBINDS.md) | |
+
+| 🖱️ Mouse Speed Fix | 🌐 Nepali Calendar |
+|---|---|
+| Slow mouse? `mouse-accel.py` boosts it **3x** automatically.<br><br>Before: 🐢 10cm to cross screen<br>After: 🐇 3cm to cross screen | Press **Alt+N** → instant Nepali date popup.<br><br>Works with II bar only. |
+
+| 🤖 AI Assistant | 📦 One-Command Reinstall |
+|---|---|
+| Ask me anything about this repo.<br>`"opencode what does X do?"` — I answer instantly. | All 100+ packages listed in `packages/`.<br>New PC → install packages → copy configs → you're home. |
 
 ---
 
-<!-- ====== 6. INSTALL ====== -->
+## 🚀 Install
 <a id="install"></a>
-<pre align="center" style="background:#1e1e2e;color:#89b4fa;padding:10px 22px;border-radius:12px;border:1.5px solid #f9e2af55;font-family:'Fira Code',monospace;font-size:14px;letter-spacing:0.5px;">
-jeevan@arch:~$ <span style="color:#a6e3a1;">./install.sh</span>
-</pre>
 
-<div align="center">
-  <table style="background:#1e1e2e;border:1.5px solid #f9e2af55;border-radius:12px;width:95%;font-family:'Fira Code',monospace;font-size:13px;">
-    <tr><td style="padding:20px;">
+### 🟦 Arch Linux
 
-<span style="color:#89b4fa;"># 🟦 Arch Linux</span>
-
-<span style="color:#585b70;"># 1. Clone the repo</span>
+```bash
+# 1. Clone the repo
 git clone https://github.com/jeevannar16-web/arch-hyprland-dotfiles.git ~/dotfiles
 
-<span style="color:#585b70;"># 2. Install official packages</span>
+# 2. Install official packages
 sudo pacman -S --needed - < ~/dotfiles/packages/official-packages.txt
 
-<span style="color:#585b70;"># 3. Install AUR packages (needs yay)</span>
+# 3. Install AUR packages (needs yay)
 yay -S --needed - < ~/dotfiles/packages/aur-packages.txt
 
-<span style="color:#585b70;"># 4. Copy all configs</span>
-cp -r ~/dotfiles/hypr/*                      ~/.config/hypr/
-cp -r ~/dotfiles/kitty/*                     ~/.config/kitty/
-cp -r ~/dotfiles/opencode/*                  ~/.config/opencode/
-cp -r ~/dotfiles/shell/fish/*                ~/.config/fish/
+# 4. Copy all configs
+cp -r ~/dotfiles/hypr/*              ~/.config/hypr/
+cp -r ~/dotfiles/kitty/*             ~/.config/kitty/
+cp -r ~/dotfiles/opencode/*          ~/.config/opencode/
+cp -r ~/dotfiles/shell/fish/*        ~/.config/fish/
 cp    ~/dotfiles/illogical-impulse/config.json  ~/.config/illogical-impulse/
-cp -r ~/dotfiles/scripts/*                   ~/.local/bin/
-cp    ~/dotfiles/misc/gitconfig              ~/.gitconfig
+cp -r ~/dotfiles/scripts/*           ~/.local/bin/
+cp    ~/dotfiles/misc/gitconfig      ~/.gitconfig
 
-<span style="color:#89b4fa;"># 5. Log out → Select Hyprland → 🎉</span>
-
-    </td></tr>
-  </table>
-</div>
+# 5. Log out → Select Hyprland → 🎉
+```
 
 <details>
-<summary style="color:#a6e3a1;font-family:'Fira Code',monospace;cursor:pointer;font-size:14px;">
-<b>🟠 Ubuntu / 🟣 Fedora / 🌿 Debian — click</b>
-</summary>
+<summary><b>🟠 Ubuntu / 🟣 Fedora / 🌿 Debian — click to expand</b></summary>
 
-<div align="center">
-  <table style="background:#1e1e2e;border:1.5px solid #f9e2af55;border-radius:12px;width:95%;font-family:'Fira Code',monospace;font-size:13px;">
-    <tr><td style="padding:20px;">
+```bash
+# The configs work on ANY distro. Just install the programs first.
 
-<span style="color:#585b70;"># The configs work on ANY distro. Just install the programs first.</span>
+# Hyprland
+sudo apt install hyprland          # Ubuntu/Debian
+sudo dnf install hyprland          # Fedora
 
-<span style="color:#89b4fa;"># Hyprland</span>
-sudo apt install hyprland          <span style="color:#585b70;"># Ubuntu/Debian</span>
-sudo dnf install hyprland          <span style="color:#585b70;"># Fedora</span>
+# Terminal + Shell
+sudo apt install kitty fish        # Ubuntu/Debian
+sudo dnf install kitty fish        # Fedora
 
-<span style="color:#89b4fa;"># Terminal + Shell</span>
-sudo apt install kitty fish        <span style="color:#585b70;"># Ubuntu/Debian</span>
-sudo dnf install kitty fish        <span style="color:#585b70;"># Fedora</span>
+# Bar + Quickshell
+# See: github.com/outfoxxed/illogical-impulse
+# See: github.com/Quickshell/quickshell
 
-<span style="color:#89b4fa;"># Bar + Quickshell</span>
-<span style="color:#585b70;"># See: github.com/outfoxxed/illogical-impulse</span>
-<span style="color:#585b70;"># See: github.com/Quickshell/quickshell</span>
+# Then run the cp commands from the Arch section above
+```
 
-<span style="color:#89b4fa;"># Then run the cp commands from the Arch section above</span>
-
-    </td></tr>
-  </table>
-</div>
 </details>
 
-<table style="background:#1e1e2e;border:1.5px solid #313244;border-radius:12px;width:85%;margin:16px auto;font-size:14px;">
-  <tr>
-    <td style="padding:16px 20px;color:#cdd6f4;">
-      🔄 After install → <strong style="color:#a6e3a1;">Log out</strong> → Select <strong style="color:#f9e2af;">"Hyprland"</strong> → You're in 🎉
-      <br>
-      <span style="color:#585b70;font-size:13px;">📖 Detailed step-by-step →</span> <a href="SETUP_GUIDE.md" style="color:#89b4fa;font-size:13px;">SETUP_GUIDE.md</a>
-    </td>
-  </tr>
-</table>
+> 🔄 After install → **Log out** → Select **Hyprland** at login → You're in! 🎉
+>
+> 📖 Detailed step-by-step → [SETUP_GUIDE.md](SETUP_GUIDE.md)
 
 ---
 
-<!-- ====== 7. CUSTOMIZE ====== -->
+## 🎨 Customization Playground
 <a id="customize"></a>
-<pre align="center" style="background:#1e1e2e;color:#89b4fa;padding:10px 22px;border-radius:12px;border:1.5px solid #f5c2e755;font-family:'Fira Code',monospace;font-size:14px;letter-spacing:0.5px;">
-jeevan@arch:~$ <span style="color:#a6e3a1;">./customize.sh</span>
-</pre>
 
-<div align="center">
-  <table style="background:#1e1e2e;border:1.5px solid #f5c2e755;border-radius:12px;width:95%;font-size:14px;">
-    <tr>
-      <td style="padding:16px;width:33%;vertical-align:top;">
-        <span style="color:#f9e2af;font-weight:600;">🔤 Bigger Text</span>
-        <br><br>
-        <span style="color:#585b70;font-family:'Fira Code',monospace;font-size:12px;">~/.config/kitty/kitty.conf</span><br>
-        <span style="color:#585b70;font-family:'Fira Code',monospace;font-size:12px;">font_size 14 → 18</span>
-        <br><br>
-        <span style="color:#a6e3a1;">Save → New terminal → Done</span>
-      </td>
-      <td style="padding:16px;width:33%;vertical-align:top;">
-        <span style="color:#a6e3a1;font-weight:600;">🖼️ New Wallpaper</span>
-        <br><br>
-        <span style="color:#585b70;font-family:'Fira Code',monospace;font-size:12px;">Drop .jpg in ~/Pictures/</span><br>
-        <span style="color:#585b70;font-family:'Fira Code',monospace;font-size:12px;">Press Super+W</span>
-        <br><br>
-        <span style="color:#a6e3a1;">Instant. Done.</span>
-      </td>
-      <td style="padding:16px;width:33%;vertical-align:top;">
-        <span style="color:#f38ba8;font-weight:600;">🎨 Side Bar</span>
-        <br><br>
-        <span style="color:#585b70;font-family:'Fira Code',monospace;font-size:12px;">illogical-impulse/config.json</span><br>
-        <span style="color:#585b70;font-family:'Fira Code',monospace;font-size:12px;">"vertical": false → true</span>
-        <br><br>
-        <span style="color:#a6e3a1;">Restart bar → New layout</span>
-      </td>
-    </tr>
-    <tr>
-      <td style="padding:16px;width:33%;vertical-align:top;">
-        <span style="color:#94e2d5;font-weight:600;">⌨️ New Shortcut</span>
-        <br><br>
-        <span style="color:#585b70;font-family:'Fira Code',monospace;font-size:12px;">hypr/custom/keybinds.lua</span><br>
-        <span style="color:#585b70;font-family:'Fira Code',monospace;font-size:12px;">Add { SUPER, B } → firefox</span>
-        <br><br>
-        <span style="color:#a6e3a1;">Super+Shift+R reloads</span>
-      </td>
-      <td style="padding:16px;width:33%;vertical-align:top;">
-        <span style="color:#cba6f7;font-weight:600;">🌈 New Colors</span>
-        <br><br>
-        <span style="color:#585b70;font-family:'Fira Code',monospace;font-size:12px;">illogical-impulse/config.json</span><br>
-        <span style="color:#585b70;font-family:'Fira Code',monospace;font-size:12px;">Change hex in "colors"</span>
-        <br><br>
-        <span style="color:#a6e3a1;">Restart bar → New theme</span>
-      </td>
-      <td style="padding:16px;width:33%;vertical-align:top;">
-        <span style="color:#fab387;font-weight:600;">📂 Wallpaper Folder</span>
-        <br><br>
-        <span style="color:#585b70;font-family:'Fira Code',monospace;font-size:12px;">random_wallpaper.sh</span><br>
-        <span style="color:#585b70;font-family:'Fira Code',monospace;font-size:12px;">Change the WALLPAPER_DIR</span>
-        <br><br>
-        <span style="color:#a6e3a1;">Super+W → your pics</span>
-      </td>
-    </tr>
-  </table>
-</div>
+| Want | File to Edit | What to Change |
+|---|---|---|
+| 🔤 **Bigger Text** | `~/.config/kitty/kitty.conf` | `font_size 14 → 18` |
+| 🖼️ **New Wallpaper** | Drop `.jpg` in `~/Pictures/` | Press `Super+W` |
+| 🎨 **Side Bar** | `illogical-impulse/config.json` | `"vertical": false → true` |
+| ⌨️ **New Shortcut** | `hypr/custom/keybinds.lua` | Add `{ SUPER, B } → firefox` |
+| 🌈 **New Colors** | `illogical-impulse/config.json` | Change hex in `"colors"` |
+| 📂 **Wallpaper Folder** | `~/.local/bin/random_wallpaper.sh` | Change `WALLPAPER_DIR` |
 
-<table style="background:#1e1e2e;border:1.5px solid #313244;border-radius:12px;width:85%;margin:16px auto;font-size:14px;">
-  <tr>
-    <td style="padding:16px 20px;color:#cdd6f4;">
-      <span style="color:#585b70;font-size:13px;">📖 Every file explained →</span> <a href="FILE_GUIDE.md" style="color:#89b4fa;font-size:13px;">FILE_GUIDE.md</a>
-      <span style="color:#585b70;font-size:13px;">&nbsp;·&nbsp; Linux filesystem →</span> <a href="DIRECTORY_GUIDE.md" style="color:#89b4fa;font-size:13px;">DIRECTORY_GUIDE.md</a>
-    </td>
-  </tr>
-</table>
+> 📖 Every file explained → [FILE_GUIDE.md](FILE_GUIDE.md) **·** Linux filesystem → [DIRECTORY_GUIDE.md](DIRECTORY_GUIDE.md)
 
 ---
 
-<!-- ====== 8. REPO MAP ====== -->
+## 🗺️ Repo Map — Every Directory & File
 <a id="repo"></a>
-<pre align="center" style="background:#1e1e2e;color:#89b4fa;padding:10px 22px;border-radius:12px;border:1.5px solid #89b4fa55;font-family:'Fira Code',monospace;font-size:14px;letter-spacing:0.5px;">
-jeevan@arch:~$ <span style="color:#a6e3a1;">tree -L 1</span>
-</pre>
 
-<div align="center">
-  <table style="background:#1e1e2e;border:1.5px solid #89b4fa55;border-radius:12px;width:95%;font-family:'Fira Code',monospace;font-size:12px;">
-    <tr><td style="padding:16px 20px;">
-
-<span style="color:#89b4fa;">arch-hyprland-dotfiles/</span>
+```
+arch-hyprland-dotfiles/
 │
-├── 🪟  hypr/                 <span style="color:#585b70;">─ Window manager</span>
-│   ├── hyprland.conf         <span style="color:#585b70;">─ Resolution, gaps, blur</span>
-│   ├── hyprlock.conf         <span style="color:#585b70;">─ Lock screen</span>
-│   ├── hypridle.conf         <span style="color:#585b70;">─ Sleep timers</span>
-│   └── custom/               <span style="color:#585b70;">─ Keybinds + startup + mouse</span>
+├── 🪟  hypr/                 ── Window manager
+│   ├── hyprland.conf         ── Resolution, gaps, blur
+│   ├── hyprlock.conf         ── Lock screen
+│   ├── hypridle.conf         ── Sleep timers
+│   └── custom/               ── Keybinds + startup + mouse
 │
-├── 🖥️  kitty/                <span style="color:#585b70;">─ Terminal</span>
-│   └── kitty.conf            <span style="color:#585b70;">─ Font size, opacity, colors</span>
+├── 🖥️  kitty/                ── Terminal
+│   └── kitty.conf            ── Font size, opacity, colors
 │
-├── 🐟  shell/fish/           <span style="color:#585b70;">─ Shell</span>
-│   ├── config.fish           <span style="color:#585b70;">─ Aliases, env vars</span>
-│   ├── functions/            <span style="color:#585b70;">─ Custom commands</span>
-│   └── completions/          <span style="color:#585b70;">─ Tab completion</span>
+├── 🐟  shell/fish/           ── Shell
+│   ├── config.fish           ── Aliases, env vars
+│   ├── functions/            ── Custom commands
+│   └── completions/          ── Tab completion
 │
-├── 🎨  illogical-impulse/    <span style="color:#f38ba8;">─ ★ THE MAIN CONFIG</span>
-│   └── config.json           <span style="color:#585b70;">─ Bar, colors, clock, weather</span>
+├── 🎨  illogical-impulse/    ── ★ THE MAIN CONFIG
+│   └── config.json           ── Bar, colors, clock, weather
 │
-├── 🤖  opencode/             <span style="color:#585b70;">─ AI assistant</span>
-│   └── tui.json              <span style="color:#585b70;">─ Colors + keybinds</span>
+├── 🤖  opencode/             ── AI assistant
+│   └── tui.json              ── Colors + keybinds
 │
-├── 📜  scripts/              <span style="color:#585b70;">─ Tools</span>
-│   ├── random_wallpaper.sh   <span style="color:#585b70;">─ Cycle wallpapers</span>
-│   ├── mouse-accel.py        <span style="color:#585b70;">─ 3x mouse boost</span>
-│   └── mouse-accel-start     <span style="color:#585b70;">─ Start/stop the fix</span>
+├── 📜  scripts/              ── Tools
+│   ├── random_wallpaper.sh   ── Cycle wallpapers
+│   ├── mouse-accel.py        ── 3x mouse boost
+│   └── mouse-accel-start     ── Start/stop the fix
 │
-├── 🔧  misc/                 <span style="color:#585b70;">─ Git identity</span>
-│   └── gitconfig             <span style="color:#585b70;">─ Name + email</span>
+├── 🔧  misc/                 ── Git identity
+│   └── gitconfig             ── Name + email
 │
-├── 📦  packages/             <span style="color:#a6e3a1;">─ ★ PACKAGE LISTS</span>
-│   ├── official-packages.txt <span style="color:#585b70;">─ pacman -S --needed -</span>
-│   └── aur-packages.txt      <span style="color:#585b70;">─ yay -S --needed -</span>
+├── 📦  packages/             ── ★ PACKAGE LISTS
+│   ├── official-packages.txt ── pacman -S --needed -
+│   └── aur-packages.txt      ── yay -S --needed -
 │
-├── ⌨️  <a href="KEYBINDS.md" style="color:#a6e3a1;">KEYBINDS.md</a>            <span style="color:#585b70;">─ All shortcuts</span>
-├── 📋  <a href="FILE_GUIDE.md" style="color:#a6e3a1;">FILE_GUIDE.md</a>          <span style="color:#585b70;">─ Every file explained</span>
-├── 🗺️  <a href="DIRECTORY_GUIDE.md" style="color:#a6e3a1;">DIRECTORY_GUIDE.md</a>     <span style="color:#585b70;">─ Linux filesystem</span>
-├── 🧠  <a href="KNOWLEDGE_BASE.md" style="color:#a6e3a1;">KNOWLEDGE_BASE.md</a>      <span style="color:#585b70;">─ Full deep-dive</span>
-└── 🚀  <a href="SETUP_GUIDE.md" style="color:#a6e3a1;">SETUP_GUIDE.md</a>         <span style="color:#585b70;">─ Step-by-step install</span>
-
-    </td></tr>
-  </table>
-</div>
+├── ⌨️  KEYBINDS.md           ── All shortcuts (print this!)
+├── 📋  FILE_GUIDE.md         ── Every file explained
+├── 🗺️  DIRECTORY_GUIDE.md    ── Linux filesystem for beginners
+├── 🧠  KNOWLEDGE_BASE.md     ── Full system deep-dive
+└── 🚀  SETUP_GUIDE.md        ── Step-by-step install guide
+```
 
 ---
 
-<!-- ====== 9. LEARNING PATH ====== -->
+## 📚 Learning Path — Where To Go Next
 <a id="learn"></a>
-<pre align="center" style="background:#1e1e2e;color:#89b4fa;padding:10px 22px;border-radius:12px;border:1.5px solid #a6e3a155;font-family:'Fira Code',monospace;font-size:14px;letter-spacing:0.5px;">
-jeevan@arch:~$ <span style="color:#a6e3a1;">./learning_path.sh</span>
-</pre>
-
-<div align="center">
-  <table style="background:#1e1e2e;border:1.5px solid #a6e3a155;border-radius:12px;width:80%;font-family:'Fira Code',monospace;font-size:13px;">
-    <tr><td style="padding:20px;">
 
 ```
            🏁 START
@@ -641,42 +403,29 @@ jeevan@arch:~$ <span style="color:#a6e3a1;">./learning_path.sh</span>
        (fresh install guide)
 ```
 
-  </td></tr>
-  </table>
-</div>
+> **Start at the top. Work your way down. Or jump straight to what you need.**
 
 ---
 
 <div align="center">
 
-<pre style="background:#1e1e2e;color:#89b4fa;padding:12px 24px;border-radius:12px;border:1.5px solid #a6e3a155;font-family:'Fira Code',monospace;font-size:14px;letter-spacing:0.5px;">
-jeevan@arch:~$ <span style="color:#a6e3a1;">echo "Everything is a file. Edit the file. Done."</span>
-<span style="color:#a6e3a1;font-weight:600;">"Everything is a file. Edit the file. Done."</span>
-</pre>
+> **"Everything is a file. Edit the file. Done."**
 
 <br>
 
-<!-- FOOTER NAV -->
-<a href="#distros"><img src="https://img.shields.io/badge/🐧+Distros-1e1e2e?style=for-the-badge&logoColor=white&color=1e1e2e"/></a>
-<a href="#display-servers"><img src="https://img.shields.io/badge/🪟+Display+Servers-1e1e2e?style=for-the-badge&logoColor=white&color=1e1e2e"/></a>
-<a href="#architecture"><img src="https://img.shields.io/badge/🏗️+Architecture-1e1e2e?style=for-the-badge&logoColor=white&color=1e1e2e"/></a>
-<a href="#bars"><img src="https://img.shields.io/badge/🎯+3+Bars-1e1e2e?style=for-the-badge&logoColor=white&color=1e1e2e"/></a>
-<a href="#features"><img src="https://img.shields.io/badge/✨+Features-1e1e2e?style=for-the-badge&logoColor=white&color=1e1e2e"/></a>
-<a href="#install"><img src="https://img.shields.io/badge/🚀+Install-1e1e2e?style=for-the-badge&logoColor=white&color=1e1e2e"/></a>
-<a href="#customize"><img src="https://img.shields.io/badge/🎨+Customize-1e1e2e?style=for-the-badge&logoColor=white&color=1e1e2e"/></a>
-<a href="#repo"><img src="https://img.shields.io/badge/🗺️+Repo-1e1e2e?style=for-the-badge&logoColor=white&color=1e1e2e"/></a>
-<a href="KEYBINDS.md"><img src="https://img.shields.io/badge/⌨️+Shortcuts-1e1e2e?style=for-the-badge&logoColor=white&color=1e1e2e"/></a>
-<a href="#learn"><img src="https://img.shields.io/badge/📚+Learn-1e1e2e?style=for-the-badge&logoColor=white&color=1e1e2e"/></a>
+[🐧 Distros](#distros) **·** [🪟 Display Servers](#display-servers) **·** [🏗️ Architecture](#architecture) **·** [🎯 3 Bars](#bars)
+[✨ Features](#features) **·** [🚀 Install](#install) **·** [🎨 Customize](#customize) **·** [🗺️ Repo](#repo)
+[⌨️ Shortcuts](KEYBINDS.md) **·** [📚 Learn](#learn)
 
-<br><br>
+<br>
 
 ```
-╔══════════════════════════════════════════════════════════════════════════════╗
-║                          Built with ❤️  for the Linux curious               ║
-║                          ⭐ Star if you learned something new               ║
-║                          🙋 Questions? → Open a GitHub issue                ║
-║                                                                              ║
-╚══════════════════════════════════════════════════════════════════════════════╝
+╔════════════════════════════════════════════════════════════════════════╗
+║             Built with ❤️  for the Linux curious                      ║
+║             ⭐ Star if you learned something new                      ║
+║             🙋 Questions? → Open a GitHub issue                       ║
+║                                                                        ║
+╚════════════════════════════════════════════════════════════════════════╝
 ```
 
 </div>
