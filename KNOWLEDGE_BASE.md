@@ -3,24 +3,48 @@
 ## Your System Stack
 
 ```
-Wayland (display protocol)
-    │
-    ▼
-Hyprland (window manager/compositor)
-    │
-    ├── Quickshell (widget engine)
-    │   ├── II / Illogical-Impulse (your current bar + panels + lock screen)
-    │   │   ├── ii look (top bar)        ← current
-    │   │   ├── ii look (side bar)       ← alternative
-    │   │   └── waffle look              ← alternative
-    │   └── DMS / Dank Material Shell    ← what you had before II
-    │
-    ├── Waybar (simple bar, not Quickshell) ← installed but unused
-    │
-    ├── Kitty (terminal emulator)
-    ├── Fish (shell)
-    └── Your apps (browser, opencode, etc.)
+┌─────────────────────────────────────────────────────────────┐
+│                    YOUR SYSTEM STACK                        │
+├─────────────────────────────────────────────────────────────┤
+│  Wayland (display protocol) — draws everything on screen    │
+│                                                             │
+│  Hyprland (window manager) — arranges windows, animations   │
+│                                                             │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │  Quickshell (widget engine)                         │   │
+│  │  ┌──────────────────┐  ┌──────────────────┐         │   │
+│  │  │  II config        │  │  DMS config      │         │   │
+│  │  │  (Illogical-      │  │  (Dank Material  │         │   │
+│  │  │   Impulse)        │  │   Shell)         │         │   │
+│  │  │  ← CURRENT        │  │  ← what you had  │         │   │
+│  │  │  ├ ii top bar     │  │     before       │         │   │
+│  │  │  ├ ii side bar    │  │                  │         │   │
+│  │  │  └ waffle look    │  │                  │         │   │
+│  │  └──────────────────┘  └──────────────────┘         │   │
+│  └──────────────────────────────────────────────────────┘   │
+│                                                             │
+│  Waybar (simple bar, separate program, not Quickshell)      │
+│                                                             │
+│  Kitty (terminal emulator)                                  │
+│  Fish (shell)                                               │
+│  opencode (AI coding assistant)                             │
+└─────────────────────────────────────────────────────────────┘
 ```
+
+### What Is Quickshell?
+
+**Quickshell** is the engine that powers both II and DMS. Think of it like:
+
+| Quickshell | = Chrome browser |
+|---|---|
+| **II config** | = A website (chrome.com) |
+| **DMS config** | = A different website (google.com) |
+
+Quickshell is the program that actually draws everything on screen — the bar, panels, lock screen, wallpapers, app launchers, etc. Without it, you'd have Hyprland with nothing else — just windows on a blank background.
+
+Both II and DMS are just **configurations** for Quickshell. They tell Quickshell what to draw and where.
+
+**Important:** You can only run ONE at a time. Either II or DMS. They can't both be on screen simultaneously.
 
 ## The 3 Bars You Have
 
