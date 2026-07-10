@@ -13,6 +13,10 @@
 ╚══════════════════════════════════════════════════════════════════════════════╝
 ```
 
+## **ARCH HYPRLAND**
+
+> Tiling Wayland desktop · Fully explained · Ready to install
+
 <div align="center">
 
 [![WM](https://img.shields.io/badge/WM-Hyprland-🟢-89b4fa?style=for-the-badge&logo=linux&logoColor=white)](https://hyprland.org)
@@ -415,14 +419,8 @@ arch-hyprland-dotfiles/
 
 ---
 
-<div align="center">
-
-[🐧 Distros](#distros) **·** [🪟 Display](#display) **·** [🏗️ Architecture](#architecture) **·** [🎯 Bars](#bars)
-[✨ Features](#features) **·** [🚀 Install](#install) **·** [🎨 Customize](#customize) **·** [🗺️ Repo](#repo)
-[⌨️ Shortcuts](KEYBINDS.md) **·** [📚 Learn](#learn)
+[🐧 Distros](#distros) · [🪟 Display](#display) · [🏗️ Architecture](#architecture) · [🎯 Bars](#bars) · [✨ Features](#features) · [🚀 Install](#install) · [🎨 Customize](#customize) · [🗺️ Repo](#repo) · [⌨️ Shortcuts](KEYBINDS.md) · [📚 Learn](#learn)
 
 > **"Everything is a file. Edit the file. Done."**
 
 Built with ❤️ for the Linux curious. ⭐ Star if you learned something new.
-
-</div>
