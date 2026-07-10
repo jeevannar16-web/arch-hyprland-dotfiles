@@ -20,6 +20,7 @@ arch-hyprland-dotfiles/
 ├── 📁 packages/             ← 📦 Package lists
 │
 ├── 📄 README.md             ← 🏁 START HERE
+├── 📄 KEYBINDS.md           ← ⌨️ Shortcuts cheat sheet
 ├── 📄 KNOWLEDGE_BASE.md     ← 🧠 Deep explanations
 ├── 📄 DIRECTORY_GUIDE.md    ← 🗺️ Linux filesystem
 ├── 📄 FILE_GUIDE.md         ← 📋 This file
@@ -159,6 +160,9 @@ arch-hyprland-dotfiles/
 │                                                         │
 │  👋 I'm new to Linux!                                   │
 │  → README.md — "Before Anything: How Linux Works"       │
+│                                                         │
+│  ⌨️ I want to learn keyboard shortcuts                  │
+│  → KEYBINDS.md — complete cheat sheet                   │
 │                                                         │
 │  🧠 I want to understand the system                     │
 │  → KNOWLEDGE_BASE.md — full stack explained             │
