@@ -1,4 +1,23 @@
-# System Knowledge Base — Everything We Discussed
+# System Knowledge Base — Everything Explained
+
+## The Linux Superpower: Everything Is A File
+
+In Windows, settings are hidden in a registry. In macOS, settings are in plist files you can't easily edit.
+
+**In Linux, everything is a plain text file.**
+
+```
+Your mouse      →  /dev/input/event4          ← a file you can read
+Your keyboard   →  /dev/input/event3          ← a file you can read
+Your disk       →  /dev/sda                   ← a file you can read
+Terminal font   →  ~/.config/kitty/kitty.conf ← a file you can edit
+Bar settings    →  ~/.config/illogical-impulse/config.json ← a file you can edit
+Keyboard shortcuts → ~/.config/hypr/custom/keybinds.lua ← a file you can edit
+```
+
+**To change anything → edit the file. That's it.**
+
+---
 
 ## Your System Stack
 

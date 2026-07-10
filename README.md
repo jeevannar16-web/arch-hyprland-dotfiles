@@ -1,235 +1,269 @@
-# 🏠 Arch + Hyprland Dotfiles
+# 🏠 Arch Hyprland Dotfiles
 
-> Complete beginner-friendly guide to what this is, how it works, and how to use it.
-
----
-
-## 📖 Where To Start (Pick Your Level)
-
-| If you... | Start here |
-|-----------|-----------|
-| **Know nothing about Linux** 🤔 | [1. How Linux Files Work](#1-how-linux-files-work) |
-| **Want to understand your system** 🖥️ | [2. What's Running On Your Computer](#2-whats-running-on-your-computer) |
-| **Want to customize something** 🎨 | [3. What Each File Does](#3-what-each-file-does) |
-| **Want to install on a new PC** 🚀 | [4. Full Install Guide](#4-full-install-guide) |
-| **Just want a quick reference** 📋 | [5. Quick Reference](#5-quick-reference) |
+> Beautiful, minimal, fully-explained. For beginners who want to understand their system.
 
 ---
 
-## 1. How Linux Files Work
+## 🧠 Before Anything: How Linux Works
 
-### The Directory Tree (Simplified)
-
-```
-/                    ← Root (like your C:\ drive)
-├── home/Jeevan/     ← YOUR HOME (your apartment, you control everything here)
-│   ├── .config/          ← All app settings live here
-│   ├── .local/bin/       ← Your personal scripts
-│   └── Pictures/         ← Your wallpapers
-├── usr/             ← Programs and code (pacman manages this, leave alone)
-├── etc/             ← System settings (rarely touch, needs sudo)
-├── boot/            ← Linux kernel (DON'T TOUCH)
-└── ...              ← Everything else is system plumbing (leave alone)
-```
-
-**Golden rule:** You only customize things in `/home/Jeevan/`. Everything else is the operating system.
-
-### What is `~` ?
+**Everything in Linux is a file.**
 
 ```
-~    =   /home/Jeevan/   (shorthand for your home)
-~/.config/kitty/kitty.conf   =   /home/Jeevan/.config/kitty/kitty.conf
+Your keyboard  →  /dev/input/event3   (a file)
+Your mouse     →  /dev/input/event4   (a file)
+Your hard disk →  /dev/sda            (a file)  
+A program      →  /usr/bin/python3    (a file)
+Your settings  →  ~/.config/kitty/kitty.conf  (a file)
+A running app  →  Look in /proc/      (files)
+System info    →  Look in /sys/       (files)
 ```
 
-You can use `~` from anywhere — no need to `cd /home` first.
+This is the superpower of Linux. **Everything is connected through files.** Change a file → change the behavior. No registry, no hidden databases. Just text files.
+
+### The Only 2 Directories You Need To Know
+
+```
+/                     ← Everything starts here (the root)
+│
+├── home/YOU/         ← YOUR WORLD (everything you customize)
+│   ├── .config/           ← All app settings
+│   ├── .local/bin/        ← Your personal scripts
+│   └── Pictures/          ← Your wallpapers
+│
+└── everything else   ← The system (you never touch this)
+```
+
+**That's it.** The system is plumbing. Your home is your apartment. You only decorate your apartment.
 
 ---
 
-## 2. What's Running On Your Computer
+## ✨ Why These Dotfiles?
+
+**Most dotfile repos assume you already know Linux. This one doesn't.**
+
+| Other repos | This repo |
+|------------|-----------|
+| Just dump config files, figure it out yourself | Every file explained in plain English |
+| Assume you know terminal commands | Tells you exactly what to type |
+| Arch-only packages | **Works on any distro + Hyprland** |
+| No roadmap for beginners | Start here → understand system → customize → done |
+
+---
+
+## 📦 What You Get
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                    YOUR SYSTEM STACK                        │
-├─────────────────────────────────────────────────────────────┤
-│  Wayland (display protocol) — draws everything on screen    │
-│                                                             │
-│  Hyprland (window manager) — arranges windows, animations   │
-│                                                             │
-│  Quickshell (widget engine) — draws bar, panels, lock screen│
-│  ├── II (Illogical-Impulse) ← current bar + panels         │
-│  ├── DMS (Dank Material Shell) ← different look            │
-│  └── Waybar (simple bar, separate program)                 │
-│                                                             │
-│  Kitty (terminal emulator) — where you type commands        │
-│  Fish (shell) — reads your typed commands                   │
-│  opencode (AI coding assistant)                             │
-└─────────────────────────────────────────────────────────────┘
-```
-
-### What Each Piece Does
-
-| Layer | What it is | Analogy |
-|-------|-----------|---------|
-| **Wayland** | The system that draws pixels on screen | The engine in a car |
-| **Hyprland** | Manages windows (tiling, animations, borders) | The steering wheel and pedals |
-| **Quickshell** | Draws your bar, lock screen, panels | The dashboard and infotainment |
-| **II / DMS** | Config for Quickshell (tells it what to draw) | The dashboard layout/style |
-| **Waybar** | A simple bar (alternative to Quickshell) | A simple gauge cluster |
-| **Kitty** | Terminal program | The window into the computer |
-| **Fish** | Shell (reads commands, shows prompt) | The language you speak to the computer |
-
-### The 3 Bars You Can Choose From
-
-```
-BAR OPTION 1: II (current) ──────────────────────────────────
-┌────┬──────┬─────┬──────────┬──────────┬──────┬──────┬────┐
-│  │ Apps │ ▓▓▓ │ 📁 ~/.c  │ Terminal │ 🔈  │    │ 🕐 │
-└────┴──────┴─────┴──────────┴──────────┴──────┴──────┴────┘
-Full desktop shell — bar + panels + app launcher + lock screen
-
-BAR OPTION 2: DMS ──────────────────────────────────────────
-┌────┬──────┬──────┬──────────┬──────┬──────┬──────┬───┬───┐
-│ ⓿  │ ❶ ❷  │ ⬛  │ Terminal │ 🔊   │    │    │ 📅 │ 🕐│
-└────┴──────┴──────┴──────────┴──────┴──────┴──────┴───┴───┘
-Different look, same engine (Quickshell)
-
-BAR OPTION 3: Waybar ───────────────────────────────────────
-┌──────┬──────┬──────────┬──────┬──────┬──────┬──────┬─────┐
-│ 1 2  │    │ Terminal │ 🔊   │    │    │    │ 🕐  │
-└──────┴──────┴──────────┴──────┴──────┴──────┴──────┴─────┘
-Just a bar (simple, no panels or extras)
+┌───────────────────────────────────────────────────────────┐
+│                      YOUR DESKTOP                         │
+├───────────────────────────────────────────────────────────┤
+│                                                           │
+│  🔝 II BAR (top bar)                                      │
+│  ┌────┬──────┬─────┬──────────┬──────────┬──────┬──────┐ │
+│  │  │ 1 2 3 │ ▓▓▓ │ Terminal │  📁 ~/  │ 🔊  │ 🕐  │ │
+│  └────┴──────┴─────┴──────────┴──────────┴──────┴──────┘ │
+│                                                           │
+│  ┌────────────────────────────────────────────────────┐   │
+│  │                                                    │   │
+│  │            Kitty Terminal                          │   │
+│  │            Beautiful, transparent                  │   │
+│  │            Fish shell with autocomplete            │   │
+│  │                                                    │   │
+│  │  ~ ❯ ls                                           │   │
+│  │  ~ ❯ _                                            │   │
+│  │                                                    │   │
+│  └────────────────────────────────────────────────────┘   │
+│                                                           │
+│  🖼️ Auto-changing wallpapers                              │
+│  🐭 Mouse speed boost (for slow wireless mice)            │
+│  🗓️ Nepali calendar (Alt+N)                              │
+│  🤖 opencode AI assistant ready                          │
+│                                                           │
+└───────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 3. What Each File Does
+## 🚀 Install On Any Distro With Hyprland
 
-### Your Customization Files (backed up on GitHub)
+### Step 1: Get the files
+```bash
+git clone https://github.com/jeevannar16-web/arch-hyprland-dotfiles.git ~/dotfiles
+```
 
-| Repo folder | Goes to your system at | What it controls |
-|------------|----------------------|------------------|
-| `hypr/` | `~/.config/hypr/` | Window manager, keybinds, mouse, lock screen, sleep |
-| `kitty/` | `~/.config/kitty/` | Terminal font, opacity, colors, tabs |
-| `opencode/` | `~/.config/opencode/` | AI coding assistant colors/shortcuts |
-| `shell/fish/` | `~/.config/fish/` | Shell prompt, aliases, opencode helpers |
-| `illogical-impulse/` | `~/.config/illogical-impulse/` | **ALL your II settings** — bar, theme, clock, weather, fonts |
-| `scripts/` | `~/.local/bin/` | Wallpaper randomizer, mouse speed booster, Nepali date |
-| `misc/gitconfig` | `~/.gitconfig` | Your git name/email |
-| `packages/` | (reference only) | List of everything installed on this system |
+### Step 2: Install what you need
 
-### Quick Reference Card
+**Arch:**
+```bash
+sudo pacman -S --needed - < ~/dotfiles/packages/official-packages.txt
+yay -S --needed - < ~/dotfiles/packages/aur-packages.txt
+```
 
-| Want to... | Edit this file |
-|-----------|---------------|
-| Change wallpaper | `~/.local/bin/random_wallpaper.sh` |
-| Change mouse speed | `~/.config/hypr/custom/general.lua` |
-| Add a command alias (shortcut) | `~/.config/fish/config.fish` |
-| Change terminal font/opacity | `~/.config/kitty/kitty.conf` |
-| Change lock screen look | `~/.config/hypr/hyprlock.conf` |
-| Change keyboard shortcuts | `~/.config/hypr/custom/keybinds.lua` |
-| Change lock/sleep timings | `~/.config/hypr/hypridle.conf` |
-| Change bar style/theme | `~/.config/illogical-impulse/config.json` |
-| Change opencode colors | `~/.config/opencode/opencode.jsonc` |
-| Add a program to autostart | `~/.config/hypr/custom/execs.lua` |
-| See what packages are installed | `packages/official-packages.txt` |
+**Ubuntu / Fedora / Others:**
+```bash
+# Install these manually via your package manager:
+#   kitty, fish, waybar, quickshell, python-evdev
+# Then install Illogical-Impulse from its GitHub releases
+```
 
-### Switching Between Bar Styles
+### Step 3: Copy configs
+```bash
+mkdir -p ~/.config/hypr ~/.config/kitty ~/.config/opencode ~/.config/fish ~/.config/illogical-impulse ~/.local/bin
+
+cp -r ~/dotfiles/hypr/*           ~/.config/hypr/
+cp -r ~/dotfiles/kitty/*          ~/.config/kitty/
+cp -r ~/dotfiles/opencode/*       ~/.config/opencode/
+cp -r ~/dotfiles/shell/fish/*     ~/.config/fish/
+cp    ~/dotfiles/illogical-impulse/config.json  ~/.config/illogical-impulse/config.json
+cp -r ~/dotfiles/scripts/*        ~/.local/bin/
+cp    ~/dotfiles/misc/gitconfig   ~/.gitconfig
+```
+
+### Step 4: Logout and back in
+
+Select "Hyprland" at the login screen. Done.
+
+---
+
+## 🎨 How To Customize (No Coding Required)
+
+All customization is just **editing text files**. Here's everything you can change:
+
+### Quick Wins (5 minutes each)
+
+```
+┌────────────────────────────────────────────────────┐
+│  Want bigger text in terminal?                     │
+│  → Open ~/.config/kitty/kitty.conf                 │
+│  → Change font_size 14  →  font_size 16           │
+│  → Save, close, open a new terminal                │
+├────────────────────────────────────────────────────┤
+│  Want transparent terminal?                        │
+│  → Open ~/.config/kitty/kitty.conf                 │
+│  → Change background_opacity 1.0  →  0.85         │
+├────────────────────────────────────────────────────┤
+│  Want a different wallpaper?                        │
+│  → Drop images in ~/Pictures/Wallpapers/           │
+│  → Press Super+W                                   │
+├────────────────────────────────────────────────────┤
+│  Want a shorter terminal prompt?                    │
+│  → Open ~/.config/fish/config.fish                 │
+│  → Change the fish_greeting line                   │
+└────────────────────────────────────────────────────┘
+```
+
+### Bigger Changes
+
+```
+┌────────────────────────────────────────────────────┐
+│  Want different keyboard shortcuts?                │
+│  → Open ~/.config/hypr/custom/keybinds.lua         │
+│  → See "Super+Q = close window" → change it       │
+├────────────────────────────────────────────────────┤
+│  Want your bar on the side instead of top?         │
+│  → Open ~/.config/illogical-impulse/config.json    │
+│  → Find "vertical": false → change to true        │
+│  → Run: killall quickshell && quickshell --config ii│
+├────────────────────────────────────────────────────┤
+│  Want a different bar style (Waffle / Waybar)?     │
+│  → See "Switching Bars" section below              │
+├────────────────────────────────────────────────────┤
+│  Want programs to start automatically?             │
+│  → Open ~/.config/hypr/custom/execs.lua            │
+│  → Add: hl.exec_cmd("name-of-program")            │
+└────────────────────────────────────────────────────┘
+```
+
+---
+
+## 🔄 Switching Between Bars
+
+This repo comes with **3 different bars**. You can switch anytime:
+
+### 1️⃣ II (Current — Recommended)
+The default. Full-featured bar + lock screen + panels + everything.
 
 ```bash
-# Switch to II top bar (current)
 killall waybar 2>/dev/null
 sed -i 's/"panelFamily": "waffle"/"panelFamily": "ii"/' ~/.config/illogical-impulse/config.json
 sed -i 's/"vertical": true/"vertical": false/' ~/.config/illogical-impulse/config.json
 quickshell --config ii
-
-# Switch to II side bar
-sed -i 's/"vertical": false/"vertical": true/' ~/.config/illogical-impulse/config.json
-killall quickshell && quickshell --config ii
-
-# Switch to II waffle style
-sed -i 's/"panelFamily": "ii"/"panelFamily": "waffle"/' ~/.config/illogical-impulse/config.json
-killall quickshell && quickshell --config ii
-
-# Switch to Waybar
-killall quickshell
-waybar
-
-# Switch to DMS
-killall waybar quickshell 2>/dev/null
-quickshell --path /usr/share/quickshell/dms/shell.qml
 ```
 
----
-
-## 4. Full Install Guide
-
-### On a New Arch + Hyprland System
+### 2️⃣ II Side Bar
+Same as above but on the side:
 
 ```bash
-# 1. Clone the repo
-git clone https://github.com/jeevannar16-web/arch-hyprland-dotfiles.git ~/dotfiles
-
-# 2. Install all packages
-sudo pacman -S --needed - < ~/dotfiles/packages/official-packages.txt
-yay -S --needed - < ~/dotfiles/packages/aur-packages.txt
-
-# 3. Copy configuration files to their places
-cp -r ~/dotfiles/hypr/* ~/.config/hypr/
-cp -r ~/dotfiles/kitty/* ~/.config/kitty/
-cp -r ~/dotfiles/opencode/* ~/.config/opencode/
-cp -r ~/dotfiles/shell/* ~/.config/
-cp -r ~/dotfiles/illogical-impulse/* ~/.config/illogical-impulse/
-cp -r ~/dotfiles/scripts/* ~/.local/bin/
-cp ~/dotfiles/misc/gitconfig ~/.gitconfig
-
-# 4. Log out and back in (or reboot)
+sed -i 's/"vertical": false/"vertical": true/' ~/.config/illogical-impulse/config.json
+killall quickshell && quickshell --config ii
 ```
 
-### On Ubuntu / Fedora (partial)
+### 3️⃣ Waybar
+Simple, clean, minimal:
 
-Only shell, kitty, opencode, and scripts will work. You'd need to install Hyprland and II manually.
+```bash
+killall quickshell
+waybar
+```
 
 ---
 
-## 5. Quick Reference
+## ⌨️ Keyboard Shortcuts
 
-### Shortcuts That Always Work (no matter which bar you use)
-
-| Key | Does what |
-|-----|-----------|
-| `Super+Return` | Open terminal (Kitty) |
+| Key | What it does |
+|-----|-------------|
+| `Super+Return` | Open terminal |
 | `Super+Q` | Close current window |
 | `Super+W` | Change wallpaper |
-| `Alt+N` | Show Nepali calendar |
-| `Alt+E` | Show English calendar |
-| `Super+Space` | Toggle window floating/tiled |
-| `Super+Shift+Q` | Exit Hyprland (log out) |
-
-### Important Paths
-
-| Path | What's there |
-|------|-------------|
-| `~/.config/illogical-impulse/config.json` | **ALL** your II settings |
-| `~/.config/hypr/custom/keybinds.lua` | All keyboard shortcuts |
-| `~/.config/hypr/hypridle.conf` | Lock/sleep timings |
-| `~/.config/hypr/hyprlock.conf` | Lock screen appearance |
-| `~/.config/hypr/custom/execs.lua` | Programs that start automatically |
-| `~/.local/bin/` | Your personal scripts |
-| `~/Pictures/Wallpapers/` | Put wallpapers here |
+| `Super+Space` | Float/unfloat window |
+| `Super+1-9` | Switch to workspace 1-9 |
+| `Super+Shift+1-9` | Move window to workspace |
+| `Alt+N` | Nepali calendar |
+| `Alt+E` | English calendar |
+| `Super+Shift+Q` | Log out |
 
 ---
 
-## 📚 Deeper Reading
+## 📁 What's In The Repo
 
-| File | What it covers |
-|------|---------------|
-| `KNOWLEDGE_BASE.md` | Complete system explanation + all concepts |
-| `DIRECTORY_GUIDE.md` | Beginner-friendly Linux directory tree guide |
-| `FILE_GUIDE.md` | What each file in the repo does |
-| `SYSTEM_MAP.md` | Your system filesystem mapped out |
-| `WHY_EVERYTHING.md` | Why everything is on your system |
-| `SETUP_GUIDE.md` | Full reinstall steps |
+| Folder | What's inside | Size |
+|--------|--------------|------|
+| `hypr/` | Window manager settings, keybinds, lock screen | ⭐ Your customization |
+| `kitty/` | Terminal colors, font, opacity | ⭐ Your customization |
+| `opencode/` | AI assistant colors | ⭐ Your customization |
+| `shell/fish/` | Shell prompt, aliases, helpers | ⭐ Your customization |
+| `illogical-impulse/` | Bar, clock, weather — ALL your II settings | ⭐ Your customization |
+| `scripts/` | Wallpaper, mouse speed, Nepali date | ⭐ Your customization |
+| `misc/` | Git identity | ⭐ Your customization |
+| `packages/` | Lists of installed software | 📋 Reference only |
 
 ---
 
-> **Questions?** Open an issue at github.com/jeevannar16-web/arch-hyprland-dotfiles
+## 📚 If You Want To Understand Deeper
+
+| File | What it explains |
+|------|-----------------|
+| `KNOWLEDGE_BASE.md` | Everything — system stack, Wayland, bars, keybinds |
+| `DIRECTORY_GUIDE.md` | Linux filesystem for beginners |
+| `WHY_EVERYTHING.md` | Why each program exists on your system |
+| `FILE_GUIDE.md` | What every file in the repo does |
+| `SYSTEM_MAP.md` | Where everything lives on disk |
+
+---
+
+## ❓ FAQ
+
+**"Do I need to know programming?"**
+No. You just edit text files. If you can use a text editor, you can customize this.
+
+**"What if I break something?"**
+Copy the file back from GitHub. Every file in this repo is backed up.
+
+**"Can I use this on Ubuntu?"**
+Yes, if you install Hyprland and Illogical-Impulse first. The config files work on any distro.
+
+**"Why should I use these dotfiles instead of others?"**
+Because every file is explained. Other repos drop 50 config files on you and say "figure it out." This repo teaches you as you go.
+
+---
+
+> Made with 🧠 for beginners. Questions? Open an issue on GitHub.
