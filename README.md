@@ -1,49 +1,52 @@
-<div align="center">
 
 ```
-╔════════════════════════════════════════════════════════════════════════╗
-║   █████╗ ██████╗  ██████╗██╗  ██╗  ██╗  ██╗██╗   ██╗██████╗ ██████╗ ║
-║  ██╔══██╗██╔══██╗██╔════╝██║  ██║  ██║  ██║╚██╗ ██╔╝██╔══██╗██╔══██╗║
-║  ███████║██████╔╝██║     ███████║  ███████║ ╚████╔╝ ██████╔╝██████╔╝║
-║  ██╔══██║██╔══██╗██║     ██╔══██║  ██╔══██║  ╚██╔╝  ██╔══██╗██╔═══╝ ║
-║  ██║  ██║██║  ██║╚██████╗██║  ██║  ██║  ██║   ██║   ██║  ██║██║     ║
-║  ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝  ╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝     ║
-║                                                                        ║
-║     🚀 Arch · 🪟 Hyprland · ⚡ Quickshell · 🎨 II · 🐟 Fish          ║
-║                                                                        ║
-╚════════════════════════════════════════════════════════════════════════╝
-
-</div>
-
-<br>
+╔══════════════════════════════════════════════════════════════════════════════╗
+║   █████╗ ██████╗  ██████╗██╗  ██╗  ██╗  ██╗██╗   ██╗██████╗ ██████╗       ║
+║  ██╔══██╗██╔══██╗██╔════╝██║  ██║  ██║  ██║╚██╗ ██╔╝██╔══██╗██╔══██╗      ║
+║  ███████║██████╔╝██║     ███████║  ███████║ ╚████╔╝ ██████╔╝██████╔╝      ║
+║  ██╔══██║██╔══██╗██║     ██╔══██║  ██╔══██║  ╚██╔╝  ██╔══██╗██╔═══╝       ║
+║  ██║  ██║██║  ██║╚██████╗██║  ██║  ██║  ██║   ██║   ██║  ██║██║           ║
+║  ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝  ╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝           ║
+║                                                                              ║
+║     🚀  Arch  ·  🪟  Hyprland  ·  ⚡  Quickshell  ·  🎨  II  ·  🐟  Fish  ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+```
 
 <div align="center">
 
-[![Hyprland](https://img.shields.io/badge/WM-Hyprland-🟢-89b4fa?style=for-the-badge&logo=linux&logoColor=white)](https://hyprland.org)
-[![Fish](https://img.shields.io/badge/Shell-Fish-🐟-a6e3a1?style=for-the-badge&logo=gnubash&logoColor=white)](https://fishshell.com)
-[![Kitty](https://img.shields.io/badge/Terminal-Kitty-🖥️-f9e2af?style=for-the-badge&logo=windowsterminal&logoColor=white)](https://sw.kovidgoyal.net/kitty)
-[![II](https://img.shields.io/badge/Desktop-II-🎨-f38ba8?style=for-the-badge&logo=materialdesignicons&logoColor=white)](https://github.com/outfoxxed/illogical-impulse)
-[![Arch](https://img.shields.io/badge/OS-Arch-🔵-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)](https://archlinux.org)
-[![MIT](https://img.shields.io/badge/License-MIT-📜-f9e2af?style=for-the-badge)](LICENSE)
-
-<br>
-
-[🐧 Distros](#distros) **·** [🪟 Display Servers](#display-servers) **·** [🏗️ Architecture](#architecture) **·** [🎯 3 Bars](#bars)
-[✨ Features](#features) **·** [🚀 Install](#install) **·** [🎨 Customize](#customize) **·** [🗺️ Repo](#repo)
-[⌨️ Shortcuts](KEYBINDS.md) **·** [📚 Learn](#learn)
+[![WM](https://img.shields.io/badge/WM-Hyprland-🟢-89b4fa?style=for-the-badge&logo=linux&logoColor=white)](https://hyprland.org)
+[![Shell](https://img.shields.io/badge/Shell-Fish-🐟-a6e3a1?style=for-the-badge&logo=gnubash&logoColor=white)](https://fishshell.com)
+[![Term](https://img.shields.io/badge/Terminal-Kitty-🖥️-f9e2af?style=for-the-badge&logo=windowsterminal&logoColor=white)](https://sw.kovidgoyal.net/kitty)
+[![Desktop](https://img.shields.io/badge/Desktop-II-🎨-f38ba8?style=for-the-badge&logo=materialdesignicons&logoColor=white)](https://github.com/outfoxxed/illogical-impulse)
+[![OS](https://img.shields.io/badge/OS-Arch-🔵-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)](https://archlinux.org)
+[![License](https://img.shields.io/badge/License-MIT-📜-f9e2af?style=for-the-badge)](LICENSE)
 
 </div>
-
----
 
 Hey there! 👋 This repo is **two things in one**:
 
 - **①** A fully-configured **Arch + Hyprland desktop** — install in 2 commands
 - **②** A **Linux course** — every file explained, every concept broken down
 
-Whether you've been using Linux for 10 years or you just installed it yesterday, **this repo meets you where you are.**
+> **The only dotfiles repo that teaches you Linux as you go.**
 
-> ⭐ **The only dotfiles repo that teaches you Linux as you go**
+---
+
+## Contents
+
+| Section | What You'll Learn |
+|---|---|
+| [🐧 Distros](#distros) | What is a Linux distro? Arch vs Ubuntu vs Fedora |
+| [🪟 Display Servers](#display) | Wayland vs X11, compositors explained |
+| [🏗️ Architecture](#architecture) | How Hyprland + Quickshell + II fit together |
+| [🎯 3 Bars](#bars) | II vs DMS vs Waybar — which one for you |
+| [✨ Features](#features) | Keyboard shortcuts, mouse fix, Nepali cal, AI |
+| [🚀 Install](#install) | Clone, install packages, copy configs, done |
+| [🎨 Customize](#customize) | Change text size, colors, bar position, shortcuts |
+| [🗺️ Repo Map](#repo) | Every directory and file explained |
+| [📚 Learn](#learn) | Learning path — where to go from here |
+| [⌨️ Shortcuts](KEYBINDS.md) | Complete keyboard shortcut reference |
 
 ---
 
@@ -78,18 +81,20 @@ Whether you've been using Linux for 10 years or you just installed it yesterday,
                             └────────────┘
 ```
 
-**What is a distro?** A **distro** = the Linux kernel + a package manager + default apps. Every distro runs the same kernel — the difference is how you install software and what comes pre-installed.
+**What is a distro?** A distro = the Linux kernel + a package manager + default apps. Every distro runs the same kernel. The difference is how you install software and what comes pre-installed.
 
-- **★ Arch** ← You are here. Total control. You build everything yourself.
-- **★ Debian/Ubuntu** ← Pre-configured. Just works. Best for beginners.
-- **★ Fedora** ← Latest packages + pre-configured. Middle ground.
+| Distro Family | Package Manager | Best For |
+|---|---|---|
+| **★ Arch** ← You | `pacman` | Total control. You build everything. |
+| **Debian / Ubuntu** | `apt` | Pre-configured. Just works. Beginners. |
+| **Fedora** | `dnf` | Latest packages + pre-configured. |
 
-> 📖 Filesystem deep-dive → [DIRECTORY_GUIDE.md](DIRECTORY_GUIDE.md)
+> 📖 [DIRECTORY_GUIDE.md](DIRECTORY_GUIDE.md) — Linux filesystem explained for beginners
 
 ---
 
-## 🪟 Display Servers & Compositors — The Family Tree
-<a id="display-servers"></a>
+## 🪟 Display Servers & Compositors
+<a id="display"></a>
 
 ```
                     ┌─────────────────────────────────┐
@@ -129,15 +134,20 @@ Whether you've been using Linux for 10 years or you just installed it yesterday,
   └──────────────────┘    └──────────────────┘
 ```
 
-**What is a compositor?** A **compositor** draws windows, runs animations, and handles input. It runs on top of a display server (Wayland or X11).
+**What is a compositor?** A compositor draws windows, runs animations, and handles input. It runs on top of a display server.
 
-**Hyprland** is a **tiling compositor** — windows auto-arrange so nothing overlaps. Keyboard controls everything.
+**Hyprland** is a **tiling compositor** — windows auto-arrange, nothing overlaps, keyboard controls everything.
 
-> 📖 All compositors compared → [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md)
+| Display Server | Age | Security | Smoothness | Status |
+|---|---|---|---|---|
+| **Wayland** ★ | 2010s | ✅ Secure | ✅ Smooth | The future |
+| **X11** | 1980s | ❌ Insecure | ❌ Tears | Being replaced |
+
+> 📖 [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) — all compositors compared in detail
 
 ---
 
-## 🏗️ System Architecture — How Everything Fits
+## 🏗️ System Architecture
 <a id="architecture"></a>
 
 ```
@@ -186,15 +196,16 @@ Whether you've been using Linux for 10 years or you just installed it yesterday,
                └──────────────────────────────────────────────────────┘
 ```
 
-**💡 Analogy: Quickshell = Chrome Browser**
+**💡 The Quickshell Analogy**
 
-Quickshell is the engine (like Chrome). **II** and **DMS** are websites that run inside it. Switch "websites" without changing the browser.
+Quickshell is the engine (like Chrome). **II** and **DMS** are websites that run inside it. You can switch "websites" without changing the browser.
 
-> 📖 Full deep-dive → [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) **·** Every file explained → [FILE_GUIDE.md](FILE_GUIDE.md)
+> 📖 [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) — full system deep-dive
+> 📖 [FILE_GUIDE.md](FILE_GUIDE.md) — every individual file explained
 
 ---
 
-## 🎯 The 3 Bars — Side By Side
+## 🎯 The 3 Bars — Compare & Choose
 <a id="bars"></a>
 
 ```
@@ -206,7 +217,7 @@ Quickshell is the engine (like Chrome). **II** and **DMS** are websites that run
   │  └──────────────────────────────────────────────────────────────────┘    │
   │                                                                          │
   │  ★ Full desktop: bar + panels + lock screen + notifications             │
-  │  ★ 3 looks → Top / Side / Waffle (switch in config.json)                │
+  │  ★ 3 looks: Top bar, Side bar, Waffle (switch in config.json)           │
   │  ★ Alt+N = Nepali calendar  ★ Blur + transparency                       │
   │  ★ Most customizable. Use this one.                                     │
   │                                                                          │
@@ -217,8 +228,8 @@ Quickshell is the engine (like Chrome). **II** and **DMS** are websites that run
   │  │  ⓿  │  ❶ ❷  │  ⬛  │    │  🔊  │    │    │  📅 │       │    │
   │  └──────────────────────────────────────────────────────────────────┘    │
   │                                                                          │
-  │  ★ Full desktop shell (different aesthetic) ★ Workspace dots            │
-  │  ✖ Alt+N doesn't work ✖ Less customizable                              │
+  │  ★ Full desktop shell, different aesthetic ★ Workspace dots             │
+  │  ✖ No Nepali calendar ✖ Less customizable                              │
   │                                                                          │
   ├──────────────────────────────────────────────────────────────────────────┤
   │                       🧱  BAR 3: Waybar (Simple Bar)                     │
@@ -227,36 +238,43 @@ Quickshell is the engine (like Chrome). **II** and **DMS** are websites that run
   │  │  1  2  3  │    │    │  🔊  │    │    │    │             │    │
   │  └──────────────────────────────────────────────────────────────────┘    │
   │                                                                          │
-  │  ★ Just a bar. Fast. Light. ✖ No extras                                │
+  │  ★ Just a bar. Fast. Light. ✖ No extra features                        │
   └──────────────────────────────────────────────────────────────────────────┘
 ```
 
-> 📖 How to switch bars → [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) **·** All shortcuts → [KEYBINDS.md](KEYBINDS.md)
+| Feature | II ★ | DMS | Waybar |
+|---|---|---|---|
+| Bar | ✅ | ✅ | ✅ |
+| Lock Screen | ✅ | ✅ | ❌ |
+| Panels | ✅ | ✅ | ❌ |
+| Notifications | ✅ | ✅ | ❌ |
+| Nepali Calendar (Alt+N) | ✅ | ❌ | ❌ |
+| 3 Visual Looks | ✅ | ❌ | ❌ |
+| Blur / Transparency | ✅ | ✅ | ❌ |
+
+> 📖 [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) — how to switch bars
+> 📖 [KEYBINDS.md](KEYBINDS.md) — all keyboard shortcuts
 
 ---
 
-## ✨ Features That Set This Apart
+## ✨ Features
 <a id="features"></a>
 
-| ⚡ Keyboard-First | 🎨 3 Looks, 1 Switch |
-|---|---|
-| `Super+Enter` → terminal<br>`Super+W` → switch wallpaper<br>`Super+Q` → close window<br>`Super+[1-9]` → switch workspace<br>`Alt+N` → Nepali calendar | **Top bar** → `"panelFamily": "ii"`<br>**Side bar** → `"vertical": true`<br>**Waffle** → `"panelFamily": "waffle"`<br><br>Change → restart bar → done |
-| 📖 [Full shortcut list](KEYBINDS.md) | |
+| | Feature | What It Does |
+|---|---|---|
+| ⚡ | **Keyboard-First** | `Super+Enter` → terminal, `Super+W` → wallpaper, `Super+Q` → close, `Super+[1-9]` → workspace, `Alt+N` → Nepali calendar |
+| 🎨 | **3 Looks, 1 Switch** | Top bar (`"panelFamily": "ii"`), Side bar (`"vertical": true`), Waffle (`"panelFamily": "waffle"`). Change one setting, restart bar, done. |
+| 🖱️ | **Mouse Speed Fix** | `mouse-accel.py` boosts slow mice 3x via evdev. Runs on login. Before: 🐢 10cm → After: 🐇 3cm. |
+| 🌐 | **Nepali Calendar** | Press `Alt+N` → instant Nepali date popup. Works with II bar only. |
+| 🤖 | **AI Assistant** | `"opencode what does the bar config do?"` — I answer instantly. Built-in AI that knows this repo. |
+| 📦 | **One-Command Reinstall** | All 100+ packages in `packages/`. New PC → install packages + copy configs = you're home. |
 
-| 🖱️ Mouse Speed Fix | 🌐 Nepali Calendar |
-|---|---|
-| Slow mouse? `mouse-accel.py` boosts it **3x** automatically.<br><br>Before: 🐢 10cm to cross screen<br>After: 🐇 3cm to cross screen | Press **Alt+N** → instant Nepali date popup.<br><br>Works with II bar only. |
-
-| 🤖 AI Assistant | 📦 One-Command Reinstall |
-|---|---|
-| Ask me anything about this repo.<br>`"opencode what does X do?"` — I answer instantly. | All 100+ packages listed in `packages/`.<br>New PC → install packages → copy configs → you're home. |
+> 📖 [KEYBINDS.md](KEYBINDS.md) — complete shortcut reference
 
 ---
 
 ## 🚀 Install
 <a id="install"></a>
-
-### 🟦 Arch Linux
 
 ```bash
 # 1. Clone the repo
@@ -277,94 +295,84 @@ cp    ~/dotfiles/illogical-impulse/config.json  ~/.config/illogical-impulse/
 cp -r ~/dotfiles/scripts/*           ~/.local/bin/
 cp    ~/dotfiles/misc/gitconfig      ~/.gitconfig
 
-# 5. Log out → Select Hyprland → 🎉
+# 5. Log out → Select Hyprland at login → You're in! 🎉
 ```
 
 <details>
-<summary><b>🟠 Ubuntu / 🟣 Fedora / 🌿 Debian — click to expand</b></summary>
+<summary><b>Ubuntu / Fedora / Debian</b></summary>
 
 ```bash
-# The configs work on ANY distro. Just install the programs first.
+# Configs work on any distro. Install the programs first.
 
-# Hyprland
-sudo apt install hyprland          # Ubuntu/Debian
-sudo dnf install hyprland          # Fedora
+sudo apt install hyprland kitty fish   # Ubuntu / Debian
+sudo dnf install hyprland kitty fish   # Fedora
 
-# Terminal + Shell
-sudo apt install kitty fish        # Ubuntu/Debian
-sudo dnf install kitty fish        # Fedora
-
-# Bar + Quickshell
-# See: github.com/outfoxxed/illogical-impulse
-# See: github.com/Quickshell/quickshell
-
-# Then run the cp commands from the Arch section above
+# Then run the cp commands from above
 ```
 
 </details>
 
-> 🔄 After install → **Log out** → Select **Hyprland** at login → You're in! 🎉
->
-> 📖 Detailed step-by-step → [SETUP_GUIDE.md](SETUP_GUIDE.md)
+> 📖 [SETUP_GUIDE.md](SETUP_GUIDE.md) — detailed step-by-step with troubleshooting
 
 ---
 
-## 🎨 Customization Playground
+## 🎨 Customization
 <a id="customize"></a>
 
-| Want | File to Edit | What to Change |
+| Want | File to Edit | Change This |
 |---|---|---|
 | 🔤 **Bigger Text** | `~/.config/kitty/kitty.conf` | `font_size 14 → 18` |
 | 🖼️ **New Wallpaper** | Drop `.jpg` in `~/Pictures/` | Press `Super+W` |
-| 🎨 **Side Bar** | `illogical-impulse/config.json` | `"vertical": false → true` |
+| 🎨 **Bar On The Side** | `illogical-impulse/config.json` | `"vertical": false → true` |
 | ⌨️ **New Shortcut** | `hypr/custom/keybinds.lua` | Add `{ SUPER, B } → firefox` |
 | 🌈 **New Colors** | `illogical-impulse/config.json` | Change hex in `"colors"` |
 | 📂 **Wallpaper Folder** | `~/.local/bin/random_wallpaper.sh` | Change `WALLPAPER_DIR` |
 
-> 📖 Every file explained → [FILE_GUIDE.md](FILE_GUIDE.md) **·** Linux filesystem → [DIRECTORY_GUIDE.md](DIRECTORY_GUIDE.md)
+> 📖 [FILE_GUIDE.md](FILE_GUIDE.md) — every file with line-by-line explanation
+> 📖 [DIRECTORY_GUIDE.md](DIRECTORY_GUIDE.md) — Linux filesystem for beginners
 
 ---
 
-## 🗺️ Repo Map — Every Directory & File
+## 🗺️ Repo Map
 <a id="repo"></a>
 
 ```
 arch-hyprland-dotfiles/
 │
 ├── 🪟  hypr/                 ── Window manager
-│   ├── hyprland.conf         ── Resolution, gaps, blur
-│   ├── hyprlock.conf         ── Lock screen
-│   ├── hypridle.conf         ── Sleep timers
-│   └── custom/               ── Keybinds + startup + mouse
+│   ├── hyprland.conf         ── Resolution, gaps, blur, borders
+│   ├── hyprlock.conf         ── Lock screen appearance
+│   ├── hypridle.conf         ── Sleep & display-off timers
+│   └── custom/               ── Keybinds, startup, mouse settings
 │
 ├── 🖥️  kitty/                ── Terminal
-│   └── kitty.conf            ── Font size, opacity, colors
+│   └── kitty.conf            ── Font size, opacity, background color
 │
 ├── 🐟  shell/fish/           ── Shell
-│   ├── config.fish           ── Aliases, env vars
-│   ├── functions/            ── Custom commands
-│   └── completions/          ── Tab completion
+│   ├── config.fish           ── Aliases, environment variables
+│   ├── functions/            ── Custom commands (sessions, ocode)
+│   └── completions/          ── Tab completion for opencode
 │
 ├── 🎨  illogical-impulse/    ── ★ THE MAIN CONFIG
-│   └── config.json           ── Bar, colors, clock, weather
+│   └── config.json           ── Bar layout, colors, clock, weather
 │
-├── 🤖  opencode/             ── AI assistant
-│   └── tui.json              ── Colors + keybinds
+├── 🤖  opencode/             ── AI assistant config
+│   └── tui.json              ── Colors and keybinds
 │
-├── 📜  scripts/              ── Tools
-│   ├── random_wallpaper.sh   ── Cycle wallpapers
-│   ├── mouse-accel.py        ── 3x mouse boost
-│   └── mouse-accel-start     ── Start/stop the fix
+├── 📜  scripts/              ── Personal tools
+│   ├── random_wallpaper.sh   ── Cycle wallpapers (Super+W)
+│   ├── mouse-accel.py        ── 3x mouse speed boost (evdev)
+│   └── mouse-accel-start     ── Start/stop the mouse fix
 │
 ├── 🔧  misc/                 ── Git identity
-│   └── gitconfig             ── Name + email
+│   └── gitconfig             ── Name + email for git
 │
-├── 📦  packages/             ── ★ PACKAGE LISTS
+├── 📦  packages/             ── ★ REINSTALL PACKAGES
 │   ├── official-packages.txt ── pacman -S --needed -
 │   └── aur-packages.txt      ── yay -S --needed -
 │
-├── ⌨️  KEYBINDS.md           ── All shortcuts (print this!)
-├── 📋  FILE_GUIDE.md         ── Every file explained
+├── ⌨️  KEYBINDS.md           ── All shortcuts in one printable page
+├── 📋  FILE_GUIDE.md         ── Every file explained in detail
 ├── 🗺️  DIRECTORY_GUIDE.md    ── Linux filesystem for beginners
 ├── 🧠  KNOWLEDGE_BASE.md     ── Full system deep-dive
 └── 🚀  SETUP_GUIDE.md        ── Step-by-step install guide
@@ -372,7 +380,7 @@ arch-hyprland-dotfiles/
 
 ---
 
-## 📚 Learning Path — Where To Go Next
+## 📚 Learning Path
 <a id="learn"></a>
 
 ```
@@ -409,23 +417,12 @@ arch-hyprland-dotfiles/
 
 <div align="center">
 
-> **"Everything is a file. Edit the file. Done."**
-
-<br>
-
-[🐧 Distros](#distros) **·** [🪟 Display Servers](#display-servers) **·** [🏗️ Architecture](#architecture) **·** [🎯 3 Bars](#bars)
+[🐧 Distros](#distros) **·** [🪟 Display](#display) **·** [🏗️ Architecture](#architecture) **·** [🎯 Bars](#bars)
 [✨ Features](#features) **·** [🚀 Install](#install) **·** [🎨 Customize](#customize) **·** [🗺️ Repo](#repo)
 [⌨️ Shortcuts](KEYBINDS.md) **·** [📚 Learn](#learn)
 
-<br>
+> **"Everything is a file. Edit the file. Done."**
 
-```
-╔════════════════════════════════════════════════════════════════════════╗
-║             Built with ❤️  for the Linux curious                      ║
-║             ⭐ Star if you learned something new                      ║
-║             🙋 Questions? → Open a GitHub issue                       ║
-║                                                                        ║
-╚════════════════════════════════════════════════════════════════════════╝
-```
+Built with ❤️ for the Linux curious. ⭐ Star if you learned something new.
 
 </div>
