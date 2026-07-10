@@ -31,7 +31,7 @@
 
 ---
 
-[🌐 Home](#) • [🚀 Install](#install) • [🎨 Customize](#customize) • [⌨️ Shortcuts](keybinds.md) • [📚 Learn](#learn)
+[🌐 Home](#) • [🐧 Linux](#linux-basics) • [🏗️ Stack](#system-architecture) • [🚀 Install](#install) • [🎨 Customize](#customize) • [⌨️ Shortcuts](KEYBINDS.md) • [📚 Learn](#learn)
 
 </div>
 
@@ -46,59 +46,95 @@
 
 ---
 
-## 🧠 Linux In One Lesson
+## <a name="linux-basics"></a>🐧 Linux Basics (2-Minute Crash Course)
+
+### What is a Linux Distro?
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
 │                                                                     │
-│   💻 Windows → Settings hidden in a registry (㊙️)                │
-│   🍎 macOS   → Settings hidden in .plist files (㊙️)               │
-│   🐧 Linux   → Settings are PLAIN TEXT FILES (📄) ← YOU CONTROL    │
+│   A "distro" = Linux kernel + package manager + default apps        │
 │                                                                     │
-│   ★ Change a file → change the behavior. ★                         │
-│   ★ Copy from GitHub → undo any mistake. ★                         │
+│   🏠  Arch      → You build everything yourself (what you use)     │
+│   🟠  Ubuntu    → Everything comes pre-configured                   │
+│   🔵  Fedora    → Mix of both, latest packages                     │
+│   🌿  Debian    → Super stable, older packages                     │
+│   🍭  Mint      │ Ubuntu-based, for Windows switchers              │
+│                                                                     │
+│   ★ This repo is built on Arch. Configs work on any distro          │
+│     if you install Hyprland + the apps first.                       │
+│                                                                     │
+│   📖 Deeper → DIRECTORY_GUIDE.md (Linux filesystem explained)       │
 │                                                                     │
 └─────────────────────────────────────────────────────────────────────┘
+```
+
+### What is a Display Server / Compositor?
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                                                                     │
+│   The software that draws pixels on your screen and handles         │
+│   your mouse/keyboard input.                                        │
+│                                                                     │
+│   🆕  Wayland  → Modern, secure, smooth (YOU HAVE THIS)            │
+│   🧓  X11      → Old, less secure, screen tearing (being replaced) │
+│                                                                     │
+│   A "compositor" (like Hyprland) runs on top of Wayland and         │
+│   manages: window positions, animations, borders, workspaces.       │
+│                                                                     │
+│   ★ Hyprland is a tiling compositor → windows auto-arrange          │
+│     so you never overlap them.                                     │
+│                                                                     │
+│   📖 Deeper → KNOWLEDGE_BASE.md (all compositors compared)          │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+### The One Rule: Everything Is A File
+
+```
+💻 Windows → Registry (hidden binary mess)
+🍎 macOS   → .plist files (XML, hard to edit)
+🐧 Linux   → PLAIN TEXT FILES 📄 ← YOU edit them
+
+★ Change a file → change behavior.
+★ Copy from GitHub → undo any mistake.
 ```
 
 <details>
-<summary>🖱️ Click to see: "Everything is a file" examples</summary>
+<summary>🖱️ Click to see examples</summary>
 
 ```
-┌─────────────────────────────────────────────────────────────────────┐
-│                                                                     │
-│   📄  Your keyboard     →  /dev/input/event3     (a file)          │
-│   📄  Your mouse        →  /dev/input/event4     (a file)          │
-│   📄  Your hard drive   →  /dev/sda              (a file)          │
-│   📄  Terminal font     →  ~/.config/kitty/kitty.conf  (a file)    │
-│   📄  Bar colors        →  ~/.config/illogical-impulse/config.json │
-│   📄  Keyboard shortcuts → ~/.config/hypr/custom/keybinds.lua      │
-│                                                                     │
-└─────────────────────────────────────────────────────────────────────┘
+📄  Terminal font    → ~/.config/kitty/kitty.conf           (edit = bigger text)
+📄  Bar colors       → ~/.config/illogical-impulse/config.json  (edit = new theme)
+📄  Keyboard keys    → ~/.config/hypr/custom/keybinds.lua  (edit = new shortcut)
+📄  Your mouse       → /dev/input/event4                   (read = raw data)
+📄  Your keyboard    → /dev/input/event3                   (read = raw data)
 ```
 
 </details>
 
 ---
 
-## 🏗️ System Architecture
+## <a name="system-architecture"></a>🏗️ System Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
 │                                                                     │
 │   🌐  WAYLAND (Display Protocol)                                    │
-│   │   Draws pixels on screen. The engine.                          │
+│   │   Draws pixels. The engine under everything.                   │
 │   ▼                                                                │
 │   ┌───────────────────────────────────────────────────────────┐    │
-│   │  🪟  HYPRLAND (Window Manager / Compositor)               │    │
+│   │  🪟  HYPRLAND (Tiling Compositor / Window Manager)        │    │
 │   │  │   Arranges windows. Animations. Blur. Borders.         │    │
-│   │  │   This is what YOU control with your config files.     │    │
+│   │  │   This is what YOU control with config files.          │    │
 │   │  ▼                                                        │    │
 │   │  ┌─────────────────────────────────────────────────────┐  │    │
 │   │  │  ⚡  QUICKSHELL (Widget Engine)                     │  │    │
 │   │  │  │   Draws your bar, lock screen, panels.           │  │    │
-│   │  │  │   Like Chrome browser:                           │  │    │
-│   │  │  │   • Quickshell = Chrome                          │  │    │
+│   │  │  │   Analogy:                                       │  │    │
+│   │  │  │   • Quickshell = Chrome browser                  │  │    │
 │   │  │  │   • II config = a website in Chrome              │  │    │
 │   │  │  │   • DMS config = a different website             │  │    │
 │   │  │  ▼                                                  │  │    │
@@ -113,6 +149,8 @@
 │   🐟  FISH (Shell) → reads your typed commands                      │
 │   🤖  OPENCODE (AI Assistant) → helps you code                     │
 │                                                                     │
+│   📖 Deeper → KNOWLEDGE_BASE.md (full stack + Quickshell explained) │
+│                                                                     │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -123,53 +161,44 @@
 ```
 arch-hyprland-dotfiles/
 │
-├── 🪟  hypr/                  ← WINDOW MANAGER SETTINGS
-│                               Everything Hyprland: keybinds, lock screen,
-│                               mouse speed, startup programs, sleep timer.
-│                               ⚡ Change how windows behave.
+├── 🪟  hypr/                  ← WINDOW MANAGER
+│                               Keybinds, lock screen, mouse speed,
+│                               sleep timer, startup programs.
 │
-├── 🖥️  kitty/                 ← TERMINAL CONFIG
+├── 🖥️  kitty/                 ← TERMINAL
 │                               Font size, opacity, colors.
-│                               ⚡ Change what your terminal looks like.
 │
-├── 🐟  shell/fish/            ← SHELL CONFIG
+├── 🐟  shell/fish/            ← SHELL
 │                               Prompt, aliases, opencode helpers.
-│                               ⚡ Change how commands work.
 │
-├── 🎨  illogical-impulse/     ← BAR + THEME (THE BIG ONE)
-│                               Your entire desktop shell: bar layout,
-│                               clock, weather, fonts, transparency.
-│                               ⚡ Change how your desktop looks.
+├── 🎨  illogical-impulse/     ← BAR + THEME (the big one)
+│                               Bar layout, clock, weather, fonts.
+│                               ★ Change how your desktop LOOKS.
 │
 ├── 🤖  opencode/              ← AI ASSISTANT
-│                               Colors and keybinds for opencode.
-│                               ⚡ Change AI appearance.
+│                               Colors + keybinds.
 │
-├── 📜  scripts/               ← YOUR TOOLS
-│                               Wallpaper randomizer, mouse speed booster,
-│                               Nepali date script.
-│                               ⚡ These are YOUR personal programs.
+├── 📜  scripts/               ← YOUR PERSONAL TOOLS
+│                               Wallpaper, mouse boost, Nepali date.
 │
-├── 🔧  misc/                  ← MISC CONFIGS
-│                               Git name/email.
-│                               ⚡ Change your identity.
+├── 🔧  misc/                  ← GIT IDENTITY
+│                               Name + email for git.
 │
 ├── 📦  packages/              ← PACKAGE LISTS
-│                               Every program installed on this system.
-│                               📋 Reference for reinstalling.
+│                               Every installed program (for reinstall).
 │
 ├── ⌨️  KEYBINDS.md            ← SHORTCUTS CHEAT SHEET
-│                               Every keyboard shortcut in one file.
-│                               🎯 Print this. Memorize it.
+│                               Print this. Memorize it.
 │
-└── 📚  (guide files)          ← README.md, DIRECTORY_GUIDE.md,
-                                 FILE_GUIDE.md, KNOWLEDGE_BASE.md,
-                                 SETUP_GUIDE.md
+└── 📚  guides/                ← README, FILE_GUIDE, DIRECTORY_GUIDE,
+                                 KNOWLEDGE_BASE, SETUP_GUIDE
+
+📖 Deeper → FILE_GUIDE.md (every file explained in detail)
 ```
 
 ---
 
-## <a name="bars"></a>🔄 The 3 Bars — Choose Your Look
+## <a name="bars"></a>🔄 The 3 Bars
 
 ```
 ┌────────────────────────────────────────────────────────────────────┐
@@ -178,97 +207,62 @@ arch-hyprland-dotfiles/
 │  │    │    │    │  ▓▓▓  │  📁 ~  │  🔊  │    │    │ 🕐│   │
 │  ╰────────────────────────────────────────────────────────────╯   │
 │  ★ Full desktop shell (bar + panels + lock screen + everything)   │
-│  ★ 3 looks: Top / Side / Waffle                                   │
-│  ★ Alt+N works (Nepali calendar)                                  │
+│  ★ 3 looks: Top / Side / Waffle  ★ Alt+N works (Nepali date)     │
 ├────────────────────────────────────────────────────────────────────┤
-│  🌸  BAR 2: DMS (Dank Material Shell — Your Old One)              │
+│  🌸  BAR 2: DMS (Dank Material Shell)                             │
 │  ╭────────────────────────────────────────────────────────────╮   │
 │  │  ⓿  │  ❶ ❷  │  ⬛  │    │  🔊  │    │    │  📅 │ 🕐│   │
 │  ╰────────────────────────────────────────────────────────────╯   │
-│  ★ Full desktop shell (different look)                            │
-│  ✖ Alt+N doesn't work                                             │
+│  ★ Full desktop shell (different look)  ✖ Alt+N doesn't work     │
 ├────────────────────────────────────────────────────────────────────┤
 │  🧱  BAR 3: Waybar (Simple Bar)                                   │
 │  ╭────────────────────────────────────────────────────────────╮   │
 │  │  1 2  │    │    │  🔊  │    │    │    │ 🕐          │   │
 │  ╰────────────────────────────────────────────────────────────╯   │
-│  ★ Just a bar (simple, fast)                                      │
-│  ✖ No lock screen, no panels, no extras                          │
-│  ✖ Alt+N doesn't work                                            │
+│  ★ Just a bar (simple, fast)  ✖ No extras                       │
 └────────────────────────────────────────────────────────────────────┘
+
+📖 Deeper → KNOWLEDGE_BASE.md (switch commands, Quickshell analogy)
+📖 Deeper → KEYBINDS.md (keyboard shortcuts for all 3 bars)
 ```
-
-<details>
-<summary>🔄 Click for bar switching commands</summary>
-
-```bash
-# 🎯 Switch to II (recommended)
-killall waybar 2>/dev/null
-sed -i 's/"panelFamily": "waffle"/"panelFamily": "ii"/' ~/.config/illogical-impulse/config.json
-sed -i 's/"vertical": true/"vertical": false/' ~/.config/illogical-impulse/config.json
-quickshell --config ii
-
-# ↔️ Switch II to side bar
-sed -i 's/"vertical": false/"vertical": true/' ~/.config/illogical-impulse/config.json
-killall quickshell && quickshell --config ii
-
-# 🧱 Switch to Waybar
-killall quickshell
-waybar
-```
-
-</details>
 
 ---
 
-## <a name="customize"></a>🎨 Customization Quick Start
+## <a name="customize"></a>🎨 5-Minute Customizations
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
 │                                                                     │
-│  🕐  5 MINUTE CHANGES (Instant results)                            │
+│  🔤  BIGGER TEXT  →  ~/.config/kitty/kitty.conf                    │
+│      Change font_size 14 → 16. Save. Open new terminal. Done.      │
 │                                                                     │
-│  ┌─ 🔤  BIGGER TEXT ───────────────────────────────────────────┐   │
-│  │  1. Open ~/.config/kitty/kitty.conf                          │   │
-│  │  2. Find font_size 14                                        │   │
-│  │  3. Change to font_size 16                                   │   │
-│  │  4. Save → open new terminal → DONE                         │   │
-│  └──────────────────────────────────────────────────────────────┘   │
+│  🖼️  NEW WALLPAPER  →  Drop images in ~/Pictures/Wallpapers       │
+│      Press Super+W. Instant.                                       │
 │                                                                     │
-│  ┌─ 🖼️  NEW WALLPAPER ─────────────────────────────────────────┐   │
-│  │  1. Drop images in ~/Pictures/Wallpapers/                     │   │
-│  │  2. Press Super+W                                            │   │
-│  │  3. DONE                                                     │   │
-│  └──────────────────────────────────────────────────────────────┘   │
+│  🎨  BAR ON SIDE  →  ~/.config/illogical-impulse/config.json       │
+│      Find "vertical": false → true. Then:                          │
+│      killall quickshell && quickshell --config ii                  │
 │                                                                     │
-│  ┌─ 🎨  BAR ON SIDE ───────────────────────────────────────────┐   │
-│  │  1. Open ~/.config/illogical-impulse/config.json             │   │
-│  │  2. Find "vertical": false → change to true                 │   │
-│  │  3. Run: killall quickshell && quickshell --config ii       │   │
-│  └──────────────────────────────────────────────────────────────┘   │
+│  ⌨️  ADD ALIAS  →  ~/.config/fish/config.fish                      │
+│      Add: alias ll "ls -la"  Save. New terminal. Type ll.         │
 │                                                                     │
-│  ┌─ ⌨️  ADD ALIAS (shortcut command) ─────────────────────────┐   │
-│  │  1. Open ~/.config/fish/config.fish                         │   │
-│  │  2. Add: alias ll "ls -la"                                  │   │
-│  │  3. Save → open new terminal → type ll → DONE             │   │
-│  └──────────────────────────────────────────────────────────────┘   │
+│  🖼️  CHANGE WALLPAPER FOLDER  →  ~/.local/bin/random_wallpaper.sh │
+│      Change the folder path to your own Pictures folder.           │
 │                                                                     │
 └─────────────────────────────────────────────────────────────────────┘
+
+📖 Deeper → FILE_GUIDE.md (every file + when to change it)
 ```
 
 ---
 
-## <a name="install"></a>🚀 Install In 2 Minutes
+## <a name="install"></a>🚀 Install (Any Distro)
 
+### Arch
 ```bash
-# Step 1: Get the files
 git clone https://github.com/jeevannar16-web/arch-hyprland-dotfiles.git ~/dotfiles
-
-# Step 2: One command to install everything (Arch only)
 sudo pacman -S --needed - < ~/dotfiles/packages/official-packages.txt
 yay -S --needed - < ~/dotfiles/packages/aur-packages.txt
-
-# Step 3: Copy configs
 cp -r ~/dotfiles/hypr/*           ~/.config/hypr/
 cp -r ~/dotfiles/kitty/*          ~/.config/kitty/
 cp -r ~/dotfiles/opencode/*       ~/.config/opencode/
@@ -276,11 +270,12 @@ cp -r ~/dotfiles/shell/fish/*     ~/.config/fish/
 cp    ~/dotfiles/illogical-impulse/config.json  ~/.config/illogical-impulse/config.json
 cp -r ~/dotfiles/scripts/*        ~/.local/bin/
 cp    ~/dotfiles/misc/gitconfig   ~/.gitconfig
-
-# Step 4: Log out → log back in → 🎉
 ```
 
-> **Not on Arch?** Install Hyprland + Kitty + Fish + Quickshell + Illogical-Impulse via your package manager, then run Step 3. Configs work on any distro.
+### Ubuntu / Fedora / Others
+Install Hyprland, Kitty, Fish, Quickshell, Illogical-Impulse via your package manager, then run the `cp` commands above. Configs work everywhere.
+
+📖 Deeper → `SETUP_GUIDE.md` (step-by-step + troubleshooting)
 
 ---
 
