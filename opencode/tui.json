@@ -1,0 +1,8 @@
+{
+  "$schema": "https://opencode.ai/tui.json",
+  "keybinds": {
+    "agent_cycle": "ctrl+tab",
+    "agent_cycle_reverse": "ctrl+shift+tab",
+    "prompt.autocomplete.complete": "tab"
+  }
+}

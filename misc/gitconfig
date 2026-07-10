@@ -1,0 +1,9 @@
+[user]
+	name = jeevannar16-web
+	email = jeevannar16@gmail.com
+[init]
+	defaultBranch = main
+[credential]
+	helper = store
+[core]
+	editor = nano

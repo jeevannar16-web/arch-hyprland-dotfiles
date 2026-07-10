@@ -1,0 +1,2 @@
+#!/bin/bash
+nohup python3 /home/Jeevan/.local/bin/mouse-accel.py 3.0 < /dev/null > /tmp/mouse-accel.log 2>&1 &
