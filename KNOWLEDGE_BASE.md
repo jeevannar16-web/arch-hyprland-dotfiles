@@ -151,6 +151,72 @@ Keybindings DO NOT change when you switch bars. Click actions (like clicking the
 
 **Conclusion:** Wayland is better. You can't run Hyprland on X11 anyway.
 
+## Wayland Compositors — Complete Guide
+
+A Wayland compositor is the program that draws windows on screen and manages them. On X11, the display server + window manager are separate. On Wayland, the compositor does both.
+
+### Tiling Compositors (like Hyprland)
+
+Tiling compositors automatically arrange windows in a grid so they don't overlap. They're keyboard-driven.
+
+| Compositor | Language | Config | Who uses it | When to use |
+|-----------|----------|--------|-------------|-------------|
+| **Hyprland** ✅ YOURS | C++ | Lua | People who want the best looking tiling WM — animations, blur, rounded corners, gradients | When you want eye candy + productivity |
+| **Sway** | C | Text file | People who want i3 (a popular X11 tiling WM) but on Wayland. Very stable, minimal | When you want maximum stability, don't care about looks |
+| **River** | Zig | Script | Minimalists who want a clean, no-nonsense tiler | When you want something between Hyprland and Sway |
+| **dwl** | C | C code | People who want dwm (suckless) on Wayland | When you want to edit C to configure (hardcore) |
+| **niri** | Rust | Text file | People who want scrolling/vertical tiling (unique — windows stack infinitely downward) | When you want a unique window layout |
+| **soal** | C | None | Minimalists | When you want as few features as possible |
+| **Hy3 (KDE script)** | JS | KDE's settings | KDE users who want tiling without leaving Plasma | When you're on KDE but want tilings |
+
+### Floating Compositors (Traditional Desktop)
+
+Floating compositors let you drag windows anywhere, like Windows/Mac.
+
+| Compositor | Language | Config | Who uses it | When to use |
+|-----------|----------|--------|-------------|-------------|
+| **KWin (KDE Plasma)** | C++ | GUI settings | People who want a full desktop (file manager, settings app, widgets, everything included) | When you don't want to customize everything manually |
+| **Mutter (GNOME)** | C | GUI + extensions | Ubuntu/Fedora default | When you want a simple, polished experience out of the box |
+| **Wayfire** | C++ | Text file | People who want wobbly windows, 3D cube workspaces, compositing effects | When you want the flashiest, most playful desktop |
+| **Enlightenment** | C | GUI | People who've used Enlightenment since the 90s | Niche. When you already know and love it |
+
+### How They Compare on Your System
+
+| | Hyprland ✅ | Sway | KDE Plasma | GNOME |
+|---|---|---|---|---|
+| Works with II/DMS? | ✅ Yes | ❌ No | ❌ No | ❌ No |
+| Works with Waybar? | ✅ Yes | ✅ Yes | ⚠️ Differently | ❌ No |
+| Customization level | 🔥 Extreme | 🟦 Moderate | 🟩 Low (GUI-only) | 🟩 Low (extensions) |
+| Animations/blur | ✅ Yes | ❌ No | ✅ Some | ❌ Minimal |
+| Learning curve | Steep | Medium | Easy | Easy |
+
+### Quick Decision Guide
+
+```
+Want beautiful, customizable, tiling?
+    └── Use Hyprland ✅ (you already do)
+
+Want stable, simple, tiling?
+    └── Use Sway
+
+Want everything built-in (file manager, settings, etc.)?
+    └── Use KDE Plasma
+
+Want something that works out of the box with no config?
+    └── Use GNOME (Ubuntu default)
+
+Want windows to look like they're made of jelly?
+    └── Use Wayfire
+```
+
+### Can I Run Tiling + Floating at the Same Time?
+
+No. You run **one compositor** for your whole session. But Hyprland lets you switch individual windows between tiling and floating (`Super+Space`), so you get the best of both.
+
+### Can I Switch Compositors Without Reinstalling?
+
+Yes. Install another one (e.g. `sudo pacman -S sway`), log out, select it at the SDDM login screen, log back in. Your `~/.config/fish/`, `~/.config/kitty/`, `~/.config/opencode/` will still work. Only `~/.config/hypr/` and II need to be reconfigured.
+
 ## What Different Distros Come With
 
 | Distro | Desktop | Window type | Your repo compatibility |
