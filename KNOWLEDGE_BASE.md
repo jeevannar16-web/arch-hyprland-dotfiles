@@ -1,0 +1,196 @@
+# System Knowledge Base — Everything We Discussed
+
+## Your System Stack
+
+```
+Wayland (display protocol)
+    │
+    ▼
+Hyprland (window manager/compositor)
+    │
+    ├── Quickshell (widget engine)
+    │   ├── II / Illogical-Impulse (your current bar + panels + lock screen)
+    │   │   ├── ii look (top bar)        ← current
+    │   │   ├── ii look (side bar)       ← alternative
+    │   │   └── waffle look              ← alternative
+    │   └── DMS / Dank Material Shell    ← what you had before II
+    │
+    ├── Waybar (simple bar, not Quickshell) ← installed but unused
+    │
+    ├── Kitty (terminal emulator)
+    ├── Fish (shell)
+    └── Your apps (browser, opencode, etc.)
+```
+
+## The 3 Bars You Have
+
+| Bar | Engine | What it is |
+|-----|--------|------------|
+| **II** (current) | Quickshell | Full desktop shell — bar + panels + app launcher + lock screen + everything |
+| **DMS** | Quickshell | Full desktop shell — same as II but different look |
+| **Waybar** | Standalone | Just a bar — no panels, no launcher, no lock screen |
+
+**You can only run one at a time.**
+
+## The 3 Looks Inside II
+
+| Setting | Look |
+|--------|------|
+| `"panelFamily": "ii"` + `"vertical": false` | Top bar (default) |
+| `"panelFamily": "ii"` + `"vertical": true` | Side bar |
+| `"panelFamily": "waffle"` | Window-style bar |
+
+## How to Switch Between Bars
+
+### Switch to Waybar
+```bash
+killall quickshell
+waybar
+```
+
+### Switch to II (from anything)
+```bash
+killall waybar 2>/dev/null
+sed -i 's/"panelFamily": "waffle"/"panelFamily": "ii"/' ~/.config/illogical-impulse/config.json
+sed -i 's/"vertical": true/"vertical": false/' ~/.config/illogical-impulse/config.json
+quickshell --config ii
+```
+
+### Switch to DMS
+```bash
+killall waybar quickshell 2>/dev/null
+quickshell --path /usr/share/quickshell/dms/shell.qml
+```
+
+### Switch II looks
+```bash
+# Top → Side
+sed -i 's/"vertical": false/"vertical": true/' ~/.config/illogical-impulse/config.json
+killall quickshell && quickshell --config ii
+
+# Side → Top
+sed -i 's/"vertical": true/"vertical": false/' ~/.config/illogical-impulse/config.json  
+killall quickshell && quickshell --config ii
+
+# ii → waffle
+sed -i 's/"panelFamily": "ii"/"panelFamily": "waffle"/' ~/.config/illogical-impulse/config.json
+killall quickshell && quickshell --config ii
+
+# waffle → ii
+sed -i 's/"panelFamily": "waffle"/"panelFamily": "ii"/' ~/.config/illogical-impulse/config.json
+killall quickshell && quickshell --config ii
+```
+
+## Keybindings
+
+All keyboard shortcuts are in one file and work the same regardless of which bar you use:
+
+**File:** `~/.config/hypr/custom/keybinds.lua`
+
+| Shortcut | Action |
+|----------|--------|
+| `Super+Q` | Close focused window |
+| `Super+W` | Change wallpaper |
+| `Alt+N` | Switch to Nepali calendar |
+| `Alt+E` | Switch to English calendar |
+| `Super+Shift+Q` | Exit Hyprland |
+| `Super+Return` | Open terminal (Kitty) |
+
+Keybindings DO NOT change when you switch bars. Click actions (like clicking the clock) might differ between bars.
+
+## Linux Directory Structure (For Customization)
+
+```
+/              ← root (DON'T TOUCH)
+├── home/Jeevan/    ← YOUR STUFF (only directory you customize)
+│   ├── .config/         ← all app settings (fish, hypr, kitty, etc.)
+│   ├── .local/bin/      ← your scripts (wallpaper, mouse boost)
+│   ├── .bashrc          ← bash settings
+│   └── Pictures/        ← wallpapers
+├── etc/           ← system settings (rarely touch, need sudo)
+├── usr/           ← programs and libraries (pacman manages)
+├── boot/          ← Linux kernel (DON'T TOUCH)
+├── dev/           ← hardware as files (DON'T TOUCH)
+├── proc/          ← running processes (DON'T TOUCH)
+├── sys/           ← kernel info (DON'T TOUCH)
+├── tmp/           ← temp files (auto-deleted)
+├── var/           ← logs and caches (auto-managed)
+└── opt/           ← optional apps (Chrome, etc.)
+```
+
+**Rule:** Only touch files in `/home/Jeevan/`. The rest is pre-installed plumbing.
+
+## What Files Control What
+
+| Want to... | Edit this file |
+|-----------|---------------|
+| Change wallpaper | `~/.local/bin/random_wallpaper.sh` |
+| Change mouse speed | `~/.config/hypr/custom/general.lua` |
+| Add command alias | `~/.config/fish/config.fish` |
+| Change terminal font/opacity | `~/.config/kitty/kitty.conf` |
+| Change lock screen look | `~/.config/hypr/hyprlock.conf` |
+| Change keyboard shortcuts | `~/.config/hypr/custom/keybinds.lua` |
+| Change sleep/lock timeouts | `~/.config/hypr/hypridle.conf` |
+| Change II bar settings | `~/.config/illogical-impulse/config.json` |
+| Change opencode colors | `~/.config/opencode/opencode.jsonc` |
+| Change GTK app theme | `~/.config/gtk-3.0/settings.ini` |
+| Add startup program | `~/.config/hypr/custom/execs.lua` |
+| See installed packages | `official-packages.txt` / `aur-packages.txt` |
+| See git identity | `~/.gitconfig` |
+| See available desktop sessions | `ls /usr/share/wayland-sessions/` |
+
+## Wayland vs X11
+
+| | Wayland (you have) | X11 (old) |
+|---|---|---|
+| Security | Apps isolated | Apps can spy on each other |
+| Screen tearing | None | Common |
+| Smoothness | Better | Worse |
+| Hyprland support | ✅ Required | ❌ Not supported |
+| Ubuntu default | Since 22.04+ | Before 22.04 |
+
+**Conclusion:** Wayland is better. You can't run Hyprland on X11 anyway.
+
+## What Different Distros Come With
+
+| Distro | Desktop | Window type | Your repo compatibility |
+|--------|---------|-------------|------------------------|
+| **Arch** | You choose (Hyprland) | Tiling/Wayland | ✅ 100% works |
+| **Ubuntu** | GNOME | Floating/Wayland | ⚠️ 60% (kitty, fish, scripts, opencode only) |
+| **Fedora** | GNOME | Floating/Wayland | ⚠️ 60% (same) |
+| **Debian** | GNOME | Floating/X11 | ⚠️ ~50% (no Hyprland, no II, X11-based) |
+| **Linux Mint** | Cinnamon | Floating/X11 | ⚠️ ~50% (same) |
+
+## If You Switch Distros
+
+If you ever move to another distro and want the same setup:
+1. Install Arch (or EndeavourOS, Manjaro)
+2. Install Hyprland
+3. Install Illogical-Impulse from AUR
+4. Clone your repo
+5. Copy config files to `~/.config/`
+6. Run `quickshell --config ii`
+
+Your repo is purpose-built for **Arch + Hyprland + II**. It's not meant for Ubuntu/Debian/Fedora.
+
+## Quick Reference: Where Things Are
+
+| Path | What's there |
+|------|-------------|
+| `~/.config/illogical-impulse/config.json` | ALL II settings (bar, theme, clock, weather, fonts, panel family) |
+| `~/.config/quickshell/ii/` | II engine code (100+ QML files from package, don't touch) |
+| `~/.config/quickshell/ii/panelFamilies/` | Available bar styles (ii, waffle) |
+| `~/.config/DankMaterialShell/` | DMS settings |
+| `~/.config/waybar/` | Waybar config (empty unless you create it) |
+| `/etc/xdg/waybar/config.jsonc` | Default Waybar config |
+| `/usr/share/quickshell/dms/` | DMS engine code (system-installed) |
+| `~/.config/hypr/custom/keybinds.lua` | All keyboard shortcuts |
+| `~/.config/hypr/custom/execs.lua` | Startup programs |
+| `~/.config/hypr/hypridle.conf` | Lock/sleep timeouts |
+| `~/.config/hypr/hyprlock.conf` | Lock screen appearance |
+
+## Your Keyboard Shortcuts (Keybinds)
+
+All keybinds are in `~/.config/hypr/custom/keybinds.lua`. They work the same across all bars (II, DMS, Waybar). The bar only changes visual appearance and click actions — not keyboard shortcuts.
+
+If a keybind isn't working (like Alt+N for Nepali calendar), check if the program it runs (like Quickshell) is still running. Switching to Waybar breaks Alt+N because it needs Quickshell.
