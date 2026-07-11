@@ -44,6 +44,8 @@ Hey there! 👋 This repo is **two things in one**:
 | [🐧 Distros](#distros) | What is a Linux distro? Arch vs Ubuntu vs Fedora |
 | [🪟 Display Servers](#display) | Wayland vs X11, compositors explained |
 | [🏗️ Architecture](#architecture) | How Hyprland + Quickshell + II fit together |
+| [📦 Full Stack](#stack) | Every component in your system — compositors, widgets, terminals, shells |
+| [🎬 Media Tools](#media) | Screenshot, recording, screen sharing, wallpaper, lock screen |
 | [🎯 3 Bars](#bars) | II vs DMS vs Waybar — which one for you |
 | [✨ Features](#features) | Keyboard shortcuts, mouse fix, Nepali cal, AI |
 | [🚀 Install](#install) | Clone, install packages, copy configs, done |
@@ -206,6 +208,97 @@ Quickshell is the engine (like Chrome). **II** and **DMS** are websites that run
 
 > 📖 [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) — full system deep-dive
 > 📖 [FILE_GUIDE.md](FILE_GUIDE.md) — every individual file explained
+
+---
+
+## 📦 Full System Stack
+<a id="stack"></a>
+
+```
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                          🧑 YOU (Keyboard + Mouse)                         ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+                                     │
+                                     ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  📱 YOUR APPS                                                                │
+│  🖥️ Kitty   🌐 Browser   📁 Dolphin   🤖 opencode   📝 Neovim              │
+└──────────────────────────────────────┬───────────────────────────────────────┘
+                                       │
+                                       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  🐚 SHELLS                              🖥️ TERMINALS                        │
+│  ★ Fish  │  Zsh  │  Bash  │ Nushell    ★ Kitty  │ Alacritty │ WezTerm      │
+└──────────────────────────────────────┬───────────────────────────────────────┘
+                                       │
+                                       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  ⚡ WIDGET ENGINES (bar, panels, lock screen)                                │
+│  ★ Quickshell  │  AGS  │  Eww  │  Fabric  │  Waybar                         │
+│                                                                              │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐                   │
+│  │ 🎯 II    │  │ 🌸 DMS   │  │ 🌺 Caelest│  │ 🦾 SNRY  │  ← you can swap│
+│  └──────────┘  └──────────┘  └──────────┘  └──────────┘                   │
+└──────────────────────────────────────┬───────────────────────────────────────┘
+                                       │
+                                       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  🪟 COMPOSITORS (window managers)                                           │
+│  ★ Hyprland  │  Sway  │  Niri  │  River  │  Wayfire  │  KWin  │  Mutter     │
+│  (arranges, animates, blurs, rounds corners)                                │
+└──────────────────────────────────────┬───────────────────────────────────────┘
+                                       │
+                                       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  🌐 WAYLAND (display protocol) + XWayland (backwards compat)                │
+│  Smooth · Secure · Modern · No screen tearing                               │
+└──────────────────────────────────────┬───────────────────────────────────────┘
+                                       │
+                                       ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  🐧 LINUX KERNEL                                                            │
+│  CPU · RAM · GPU · USB · Network · Disks                                    │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+**Not just your system — every alternative, compared.** This file explains each layer with what/why/when/reference:
+
+| Layer | ★ Current | Alternatives | Guide |
+|---|---|---|---|
+| Compositor | Hyprland | Sway, Niri, River, Wayfire, KWin, Mutter | [📖 STACK_GUIDE.md](STACK_GUIDE.md) |
+| Widget Engine | Quickshell | AGS, Eww, Fabric, Waybar | [📖 STACK_GUIDE.md](STACK_GUIDE.md) |
+| Shell Configs | II | Caelestia, DMS, SNRY, Lyne, Vroomies | [📖 STACK_GUIDE.md](STACK_GUIDE.md) |
+| Terminal | Kitty | Alacritty, WezTerm, Ghostty, Foot | [📖 STACK_GUIDE.md](STACK_GUIDE.md) |
+| Shell | Fish | Zsh, Bash, Nushell, Elvish | [📖 STACK_GUIDE.md](STACK_GUIDE.md) |
+| Launcher | Fuzzel | Rofi, Wofi, Tofi, Anyrun | [📖 STACK_GUIDE.md](STACK_GUIDE.md) |
+
+> 📖 [STACK_GUIDE.md](STACK_GUIDE.md) — every layer of the system with every alternative, fully compared
+
+---
+
+## 🎬 Media & Screen Tools
+<a id="media"></a>
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                      MEDIA TOOLKIT (what this repo uses)                     │
+│                                                                              │
+│  📸 Screenshot     ★ grim + slurp   │  Hyprshot   │  Flameshot              │
+│  🎥 Recording      ★ wf-recorder     │  OBS Studio │  GPU Screen Recorder   │
+│  📤 Screen Share   ★ xdg-desktop-portal-hyprland + PipeWire                 │
+│  🖼️ Wallpaper      ★ Hyprpaper       │  swww       │  mpvpaper              │
+│  🔒 Lock Screen    ★ Hyprlock        │  Swaylock   │  Waylock               │
+│  📋 Clipboard      ★ cliphist        │  CopyQ      │  Greenclip             │
+│  🔔 Notifications  ★ mako            │  dunst      │  fnott                 │
+│  🎨 Color Picker   ★ hyprpicker      │                                      │
+│  🔤 OCR            ★ tesseract + grim│                                      │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+**Every media tool explained** — what it does, why use it, how it looks, the exact commands:
+
+> 📖 [MEDIA_GUIDE.md](MEDIA_GUIDE.md) — screenshot, recording, sharing, wallpaper, lock screen, clipboard, notifications, and more
 
 ---
 
@@ -379,7 +472,9 @@ arch-hyprland-dotfiles/
 ├── 📋  FILE_GUIDE.md         ── Every file explained in detail
 ├── 🗺️  DIRECTORY_GUIDE.md    ── Linux filesystem for beginners
 ├── 🧠  KNOWLEDGE_BASE.md     ── Full system deep-dive
-└── 🚀  SETUP_GUIDE.md        ── Step-by-step install guide
+├── 🚀  SETUP_GUIDE.md        ── Step-by-step install guide
+├── 🏗️  STACK_GUIDE.md        ── Every component with alternatives (compositors, shells, etc.)
+└── 🎬  MEDIA_GUIDE.md        ── Screenshot, recording, sharing, wallpaper, lock screen
 ```
 
 ---
@@ -403,23 +498,31 @@ arch-hyprland-dotfiles/
        (Linux filesystem 101)
              │
              ▼
-    ④ 📋 FILE_GUIDE.md
-       (what every file does)
-             │
-             ▼
-    ⑤ 🧠 KNOWLEDGE_BASE.md
-       (full system explained)
-             │
-             ▼
-    ⑥ 🚀 SETUP_GUIDE.md
-       (fresh install guide)
+     ④ 📋 FILE_GUIDE.md
+        (what every file does)
+              │
+              ▼
+     ⑤ 🧠 KNOWLEDGE_BASE.md
+        (full system explained)
+              │
+              ▼
+     ⑥ 🏗️ STACK_GUIDE.md
+        (every component compared)
+              │
+              ▼
+     ⑦ 🎬 MEDIA_GUIDE.md
+        (screenshot, record, share, wallpaper)
+              │
+              ▼
+     ⑧ 🚀 SETUP_GUIDE.md
+        (fresh install guide)
 ```
 
 > **Start at the top. Work your way down. Or jump straight to what you need.**
 
 ---
 
-[🐧 Distros](#distros) · [🪟 Display](#display) · [🏗️ Architecture](#architecture) · [🎯 Bars](#bars) · [✨ Features](#features) · [🚀 Install](#install) · [🎨 Customize](#customize) · [🗺️ Repo](#repo) · [⌨️ Shortcuts](KEYBINDS.md) · [📚 Learn](#learn)
+[🐧 Distros](#distros) · [🪟 Display](#display) · [🏗️ Architecture](#architecture) · [📦 Stack](#stack) · [🎬 Media](#media) · [🎯 Bars](#bars) · [✨ Features](#features) · [🚀 Install](#install) · [🎨 Customize](#customize) · [🗺️ Repo](#repo) · [⌨️ Shortcuts](KEYBINDS.md) · [📚 Learn](#learn)
 
 > **"Everything is a file. Edit the file. Done."**
 
