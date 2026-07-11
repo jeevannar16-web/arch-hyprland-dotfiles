@@ -51,6 +51,7 @@ Hey there! 👋 This repo is **two things in one**:
 | [🔍 Launchers](LAUNCHERS.md) | Fuzzel vs Rofi vs Wofi vs Tofi vs Anyrun |
 | [📁 File Managers](FILE_MANAGERS.md) | Dolphin vs Thunar vs Yazi vs lf |
 | [🎬 Media Tools](MEDIA_GUIDE.md) | Screenshot, recording, screen sharing, wallpaper, lock screen |
+| [🧰 Your Tools](MY_TOOLS.md) | Everything installed on this system — try anything |
 | [🎯 3 Bars](#bars) | II vs DMS vs Waybar — which one for you |
 | [✨ Features](#features) | Keyboard shortcuts, mouse fix, Nepali cal, AI |
 | [🚀 Install](#install) | Clone, install packages, copy configs, done |
@@ -485,6 +486,7 @@ arch-hyprland-dotfiles/
 ├── 🐚  SHELLS.md             ── Shells compared (Fish, Zsh, Bash, Nushell...)
 ├── 🔍  LAUNCHERS.md          ── App launchers compared (Fuzzel, Rofi...)
 ├── 📁  FILE_MANAGERS.md      ── File managers compared (Dolphin, Yazi...)
+├── 🧰  MY_TOOLS.md           ── Everything on your system — try any tool
 └── 🎬  MEDIA_GUIDE.md        ── Screenshot, recording, sharing, wallpaper
 ```
 
@@ -522,10 +524,10 @@ arch-hyprland-dotfiles/
               │
           ┌───┼───┐───┐───┐───┐───┐
           ▼   ▼   ▼   ▼   ▼   ▼   ▼
-      🪟  ⚡  🖥️  🐚  🔍  📁  🎬
-      COMP WIDG TERM SHEL LAUN FILE MEDIA
-      O   -   -   -   -   -   -
-      S   ETS S   S   H   MGR GUIDE
+      🪟  ⚡  🖥️  🐚  🔍  📁  🧰  🎬
+      COMP WIDG TERM SHEL LAUN FILE YOUR MEDIA
+      O   -   -   -   -   -   TOOL GUIDE
+      S   ETS S   S   H   MGR S
               │
               ▼
      ⑦ 🚀 SETUP_GUIDE.md
@@ -536,7 +538,7 @@ arch-hyprland-dotfiles/
 
 ---
 
-[🐧 Distros](#distros) · [🪟 Display](#display) · [🏗️ Architecture](ARCHITECTURE.md) · [🪟 Compositors](COMPOSITORS.md) · [⚡ Widgets](WIDGETS.md) · [🖥️ Terminals](TERMINALS.md) · [🐚 Shells](SHELLS.md) · [🔍 Launchers](LAUNCHERS.md) · [📁 File Mgrs](FILE_MANAGERS.md) · [🎬 Media](MEDIA_GUIDE.md) · [🎯 Bars](#bars) · [✨ Features](#features) · [🚀 Install](#install) · [🎨 Customize](#customize) · [🗺️ Repo](#repo) · [⌨️ Shortcuts](KEYBINDS.md)
+[🐧 Distros](#distros) · [🪟 Display](#display) · [🏗️ Architecture](ARCHITECTURE.md) · [🪟 Compositors](COMPOSITORS.md) · [⚡ Widgets](WIDGETS.md) · [🖥️ Terminals](TERMINALS.md) · [🐚 Shells](SHELLS.md) · [🔍 Launchers](LAUNCHERS.md) · [📁 File Mgrs](FILE_MANAGERS.md) · [🧰 Your Tools](MY_TOOLS.md) · [🎬 Media](MEDIA_GUIDE.md) · [🎯 Bars](#bars) · [✨ Features](#features) · [🚀 Install](#install) · [🎨 Customize](#customize) · [🗺️ Repo](#repo) · [⌨️ Shortcuts](KEYBINDS.md)
 
 > **"Everything is a file. Edit the file. Done."**
 

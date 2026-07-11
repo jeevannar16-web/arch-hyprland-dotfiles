@@ -37,7 +37,7 @@
 | 3 | [📊 Comparison Tables](#3-comparison-tables) | Side-by-side feature matrices |
 | 4 | [🤔 Which Should I Pick?](#4-which-should-i-pick) | Decision tree for beginners |
 
-> 📖 Also see: [COMPOSITORS.md](COMPOSITORS.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [STACK_GUIDE.md](STACK_GUIDE.md)
+> 📖 Also see: [COMPOSITORS.md](COMPOSITORS.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [MY_TOOLS.md](MY_TOOLS.md)
 
 ---
 
@@ -703,7 +703,7 @@ These are **complete desktop shells** — full configurations that run on the Qu
 |------|---------------|
 | [COMPOSITORS.md](COMPOSITORS.md) | All Wayland compositors compared (Hyprland, Sway, Niri, etc.) |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Full system architecture — kernel to apps |
-| [STACK_GUIDE.md](STACK_GUIDE.md) | Every layer of the system with every alternative |
+| [MY_TOOLS.md](MY_TOOLS.md) | 🧰 Your system inventory — everything installed + how to try it |
 | [KEYBINDS.md](KEYBINDS.md) | All keyboard shortcuts in one printable page |
 | [README.md](README.md) | Start here — full beginner guide |
 | [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) | Deep-dive into every system component |

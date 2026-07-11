@@ -474,7 +474,7 @@ A **file manager** is the app you use to browse, copy, move, rename, and delete 
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
-> 🏗️ **See also:** [ARCHITECTURE.md](ARCHITECTURE.md) for the complete system architecture, and [STACK_GUIDE.md](STACK_GUIDE.md) for every component compared.
+> 🏗️ **See also:** [ARCHITECTURE.md](ARCHITECTURE.md) for the complete system architecture, and [MY_TOOLS.md](MY_TOOLS.md) for everything installed on this system.
 
 ---
 
@@ -483,7 +483,7 @@ A **file manager** is the app you use to browse, copy, move, rename, and delete 
 | File | What It Covers |
 |---|---|
 | [README.md](README.md) | 🏁 **START HERE** — beginner guide with quick wins |
-| [STACK_GUIDE.md](STACK_GUIDE.md) | 🏗️ Full system stack — compositors, terminals, shells, launchers, file managers |
+| [MY_TOOLS.md](MY_TOOLS.md) | 🧰 Your system inventory — everything installed + how to try it |
 | [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) | 🧠 Full system deep-dive |
 | [KEYBINDS.md](KEYBINDS.md) | ⌨️ All keyboard shortcuts in one printable page |
 | [FILE_GUIDE.md](FILE_GUIDE.md) | 📋 Every individual file explained |

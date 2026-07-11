@@ -91,13 +91,13 @@
 |---|-------|-----------|-------------|-------|
 | 1 | OS | ★ **Arch Linux** | Rolling-release distro — always current | [SETUP_GUIDE.md](SETUP_GUIDE.md) |
 | 2 | Display | ★ **Wayland** | Modern display protocol — secure, no tearing | [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) |
-| 3 | Compositor | ★ **Hyprland** | Tiling WM with animations, blur, rounded corners | [STACK_GUIDE.md](STACK_GUIDE.md) |
-| 4 | Widget Engine | ★ **Quickshell** | Qt/QML engine — draws bar, panels, lock screen | [STACK_GUIDE.md](STACK_GUIDE.md) |
-| 5 | Shell Config | ★ **Illogical Impulse (II)** | Material You desktop — bar + notifications + panels | [STACK_GUIDE.md](STACK_GUIDE.md) |
-| 6 | Terminal | ★ **Kitty** | GPU-accelerated — tabs, splits, image support | [STACK_GUIDE.md](STACK_GUIDE.md) |
-| 7 | Shell | ★ **Fish** | Autosuggestions + syntax highlighting out of the box | [STACK_GUIDE.md](STACK_GUIDE.md) |
-| 8 | Launcher | ★ **Fuzzel** | Fast Wayland-native app launcher | [STACK_GUIDE.md](STACK_GUIDE.md) |
-| 9 | File Manager | ★ **Dolphin** | Split pane, embedded terminal, file previews | [STACK_GUIDE.md](STACK_GUIDE.md) |
+| 3 | Compositor | ★ **Hyprland** | Tiling WM with animations, blur, rounded corners | [COMPOSITORS.md](COMPOSITORS.md) |
+| 4 | Widget Engine | ★ **Quickshell** | Qt/QML engine — draws bar, panels, lock screen | [WIDGETS.md](WIDGETS.md) |
+| 5 | Shell Config | ★ **Illogical Impulse (II)** | Material You desktop — bar + notifications + panels | [WIDGETS.md](WIDGETS.md) |
+| 6 | Terminal | ★ **Kitty** | GPU-accelerated — tabs, splits, image support | [TERMINALS.md](TERMINALS.md) |
+| 7 | Shell | ★ **Fish** | Autosuggestions + syntax highlighting out of the box | [SHELLS.md](SHELLS.md) |
+| 8 | Launcher | ★ **Fuzzel** | Fast Wayland-native app launcher | [LAUNCHERS.md](LAUNCHERS.md) |
+| 9 | File Manager | ★ **Dolphin** | Split pane, embedded terminal, file previews | [FILE_MANAGERS.md](FILE_MANAGERS.md) |
 | 10 | Keybinds | ★ **Hyprland keybinds** | Keyboard shortcuts for everything | [KEYBINDS.md](KEYBINDS.md) |
 | 11 | Media | ★ **grim + slurp + wf-recorder** | Screenshots and screen recording | [MEDIA_GUIDE.md](MEDIA_GUIDE.md) |
 | 12 | Repo Configs | ★ **dotfiles** | All config files organized by component | [FILE_GUIDE.md](FILE_GUIDE.md) |
@@ -132,11 +132,11 @@
 |-------|----------------|
 | [README.md](README.md) | 🏁 Start here — overview + install |
 | [SETUP_GUIDE.md](SETUP_GUIDE.md) | 🚀 Step-by-step installation |
-| [STACK_GUIDE.md](STACK_GUIDE.md) | 🏗️ Every component compared (compositors, widgets, terminals, shells) |
+| [MY_TOOLS.md](MY_TOOLS.md) | 🧰 Your system inventory — everything installed + how to try it |
 | [KEYBINDS.md](KEYBINDS.md) | ⌨️ All keyboard shortcuts |
 | [MEDIA_GUIDE.md](MEDIA_GUIDE.md) | 🎬 Screenshots, recording, screen sharing |
 | [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) | 🧠 Deep Linux concepts |
 | [FILE_GUIDE.md](FILE_GUIDE.md) | 📋 What every file in this repo does |
 | [DIRECTORY_GUIDE.md](DIRECTORY_GUIDE.md) | 🗺️ Linux filesystem explained |
 
-> **📖 Reading order for beginners:** README → ARCHITECTURE → SETUP_GUIDE → STACK_GUIDE → KEYBINDS → MEDIA_GUIDE
+> **📖 Reading order for beginners:** README → ARCHITECTURE → SETUP_GUIDE → MY_TOOLS → KEYBINDS → MEDIA_GUIDE

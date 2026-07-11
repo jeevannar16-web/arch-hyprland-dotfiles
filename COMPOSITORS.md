@@ -540,7 +540,7 @@ sudo pacman -S gnome
 | [ARCHITECTURE.md](./ARCHITECTURE.md) | System architecture overview |
 | [SETUP_GUIDE.md](./SETUP_GUIDE.md) | Fresh install walkthrough |
 | [KNOWLEDGE_BASE.md](./KNOWLEDGE_BASE.md) | Tips, tricks, and troubleshooting |
-| [STACK_GUIDE.md](./STACK_GUIDE.md) | Software stack overview |
+| [MY_TOOLS.md](./MY_TOOLS.md) | Your system inventory — everything installed |
 | [KEYBINDS.md](./KEYBINDS.md) | All keyboard shortcuts |
 
 ---

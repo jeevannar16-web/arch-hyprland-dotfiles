@@ -61,7 +61,7 @@ Every launcher lives at the same layer in the system stack:
 ```
 
 > 📖 [README.md](README.md) — [Architecture section](#architecture) for the full stack
-> 📖 [STACK_GUIDE.md](STACK_GUIDE.md) — every system component compared
+> 📖 [MY_TOOLS.md](MY_TOOLS.md) — everything installed on your system
 > 📖 [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) — full system deep-dive
 
 ---
@@ -573,7 +573,7 @@ Launchers are **completely independent** from the rest of the system. You can sw
 ```
 
 > 📖 [README.md](README.md) — [Architecture section](#architecture) for how layers connect
-> 📖 [STACK_GUIDE.md](STACK_GUIDE.md) — full system stack with every alternative
+> 📖 [MY_TOOLS.md](MY_TOOLS.md) — everything installed on your system
 > 📖 [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) — full system deep-dive
 
 ---
@@ -583,7 +583,7 @@ Launchers are **completely independent** from the rest of the system. You can sw
 | File | What It Covers |
 |---|---|
 | [README.md](README.md) | 🏁 **START HERE** — full system overview |
-| [STACK_GUIDE.md](STACK_GUIDE.md) | 🏗️ Every system component with alternatives |
+| [MY_TOOLS.md](MY_TOOLS.md) | 🧰 Your system inventory — everything installed + how to try it |
 | [KEYBINDS.md](KEYBINDS.md) | ⌨️ All keyboard shortcuts |
 | [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) | 🧠 Full system deep-dive |
 | [MEDIA_GUIDE.md](MEDIA_GUIDE.md) | 🎬 Screenshot, recording, wallpaper |
