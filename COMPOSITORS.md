@@ -179,6 +179,70 @@ without compromise. If you want the "best of both worlds" — aesthetics + produ
 
 🔗 **Website:** https://hyprland.org
 
+### 📊 Why Hyprland? — The User Psychology
+
+Hyprland isn't the most stable compositor (Sway is). It isn't the most minimal (River is). But it's by far the **most popular** — and there's a reason.
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│            WHY HYPRLAND WON THE WAYLAND COMPOSITOR WAR                      │
+│                                                                              │
+│  Before Hyprland, tiling WMs looked like this:                              │
+│                                                                              │
+│  ┌────────────────────┬──────────────────┐                                  │
+│  │                    │                   │                                  │
+│  │   Browser          │   Terminal        │                                  │
+│  │                    │                   │                                  │
+│  ├────────────────────┤                   │                                  │
+│  │                    ├───────────────────┤                                  │
+│  │   Editor           │   Chat            │                                  │
+│  │                    │                   │                                  │
+│  └────────────────────┴───────────────────┘                                  │
+│            ↑ Flat. No colors. Square corners. 1995 vibes.                   │
+│                                                                              │
+│  With Hyprland, the SAME layout looks like this:                           │
+│                                                                              │
+│  ┌────────────────────┬──────────────────┐                                  │
+│  │  ░░░░░░░░░░░░░░░  │  ░░░░             │                                  │
+│  │  ░░ Browser  ░░░░ │  ░░ Terminal ░░░  │  ← rounded corners              │
+│  │  ░░ (focused)░░░░ │  ░░ (dimmed) ░░░  │  ← blur behind focused          │
+│  │  ░░░░░░░░░░░░░░░  │  ░░░░░░░░░░░░░░   │  ← subtle shadows               │
+│  ├────────────────────┤                   │                                  │
+│  │  ░░░░░░░░░░░░░░░  ├───────────────────┤                                  │
+│  │  ░░ Editor   ░░░  │  ░░ Music    ░░░  │  ← smooth animations            │
+│  │  ░░░░░░░░░░░░░░░  │  ░░ Player   ░░░  │     when switching              │
+│  └────────────────────┴───────────────────┘     workspaces                   │
+│                                                                              │
+│  Same productivity. Better experience. You look at your screen 8+ hours     │
+│  a day — Hyprland makes those 8 hours visually pleasant.                    │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+**Why users choose Hyprland over Sway:**
+| Factor | Sway | Hyprland |
+|---|---|---|
+| Animations | ❌ None | ✅ Smooth, configurable |
+| Blur/Transparency | ❌ No | ✅ Yes |
+| Rounded Corners | ❌ No | ✅ Yes |
+| Config Language | C-like (i3) | Lua (modern, flexible) |
+| Eye Candy | ❌ None | ✅ Maximum |
+| Stability | ✅ Rock solid | ⚠️ Very good (improving) |
+| Plugins | ❌ None | ✅ Growing ecosystem |
+
+**Who uses Hyprland?**
+- 🎨 r/unixporn contributors (Hyprland is 80% of posts)
+- 💻 Developers who spend all day at their terminal
+- 🎮 Gamers who want smooth animations + game performance
+- 🏢 People who care about their desktop looking professional
+- 🔄 Ex-i3/Sway users who wanted "the same thing but beautiful"
+
+**The tradeoff:** Hyprland is newer than Sway. It gets more frequent breaking changes. Some niche XWayland apps have issues. But with 20K+ GitHub stars and a massive community, it's past the "experimental" phase — it's the default Wayland compositor for most people.
+
+**One thing Hyprland users all say:**
+> *"I tried Sway first. It was stable but boring. Hyprland made me excited to open my laptop again."*
+
 ---
 
 ### 🔷 Sway

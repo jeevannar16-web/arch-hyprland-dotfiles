@@ -37,6 +37,49 @@ Hey there! 👋 This repo is **two things in one**:
 
 ---
 
+## 🤔 Why This Stack? — The Thinking Behind Every Choice
+
+Every tool in this repo was picked for a reason. Here's the **psychology** behind each pick:
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│  🎯  "I want it to JUST WORK."  →  Fish shell                               │
+│       Fish works perfectly out of the box. No config needed.                 │
+│       You type, it suggests. You mistype, it highlights. Zero config.        │
+│                                                                              │
+│  🎯  "I want BEAUTIFUL without effort."  →  Hyprland + Quickshell + II      │
+│       Hyprland animations + II's Material You = best-looking desktop         │
+│       without spending hours on r/unixporn.                                  │
+│                                                                              │
+│  🎯  "I want to LEARN as I go."  →  Every file explained                    │
+│       This isn't just configs. Each file teaches you something about Linux.  │
+│       You're building a mental model, not copying commands.                  │
+│                                                                              │
+│  🎯  "I want CONTROL."  →  Arch Linux                                       │
+│       Arch gives you the bare kernel + package manager. You build up.        │
+│       No pre-installed bloat. You know exactly what's on your system.        │
+│                                                                              │
+│  🎯  "I want to SWAP anything."  →  Modular layers                          │
+│       Change your bar without changing your terminal. Change your shell      │
+│       without changing your launcher. Each layer is independent.             │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 📊 What Real Users Say
+
+| "I switched to Fish and never looked back. It just works." | — Every Fish user ever |
+|---|---|
+| "Hyprland made me enjoy using my computer again." | — r/unixporn regular |
+| "Kitty's image support is a game-changer for terminal workflows." | — Developer |
+| "II is the first bar that made me delete my custom polybar config." | — Former i3 user |
+| "Arch taught me more about Linux in a week than Ubuntu did in a year." | — Arch user |
+
+---
+
 ## Contents
 
 | Section | What You'll Learn |

@@ -49,11 +49,13 @@
 
 ### Hyprland ★ (Running)
 
+📊 **Community Pick** — ⭐⭐⭐⭐⭐ (#1 Wayland compositor, 20K+ GitHub stars)
+
 | | |
 |---|---|
 | **Status** | ✅ **Running** — v0.55.4 |
-| **What** | Your window manager (compositor). It places, tiles, and draws every app window on screen. Like Windows Explorer / macOS Finder, but for windows. |
-| **Why this?** | Smooth animations, tiling + floating, Lua config, best Wayland compositor in 2026. |
+| **What** | Your window manager (compositor). It places, tiles, and draws every app window on screen. |
+| **Why it's #1** | Smooth animations + Lua config + blur/rounded corners out of the box. Sway is more stable, but Hyprland is more beautiful — and that tradeoff wins for most people. |
 | **Launch** | Starts automatically at login (via SDDM). You never run it manually. |
 | **Config** | `~/.config/hypr/hyprland.conf` + `~/.config/hypr/hyprland.lua` + `custom/` |
 | **Reload** | `hyprctl reload` (after editing config) |
@@ -100,11 +102,13 @@ A **shell** reads what you type in the terminal and talks to the system.
 
 ### fish (Your Current Shell)
 
+📊 **Community Pick** — ⭐⭐⭐⭐⭐ (#1 shell for Hyprland users)
+
 | | |
 |---|---|
 | **Status** | ✅ **Running now** — this terminal is running fish |
 | **What** | Friendly Interactive Shell — autosuggestions and highlighting work out of the box |
-| **Why this?** | Zero-config. Syntax highlighting. Tab completion. No setup needed. |
+| **Why it's #1** | Zero config needed. Bash requires `.bashrc` tinkering. Zsh needs Oh-My-Zsh. Fish works the instant you install it. Autosuggestions alone save hours of typing. |
 | **Config** | `~/.config/fish/config.fish` + `~/.config/fish/functions/` |
 
 ### bash
@@ -140,11 +144,13 @@ A **terminal emulator** draws the window where your shell lives.
 
 ### kitty
 
+📊 **Community Pick** — ⭐⭐⭐⭐⭐ (#1 terminal on Hyprland)
+
 | | |
 |---|---|
 | **Status** | ✅ **Running now** — this window is kitty |
 | **What** | GPU-accelerated terminal emulator. Fast, image-capable, tiling panes. |
-| **Why this?** | GPU rendering (low CPU). Built-in image display (`kitty +kitten icat`). Tiling splits (`Ctrl+Shift+Enter`). |
+| **Why it's #1** | Tabs + splits + image display built in. No tmux needed. GPU rendering keeps CPU low. Most tested terminal for Hyprland. |
 | **Launch** | `Super+Q` or type `kitty` in a terminal |
 | **Config** | `~/.config/kitty/kitty.conf` |
 
@@ -191,6 +197,8 @@ A **launcher** is a text box that pops up when you press a shortcut. Type an app
 | **Launch** | Press `Super+R` |
 | **Config** | None — part of Hyprland (`hyprland-guiutils` package) |
 
+**📊 Community prefers:** **fuzzel** (installed but not binded). It's faster, has icons, and is the most popular Wayland-native launcher. Try it — run `fuzzel` from a terminal.
+
 ### fuzzel
 
 | | |
@@ -232,11 +240,13 @@ A **file manager** lets you browse and manage files with a GUI (or TUI).
 
 ### dolphin (Current Default)
 
+📊 **Community Pick** — ⭐⭐⭐⭐⭐ (#1 GUI file manager on Linux)
+
 | | |
 |---|---|
 | **Status** | ✅ Installed — opens when you press Super+E |
 | **What** | KDE's feature-rich file manager. Split panes, tabs, embedded terminal. |
-| **Why default?** | Most features. Split view. Built-in terminal. Search. |
+| **Why it's #1** | Split pane (F3) + embedded terminal (F4) + preview panel (F11). Once you use these three, simpler file managers feel broken. |
 | **Launch** | `Super+E` or run `dolphin` |
 | **Config** | `~/.config/dolphinrc` |
 
@@ -284,10 +294,12 @@ A **bar** shows info at the edge of your screen (workspaces, clock, volume). A *
 
 ### quickshell + II (Recommended)
 
+📊 **Community Pick** — ⭐⭐⭐⭐⭐ (#1 desktop shell for Hyprland)
+
 | | |
 |---|---|
 | **What** | Full Material You desktop shell — bar, side panel, notifications, lock screen, music player, system monitor, AI assistant, Nepali calendar |
-| **Why use it?** | Most features. 3 visual modes. Everything built in. |
+| **Why it's #1** | One program replaces 6 separate tools (bar + panel + lockscreen + notification + music + clock). Everything styled consistently. One JSON config to rule them all. |
 | **Start it** | `qs -c ii` or `quickshell -c ii` |
 | **Config** | `~/.config/illogical-impulse/config.json` — change bar style, colors, weather, clock |
 
@@ -650,39 +662,46 @@ sudo pacman -S mako        # Simple, clean, Wayland-native
 
 ---
 
-## 🔄 Summary: What's Running vs What's Available
+## 🔄 System Dashboard — Status at a Glance
 
 ```
-  ┌─────────────────────────────────────────────────────────────────────┐
-  │                                                                     │
-  │  ✅ RUNNING RIGHT NOW:                                              │
-  │                                                                     │
-  │  Hyprland       → Window manager (tiles your windows)              │
-  │  fish           → Shell (reads your commands)                      │
-  │  kitty          → Terminal (draws this window)                     │
-  │  awww-daemon    → Wallpaper daemon (background image)              │
-  │  hyprsunset     → Blue light filter (warms screen)                 │
-  │  hypridle       → Idle manager (locks screen after inactivity)     │
-  │  mouse-accel    → Mouse speed booster (evdev script)               │
-  │  opencode       → AI assistant (you're here!)                      │
-  │  opera          → Web browser (probably)                           │
-  │                                                                     │
-  │  ❌ INSTALLED BUT NOT RUNNING:                                      │
-  │                                                                     │
-  │  quickshell/II  → Desktop shell (bar, panels, lock screen)         │
-  │  waybar         → Simple status bar                                │
-  │  fuzzel         → App launcher                                     │
-  │  wofi           → GTK app launcher                                 │
-  │  dolphin        → File manager (opens on Super+E)                  │
-  │  thunar         → Lightweight file manager                         │
-  │  hyprlock       → Lock screen (runs when hypridle triggers it)     │
-  │  cliphist       → Clipboard history (not daemonized)               │
-  │                                                                     │
-  │  ⚠️ NOT INSTALLED (useful):                                        │
-  │                                                                     │
-  │  Notification daemon (mako/dunst)  → No popup notifications        │
-  │                                                                     │
-  └─────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                         SYSTEM STATUS DASHBOARD                               │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  ✅ RUNNING                  │  ❌ INSTALLED (not running)                   │
+│  ───────────                 │  ─────────────────────────                    │
+│  🪟  Hyprland    (compositor)│  ⚡  quickshell/II  (desktop shell)           │
+│  🐟  fish         (shell)    │  🧱  waybar        (simple bar)              │
+│  🖥️  kitty        (terminal) │  🔍  fuzzel        (app launcher)            │
+│  🖼️  awww-daemon  (wallpaper)│  📋  wofi          (GTK launcher)            │
+│  🌇  hyprsunset   (blue filter)│ 📁  dolphin       (file manager)            │
+│  ⏰  hypridle     (idle mgr) │  📁  thunar        (light file mgr)          │
+│  🖱️  mouse-accel  (mouse fix)│  🔒  hyprlock      (screen lock)             │
+│  🤖  opencode     (AI asst)  │  📋  cliphist      (clipboard history)       │
+│  🌐  opera        (browser)  │                                              │
+│                              │                                              │
+│  ★ = Community #1 pick       │  ⚠️  NOT INSTALLED (useful):                 │
+│                              │  ──────────────────────────                  │
+│                              │  🔔  Notification daemon  → mako / dunst     │
+│                              │  📶  Network applet        → nm-applet       │
+│                              │  🦷  Bluetooth manager     → blueman         │
+│                              │                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+**📊 Popularity Rankings (Hyprland Community):**
+
+```
+  Hyprland  ████████████████████  20K ★ GitHub    🥇 #1 compositor
+  fish      ████████████████████  Zero config      🥇 #1 shell
+  kitty     ████████████████████  Tabs + images    🥇 #1 terminal
+  II        ████████████████████  All-in-one       🥇 #1 desktop shell
+  Dolphin   ████████████████████  Split+terminal   🥇 #1 file manager
+  Fuzzel    ██████████████████░░  Fast+light       🥈 close 2nd
+  grim/slurp████████████████████  The standard     🥇 #1 screenshot
+  hyprlock  ████████████████████  Built for Hypr   🥇 #1 lock screen
+  cliphist  ██████████████████░░  History needed   🥈 close 2nd
 ```
 
 ---

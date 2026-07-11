@@ -64,6 +64,32 @@ Take screenshots of your screen, a window, or a region.
 - **Looks:** When you run `slurp`, your cursor turns into a **crosshair (+)**. Click and drag to draw a rectangle. The selected region highlights while everything else dims slightly. Release to capture.
 - **Ref:** <https://sr.ht/~emersion/grim/> | <https://github.com/emersion/slurp>
 
+```
+  ┌──────────────────────────────────────────────────────────────────────────────┐
+  │                                                                              │
+  │  📊 WHY grim+slurp IS THE STANDARD                                          │
+  │                                                                              │
+  │  grim + slurp are the "ls and grep" of Wayland screenshots — they're        │
+  │  everywhere because they do ONE thing each, and they do it perfectly.        │
+  │                                                                              │
+  │   • grim → captures a rectangle of pixels (full screen by default)          │
+  │   • slurp → lets you SELECT a rectangle with your mouse                     │
+  │                                                                              │
+  │  Every other screenshot tool is a FANCIER wrapper around this combo.        │
+  │  Hyprshot is grim+slurp with Hyprland logic. Flameshot adds a GUI.          │
+  │  But the foundation is always grim + slurp.                                 │
+  │                                                                              │
+  │  They win because:                                                           │
+  │  ✅ Zero GUI dependencies — work on any setup, even headless                │
+  │  ✅ Pipeable — `grim -g "$(slurp)" - | wl-copy` (no files)                 │
+  │  ✅ Composable — combine with hyprctl, jq, swappy, tesseract               │
+  │  ✅ Minimal — tiny binaries, <5MB each                                     │
+  │                                                                              │
+  │  The Wayland ecosystem design philosophy: small tools that chain together.  │
+  │                                                                              │
+  └──────────────────────────────────────────────────────────────────────────────┘
+```
+
 ### Hyprshot
 
 - **What:** Screenshot tool built specifically for Hyprland. Has modes for full screen, active window, region, and workspace.

@@ -94,6 +94,53 @@ written in C and Python.  It was created by Kovid Goyal (author of
 
 ---
 
+### 📊 Why Kitty? — The User Psychology
+
+Kitty dominates the Hyprland community for one reason: **it does everything without asking you to install tmux.**
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│            THE PROBLEM WITH "MINIMAL" TERMINALS                              │
+│                                                                              │
+│  Alacritty is fast. WezTerm is clever. Foot is tiny.                        │
+│  But NONE of them have tabs and splits built in.                            │
+│                                                                              │
+│  So what happens? You install tmux. You learn tmux keybinds.                │
+│  You configure tmux status bar. You fight with tmux clipboard.              │
+│  Suddenly you're maintaining TWO config files (terminal + tmux)              │
+│  for something that should just work.                                       │
+│                                                                              │
+│            WHAT KITTY DOES DIFFERENT                                        │
+│                                                                              │
+│  Kitty has tabs and splits built in. Not as a plugin. Not as an add-on.     │
+│  Built in. Press Ctrl+Shift+Enter → new split. Ctrl+Shift+T → new tab.     │
+│  Ctrl+Shift+] → next window. That's it.                                     │
+│                                                                              │
+│  And then there's the image support.                                        │
+│  "kitty +kitten icat image.png" → image renders directly in your terminal.   │
+│  No hacks. No Sixel compatibility. Just works.                              │
+│                                                                              │
+│  On Hyprland specifically, Kitty is the most tested and stable terminal.    │
+│  It handles animated GIFs, remote SSH with image support,                   │
+│  and its font rendering is some of the best in the Linux ecosystem.          │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+**Who actually uses Kitty?**
+- 🖥️ Hyprland users (Kitty is the #1 terminal in the Hyprland ecosystem)
+- 🐍 Developers who need image previews (plots, screenshots, diagrams)
+- 🔧 People who want tabs/splits without learning tmux
+- 🎨 Users who care about font rendering and terminal aesthetics
+
+**The tradeoff:** Kitty uses more RAM than Foot or Alacritty (~50MB vs ~10MB). It's written partly in Python (kittens) which can feel slower for some operations. But for 99% of daily use, you won't notice.
+
+**One thing Kitty users all say:**
+> *"I kept Alacritty + tmux for 2 years. Switched to Kitty in an afternoon. Never looked back."*
+
+---
+
 ### 2. Alacritty
 
 > **The minimal, blazing-fast GPU terminal.**

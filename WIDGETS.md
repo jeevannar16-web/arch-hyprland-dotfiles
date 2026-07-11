@@ -367,6 +367,51 @@ These are **complete desktop shells** — full configurations that run on the Qu
 
 **Config file:** `~/.config/illogical-impulse/config.json`
 
+### 📊 Why Quickshell + II? — The User Psychology
+
+Quickshell + II is the "default" Hyprland setup for one reason: **it gives you a complete desktop experience in one package.**
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│  BEFORE QUICKSHELL / II:                                                     │
+│                                                                              │
+│  To get a "modern desktop" on Hyprland, you needed:                         │
+│  • Waybar (bar) + mako (notifications) + hyprlock (lock screen)             │
+│  + wlogout (power menu) + rofi (launcher) + cliphist (clipboard)            │
+│  + ...each with its own config, its own syntax, its own quirks.             │
+│                                                                              │
+│  WITH QUICKSHELL + II:                                                       │
+│                                                                              │
+│  One program. One config file. Does everything.                              │
+│                                                                              │
+│  Bar ─── Panel ─── Lock Screen ─── Notifications ─── Music Widget           │
+│  ─── System Monitor ─── AI Assistant ─── Nepali Calendar                    │
+│                                                                              │
+│  All in one package. All styled consistently (Material You).                │
+│  All configurable from one JSON file.                                       │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+**Quickshell vs Waybar — the choice is really about scope:**
+| Factor | Waybar | Quickshell + II |
+|---|---|---|
+| What you get | Just a bar | Bar + panels + lock + notifications + more |
+| Config format | JSON + CSS | QML (programmable) |
+| Visual quality | Solid colors, basic icons | Material You, blur, glass, gradients |
+| Learning curve | Low (JSON + CSS) | Medium (QML is new syntax) |
+| Lock screen | ❌ Need separate tool | ✅ Built in |
+| Wallpaper integration | ❌ Separate | ✅ Picks colors from wallpaper |
+| Performance | 🪶 Lightweight | ⚡ GPU-accelerated |
+
+**Who uses Quickshell + II?** People who want their desktop to look like a modern OS (Android 12+, macOS) without hacking together 7 separate tools. Hyprland enthusiasts who post on r/unixporn. Anyone who tried Waybar and thought "this is fine, but I want more."
+
+**The tradeoff:** II is more complex than Waybar. It uses more resources (~200MB RAM vs Waybar's ~30MB). QML has a learning curve. But for most people, the all-in-one experience is worth it.
+
+**One thing Quickshell users say:**
+> *"I had 6 different programs managing my desktop. Now I have one. My config folder went from 12 files to 1."*
+
 ---
 
 ### 🌸 Caelestia

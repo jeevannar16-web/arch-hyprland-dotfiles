@@ -98,6 +98,52 @@ A **file manager** is the app you use to browse, copy, move, rename, and delete 
 
 > 💡 **Tip:** Dolphin works great on Hyprland even though it's a KDE app. You don't need KDE Plasma — just install `dolphin` and `kio` packages.
 
+### 📊 Why Dolphin? — The User Psychology
+
+Dolphin is the "power user's file manager." It doesn't try to be simple — it tries to be complete.
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│  THE FILE MANAGER SPECTRUM:                                                  │
+│                                                                              │
+│  Minimal ←──────────────────────────────────────────────────→ Feature-rich  │
+│                                                                              │
+│  Thunar            Nautilus           Yazi (TUI)            ★ DOLPHIN ★    │
+│  (fast, simple)   (GNOME clean)      (keyboard-driven)     (everything)     │
+│                                                                              │
+│  WHY PEOPLE PICK DOLPHIN:                                                   │
+│                                                                              │
+│  • Split pane (F3) → see two folders at once. Drag files between them.      │
+│  • Embedded terminal (F4) → run commands without leaving the file manager.  │
+│  • Preview panel (F11) → see file contents without opening them.            │
+│  • Breadcrumb nav → click any folder in the path bar to jump.               │
+│  • Tabs → multiple folders in one window.                                    │
+│                                                                              │
+│  Once you get used to F3 + F4 + F11, other file managers feel "broken"      │
+│  because you keep pressing those keys and nothing happens.                   │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+**Why users choose Dolphin over alternatives:**
+| Factor | Thunar | Nautilus | Dolphin |
+|---|---|---|---|
+| Split Pane | ❌ | ❌ | ✅ (F3) |
+| Embedded Terminal | ❌ | ❌ | ✅ (F4) |
+| Preview Panel | ❌ | ✅ Limited | ✅ (F11) |
+| Tabs | ❌ | ✅ | ✅ |
+| Network Browsing | ✅ Basic | ✅ Basic | ✅ SMB/FTP/SFTP |
+| Keyboard Shortcuts | ⚠️ Basic | ⚠️ Basic | ✅ Full |
+| Startup Speed | ⚡ Fast | ⚡ Fast | ⏳ Slower |
+
+**Who uses Dolphin?** Power users, developers, and anyone who manages files all day. People who have tried "simpler" file managers and found them limiting. Ex-Windows users who want something as capable as Explorer (but better).
+
+**The tradeoff:** Dolphin takes 1-2 seconds to open vs Thunar's instant launch. It's a KDE app with KDE dependencies. But once it's open, nothing else matches its feature density.
+
+**One thing Dolphin users say:**
+> *"I tried Thunar. It was fast. But Dolphin's split pane + terminal combo is irreplaceable once you get used to it."*
+
 ---
 
 ## 2. 🪶 Thunar — XFCE

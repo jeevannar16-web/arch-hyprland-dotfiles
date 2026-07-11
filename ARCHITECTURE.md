@@ -47,6 +47,33 @@
 
 > **💡 Key insight:** Each layer is **independent**. Swap your shell without changing your terminal. Swap your compositor without changing your shell. Mix and match freely.
 
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│  📊 WHY THIS ARCHITECTURE WINS                                              │
+│                                                                              │
+│  Windows and macOS give you ONE stack (fixed). Linux gives you a buffet.    │
+│                                                                              │
+│        Windows:                        Linux (your setup):                   │
+│        ─────────                       ────────────────                      │
+│        Explorer (can't swap)           Hyprland  OR  Sway  OR  Niri          │
+│        Terminal (can't swap)           Kitty     OR  Alacritty  OR  Foot     │
+│        Notepad (can't swap)            Fish      OR  Zsh  OR  Bash          │
+│        Taskbar (can't swap)            II        OR  DMS  OR  Waybar        │
+│                                                                              │
+│  The Unix philosophy: each tool does ONE thing. Choose the best for YOU.    │
+│                                                                              │
+│  This means:                                                                 │
+│  • Loving Hyprland's animations but want a simpler bar? → Switch to Waybar  │
+│  • Want to try Nushell while keeping all other tools? → Type "nu"           │
+│  • Need a different terminal for coding? → Install wezterm alongside kitty  │
+│                                                                              │
+│  In 2026, the Linux Wayland ecosystem has reached "critical mass" —          │
+│  every layer has multiple mature, production-ready choices.                  │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
 ---
 
 ## 2. ⌨️ Input Interaction Flow

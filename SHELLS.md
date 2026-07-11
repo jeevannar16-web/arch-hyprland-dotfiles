@@ -115,6 +115,47 @@ web_config
 
 ---
 
+### 📊 Why Fish? — The User Psychology
+
+Fish isn't just "another shell" — it solves a **real frustration**: most shells require hours of config to be usable. Fish flips that.
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│                 THE PROBLEM WITH BASH / ZSH                                  │
+│                                                                              │
+│  You install Linux. You open the terminal.                                   │
+│  It's a white text on black background. No colors. No suggestions.           │
+│  You spend 3 hours copying dotfiles from r/unixporn.                         │
+│  Your prompt looks cool... but typing still feels like 1992.                 │
+│                                                                              │
+│                 WHAT FISH CHANGES                                            │
+│                                                                              │
+│  Type "git com" → Fish suggests "git commit" (in grey, before you type it)   │
+│  Type "rm -rf /" → Fish highlights it in RED (danger!)                       │
+│  Type "cd" → Fish shows you directories as you tab through them              │
+│  Type "docker ps --" → Fish shows ALL docker flags in a dropdown             │
+│                                                                              │
+│  All of this works the INSTANT you install Fish. Zero config. Zero plugins.  │
+│  That's why it's NOT "just another shell" — it's a fundamentally            │
+│  different philosophy: the shell should adapt to YOU, not the other way.     │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+
+**Who actually uses Fish?** Developers, sysadmins, and anyone who types in a terminal more than 10 minutes a day. It's particularly popular among:
+- 🐍 Python/JS devs who want autocomplete for their tools
+- 🐳 Docker users who type long container commands
+- 🎓 Linux beginners who want training wheels without sacrificing power
+- 🏢 People who use 10+ CLI tools daily and are tired of remembering flags
+
+**The tradeoff:** Fish isn't fully POSIX-compliant. Some Bash scripts won't run in Fish. But Fish has built-in `bash -c` fallback, and most scripts handle the shebang (`#!/bin/bash`) correctly — they'll use Bash, not Fish.
+
+**One thing Fish users all say:**
+> *"I tried Fish for a weekend. I never went back. Typing in Bash now feels like dial-up."*
+
+---
+
 ## Zsh — The Customizer's Paradise
 
 > **Infinitely configurable through plugins and frameworks.**
