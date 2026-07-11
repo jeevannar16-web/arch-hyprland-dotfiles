@@ -8,3 +8,7 @@ hl.bind("SUPER + W", hl.dsp.exec_cmd("$HOME/.local/bin/random_wallpaper.sh"), { 
 
 hl.bind("CTRL + SHIFT + P", hl.dsp.exec_cmd("playerctl play-pause"), { description = "Media: Play/Pause" })
 hl.bind("CTRL + SHIFT + B", hl.dsp.exec_cmd("playerctl position 0"), { description = "Media: Restart current song" })
+
+hl.bind("SUPER + H", hl.dsp.exec_cmd("kitty --hold -e $HOME/.local/bin/jarvis-cmd listen"), { description = "Jarvis: Voice command" })
+hl.bind("SUPER + SHIFT + H", hl.dsp.exec_cmd("kitty --hold -e $HOME/.local/bin/jarvis-cmd test"), { description = "Jarvis: Voice test mode" })
+hl.bind("SUPER + J", hl.dsp.exec_cmd("kitty -e $HOME/.local/bin/jarvis-cmd once"), { description = "Jarvis: AI command" })

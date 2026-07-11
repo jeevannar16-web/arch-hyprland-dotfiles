@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+set -e
+VENV="$HOME/.local/share/jarvis-env"
+DIR="$HOME/.config/jarvis"
+MODEL="$DIR/models"
+AUDIO="/tmp/jarvis_cmd.wav"
+
+mkdir -p "$MODEL"
+
+AI_MODE=false
+[ "$1" = "ai" ] && AI_MODE=true
+
+# Don't pause music in always-on AI mode
+if ! $AI_MODE; then
+  WAS_PLAYING=false
+  playerctl status 2>/dev/null | grep -q "^Playing$" && WAS_PLAYING=true
+  $WAS_PLAYING && echo "⏸️ Pausing music..." && playerctl pause 2>/dev/null || true
+
+  cleanup() {
+    $WAS_PLAYING && echo "▶️ Resuming music..." && playerctl play 2>/dev/null || true
+  }
+  trap cleanup EXIT
+fi
+
+case "${1:-listen}" in
+  listen)
+    if ! "$VENV/bin/python3" "$DIR/listen.py" "$AUDIO"; then
+      echo "No audio captured. Try again."
+      exit 1
+    fi
+
+    echo "🧠 Transcribing..."
+    TEXT=$("$VENV/bin/python3" "$DIR/transcribe.py" "$AUDIO" 2>&1)
+    echo "You said: $TEXT"
+
+    if [ -n "$TEXT" ]; then
+      echo "⚡ Executing..."
+      "$VENV/bin/python3" "$DIR/actions.py" "$TEXT" 2>&1
+    else
+      echo "🤖 I didn't catch that"
+    fi
+    echo "Done. Close this window or press any key."
+    ;;
+
+  once)
+    "$VENV/bin/python3" "$DIR/jarvis-ai.py"
+    ;; 
+
+  ai)
+    echo "⚠️ AI mode runs via Super+J (one-shot). For loop: kitty -e 'while true; do jarvis once; done'"
+    ;;
+
+  transcribe)
+    "$VENV/bin/python3" "$DIR/transcribe.py" "$2"
+    ;;
+
+  "test")
+    echo "🎤 Jarvis TEST MODE"
+    echo "==================="
+    if ! "$VENV/bin/python3" "$DIR/listen.py" "$AUDIO"; then
+      echo "No audio captured."
+      exit 1
+    fi
+    echo "🧠 Transcribing..."
+    TEXT=$("$VENV/bin/python3" "$DIR/transcribe.py" "$AUDIO" 2>&1)
+    echo "You said: $TEXT"
+    if [ -n "$TEXT" ]; then
+      echo "⚡ Dry-run execution:"
+      "$VENV/bin/python3" "$DIR/actions.py" "$TEXT" --dry-run 2>&1
+    else
+      echo "🤖 Nothing recognized"
+    fi
+    echo "Done. Close this window or press any key."
+    ;;
+
+  *)
+    echo "Usage: jarvis [listen|test|ai|once]"
+    exit 1
+    ;;
+esac

@@ -80,7 +80,7 @@
       "workspaceZoom": 1.07
     },
     "thumbnailPath": "",
-    "wallpaperPath": "/home/Jeevan/Pictures/Wallpapers/fall-echo-tries.png",
+    "wallpaperPath": "/home/Jeevan/Pictures/Wallpapers/Lofi - Study.png",
     "widgets": {
       "clock": {
         "cookie": {
@@ -119,8 +119,8 @@
         "showOnlyWhenLocked": false,
         "style": "cookie",
         "styleLocked": "cookie",
-        "x": 915,
-        "y": 325
+        "x": 1425,
+        "y": 725
       },
       "weather": {
         "enable": false,
@@ -510,7 +510,7 @@
       ]
     },
     "bar": {
-      "bottom": true,
+      "bottom": false,
       "leftAlignApps": false
     },
     "calendar": {
