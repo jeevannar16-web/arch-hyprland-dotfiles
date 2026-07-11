@@ -44,8 +44,13 @@ Hey there! 👋 This repo is **two things in one**:
 | [🐧 Distros](#distros) | What is a Linux distro? Arch vs Ubuntu vs Fedora |
 | [🪟 Display Servers](#display) | Wayland vs X11, compositors explained |
 | [🏗️ Architecture](#architecture) | How Hyprland + Quickshell + II fit together |
-| [📦 Full Stack](#stack) | Every component in your system — compositors, widgets, terminals, shells |
-| [🎬 Media Tools](#media) | Screenshot, recording, screen sharing, wallpaper, lock screen |
+| [🪟 Compositors](COMPOSITORS.md) | Every Wayland window manager compared |
+| [⚡ Widgets](WIDGETS.md) | Widget engines + Quickshell configs (II, Caelestia, etc.) |
+| [🖥️ Terminals](TERMINALS.md) | Kitty vs Alacritty vs WezTerm vs Ghostty vs Foot |
+| [🐚 Shells](SHELLS.md) | Fish vs Zsh vs Bash vs Nushell vs Elvish |
+| [🔍 Launchers](LAUNCHERS.md) | Fuzzel vs Rofi vs Wofi vs Tofi vs Anyrun |
+| [📁 File Managers](FILE_MANAGERS.md) | Dolphin vs Thunar vs Yazi vs lf |
+| [🎬 Media Tools](MEDIA_GUIDE.md) | Screenshot, recording, screen sharing, wallpaper, lock screen |
 | [🎯 3 Bars](#bars) | II vs DMS vs Waybar — which one for you |
 | [✨ Features](#features) | Keyboard shortcuts, mouse fix, Nepali cal, AI |
 | [🚀 Install](#install) | Clone, install packages, copy configs, done |
@@ -261,18 +266,18 @@ Quickshell is the engine (like Chrome). **II** and **DMS** are websites that run
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Not just your system — every alternative, compared.** This file explains each layer with what/why/when/reference:
+**Not just your system — every alternative, compared.** Each layer has its own dedicated guide:
 
-| Layer | ★ Current | Alternatives | Guide |
+| Layer | ★ Current | What to Try | Guide |
 |---|---|---|---|
-| Compositor | Hyprland | Sway, Niri, River, Wayfire, KWin, Mutter | [📖 STACK_GUIDE.md](STACK_GUIDE.md) |
-| Widget Engine | Quickshell | AGS, Eww, Fabric, Waybar | [📖 STACK_GUIDE.md](STACK_GUIDE.md) |
-| Shell Configs | II | Caelestia, DMS, SNRY, Lyne, Vroomies | [📖 STACK_GUIDE.md](STACK_GUIDE.md) |
-| Terminal | Kitty | Alacritty, WezTerm, Ghostty, Foot | [📖 STACK_GUIDE.md](STACK_GUIDE.md) |
-| Shell | Fish | Zsh, Bash, Nushell, Elvish | [📖 STACK_GUIDE.md](STACK_GUIDE.md) |
-| Launcher | Fuzzel | Rofi, Wofi, Tofi, Anyrun | [📖 STACK_GUIDE.md](STACK_GUIDE.md) |
-
-> 📖 [STACK_GUIDE.md](STACK_GUIDE.md) — every layer of the system with every alternative, fully compared
+| Compositor | Hyprland | Sway, Niri, River, Wayfire | [📖 COMPOSITORS.md](COMPOSITORS.md) |
+| Widget Engine | Quickshell | AGS, Eww, Fabric, Waybar | [📖 WIDGETS.md](WIDGETS.md) |
+| Shell Configs | II | Caelestia, DMS, SNRY, Lyne | [📖 WIDGETS.md](WIDGETS.md) |
+| Terminal | Kitty | Alacritty, WezTerm, Ghostty, Foot | [📖 TERMINALS.md](TERMINALS.md) |
+| Shell | Fish | Zsh, Bash, Nushell, Elvish | [📖 SHELLS.md](SHELLS.md) |
+| Launcher | Fuzzel | Rofi, Wofi, Tofi, Anyrun | [📖 LAUNCHERS.md](LAUNCHERS.md) |
+| File Manager | Dolphin | Thunar, Yazi, lf | [📖 FILE_MANAGERS.md](FILE_MANAGERS.md) |
+| Media Tools | grim+slurp | Hyprshot, Flameshot, OBS | [📖 MEDIA_GUIDE.md](MEDIA_GUIDE.md) |
 
 ---
 
@@ -473,8 +478,14 @@ arch-hyprland-dotfiles/
 ├── 🗺️  DIRECTORY_GUIDE.md    ── Linux filesystem for beginners
 ├── 🧠  KNOWLEDGE_BASE.md     ── Full system deep-dive
 ├── 🚀  SETUP_GUIDE.md        ── Step-by-step install guide
-├── 🏗️  STACK_GUIDE.md        ── Every component with alternatives (compositors, shells, etc.)
-└── 🎬  MEDIA_GUIDE.md        ── Screenshot, recording, sharing, wallpaper, lock screen
+├── 🏗️  ARCHITECTURE.md       ── How the whole system stack fits together
+├── 🪟  COMPOSITORS.md        ── Window managers compared (Hyprland, Sway, Niri...)
+├── ⚡  WIDGETS.md            ── Widget engines + shell configs (II, Caelestia...)
+├── 🖥️  TERMINALS.md          ── Terminal emulators compared (Kitty, Alacritty...)
+├── 🐚  SHELLS.md             ── Shells compared (Fish, Zsh, Bash, Nushell...)
+├── 🔍  LAUNCHERS.md          ── App launchers compared (Fuzzel, Rofi...)
+├── 📁  FILE_MANAGERS.md      ── File managers compared (Dolphin, Yazi...)
+└── 🎬  MEDIA_GUIDE.md        ── Screenshot, recording, sharing, wallpaper
 ```
 
 ---
@@ -506,15 +517,18 @@ arch-hyprland-dotfiles/
         (full system explained)
               │
               ▼
-     ⑥ 🏗️ STACK_GUIDE.md
-        (every component compared)
+     ⑥ 🏗️ ARCHITECTURE.md
+        (system stack overview)
+              │
+          ┌───┼───┐───┐───┐───┐───┐
+          ▼   ▼   ▼   ▼   ▼   ▼   ▼
+      🪟  ⚡  🖥️  🐚  🔍  📁  🎬
+      COMP WIDG TERM SHEL LAUN FILE MEDIA
+      O   -   -   -   -   -   -
+      S   ETS S   S   H   MGR GUIDE
               │
               ▼
-     ⑦ 🎬 MEDIA_GUIDE.md
-        (screenshot, record, share, wallpaper)
-              │
-              ▼
-     ⑧ 🚀 SETUP_GUIDE.md
+     ⑦ 🚀 SETUP_GUIDE.md
         (fresh install guide)
 ```
 
@@ -522,7 +536,7 @@ arch-hyprland-dotfiles/
 
 ---
 
-[🐧 Distros](#distros) · [🪟 Display](#display) · [🏗️ Architecture](#architecture) · [📦 Stack](#stack) · [🎬 Media](#media) · [🎯 Bars](#bars) · [✨ Features](#features) · [🚀 Install](#install) · [🎨 Customize](#customize) · [🗺️ Repo](#repo) · [⌨️ Shortcuts](KEYBINDS.md) · [📚 Learn](#learn)
+[🐧 Distros](#distros) · [🪟 Display](#display) · [🏗️ Architecture](ARCHITECTURE.md) · [🪟 Compositors](COMPOSITORS.md) · [⚡ Widgets](WIDGETS.md) · [🖥️ Terminals](TERMINALS.md) · [🐚 Shells](SHELLS.md) · [🔍 Launchers](LAUNCHERS.md) · [📁 File Mgrs](FILE_MANAGERS.md) · [🎬 Media](MEDIA_GUIDE.md) · [🎯 Bars](#bars) · [✨ Features](#features) · [🚀 Install](#install) · [🎨 Customize](#customize) · [🗺️ Repo](#repo) · [⌨️ Shortcuts](KEYBINDS.md)
 
 > **"Everything is a file. Edit the file. Done."**
 
