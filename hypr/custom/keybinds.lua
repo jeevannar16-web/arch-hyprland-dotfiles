@@ -12,3 +12,4 @@ hl.bind("CTRL + SHIFT + B", hl.dsp.exec_cmd("playerctl position 0"), { descripti
 hl.bind("SUPER + H", hl.dsp.exec_cmd("kitty --hold -e $HOME/.local/bin/jarvis-cmd listen"), { description = "Jarvis: Voice command" })
 hl.bind("SUPER + SHIFT + H", hl.dsp.exec_cmd("kitty --hold -e $HOME/.local/bin/jarvis-cmd test"), { description = "Jarvis: Voice test mode" })
 hl.bind("SUPER + J", hl.dsp.exec_cmd("kitty -e $HOME/.local/bin/jarvis-cmd once"), { description = "Jarvis: AI command" })
+hl.bind("SUPER + K", hl.dsp.exec_cmd("$HOME/.local/bin/ollama-chat"), { description = "Ollama: Local AI chat" })
