@@ -1,62 +1,67 @@
 # 🖥️ Desktop Shells — Try Before You Pick
 
 > These are **visual desktop shells** (bars, menus, widgets) — NOT terminal shells (Bash/Fish/Zsh).
-> Your current setup: **II** running on **Quickshell** engine.
+
+## What's Installed
+
+```
+📁 ~/.config/
+├── 📁 quickshell/
+│   ├── 📁 ii/          ← II / ii-vynx  [Super+Shift+I]
+│   └── 📁 sshell/      ← sshell        [Super+Shift+S]
+│
+📁 ~/.local/src/ambxst/  ← Ambxst        [Super+Shift+A]
+```
 
 ## Quick Comparison
 
-| Shell | Engine | RAM | Looks like | Risk to current setup |
-|-------|--------|-----|------------|----------------------|
-| **II** (current) | Quickshell | ~200MB | Material You sidebar | — |
-| **ii-vynx** | Quickshell | ~200MB | II with tweaks | Safe — overlays II folder |
-| **sshell** | Quickshell | ~150MB | II lite, simpler | Safe — separate folder |
-| **Ambxst** | Quickshell | ~200MB | Modern, feature-rich | Safe — standalone command |
-| **JaKooLit** | waybar/rofi | ~80MB | Traditional Linux rice | Replaces config (backup protects you) |
-| **Ax-Shell** | Quickshell | ~200MB | Old Ambxst | ❌ Dead — use Ambxst instead |
+| Shell | Engine | RAM | Looks like | Status |
+|-------|--------|-----|------------|--------|
+| **II / ii-vynx** | Quickshell | ~200MB | Material You sidebar | ✅ Installed |
+| **sshell** | Quickshell | ~150MB | II lite, simpler | ✅ Installed |
+| **Ambxst** | Quickshell | ~200MB | Modern, feature-rich | ✅ Installed |
+| **JaKooLit** | waybar/rofi | ~80MB | Traditional Linux rice | ❌ Not yet |
 
 ## Tree View
 
 ```
-Quickshell-based (what you have now):
-├── II (current)
-├── ii-vynx (II upgraded)
-├── sshell (II lite)
-└── Ambxst (II pro — AI, OCR, game mode, etc.)
+Quickshell shells (all installed, switch anytime):
+├── Super+Shift+I → II / ii-vynx  (your original)
+├── Super+Shift+S → sshell         (lighter alternative)
+└── Super+Shift+A → Ambxst         (feature-rich)
 
-Traditional tools:
-└── JaKooLit (waybar + rofi — lighter but different look)
+Traditional (not installed):
+└── JaKooLit — waybar/rofi (lighter but different)
 ```
 
-## How to Try (Risk-Free)
+## Switch Between Shells
 
+| Keybind | Shell | Command |
+|---------|-------|---------|
+| `Super+Shift+I` | II / ii-vynx | `killall qs; qs -c ii &` |
+| `Super+Shift+S` | sshell | `killall qs; qs -p ~/.config/quickshell/sshell/shell.qml &` |
+| `Super+Shift+A` | Ambxst | `killall qs; ambxst &` |
+
+## Revert Any Shell
+
+### ii-vynx → original II
 ```bash
-# 1. BACKUP first
-cp -a ~/.config ~/.config-backup-$(date +%Y%m%d)
-
-# 2. Try one shell at a time
-# Restore anytime:
-#   rm -rf ~/.config && mv ~/.config-backup-* ~/.config
+rm -rf ~/.config/quickshell/ii
+cp -a ~/.config/quickshell/ii.backup* ~/.config/quickshell/ii
 ```
 
-### ii-vynx
-```
-git clone https://github.com/vaguesyntax/ii-vynx.git --recurse-submodules
-cp -r ii-vynx/dots/.config/quickshell/ii ~/.config/quickshell/
-# Restart Quickshell (Super+Ctrl+R)
-# Revert: restore ii folder from backup
+### sshell
+```bash
+rm -rf ~/.config/quickshell/sshell
 ```
 
 ### Ambxst
-```
-curl -sL get.axeni.de/ambxst | sh
-ambxst install hyprland
-ambxst  # launch it
-# Revert: remove Ambxst line from hyprland.conf + delete ~/.local/share/ambxst/
+```bash
+ambxst goodbye
+rm -f ~/.local/bin/ambxst
 ```
 
-### JaKooLit
-```
-git clone --depth=1 https://github.com/JaKooLit/Hyprland-Dots.git
-cd Hyprland-Dots && ./copy.sh
-# Revert: restore entire ~/.config from backup
+### JaKooLit (if installed later)
+```bash
+rm -rf ~/.config && mv ~/.config-backup-* ~/.config
 ```

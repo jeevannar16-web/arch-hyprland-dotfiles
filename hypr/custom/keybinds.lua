@@ -20,3 +20,4 @@ hl.bind("SUPER + A", hl.dsp.exec_cmd("$HOME/.local/bin/ambxst run dashboard"), {
 hl.bind("SUPER + D", hl.dsp.exec_cmd("$HOME/.local/bin/ambxst run launcher"), { description = "Ambxst: Launcher" })
 hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd("killall qs 2>/dev/null; ambxst &"), { description = "Ambxst: Launch shell" })
 hl.bind("SUPER + SHIFT + I", hl.dsp.exec_cmd("killall qs 2>/dev/null; qs -c ii &"), { description = "II: Launch shell" })
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("killall qs 2>/dev/null; qs -p $HOME/.config/quickshell/sshell/shell.qml &"), { description = "sshell: Launch shell" })
