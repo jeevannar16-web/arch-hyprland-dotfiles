@@ -91,3 +91,10 @@ illogical-impulse/installed_*
 
 # Auto-generated systemd targets
 systemd/user/hyprland-session.target
+
+# Qt theming auto-generated
+qt5ct/
+qt6ct/
+
+# Discord/Vencord
+vesktop/
