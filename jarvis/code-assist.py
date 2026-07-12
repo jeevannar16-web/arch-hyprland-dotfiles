@@ -26,21 +26,25 @@ else:
     if inp:
         folder = os.path.expanduser(inp)
     else:
-        print("\nSelect folder (type to filter, Enter to pick, Esc to cancel):")
-        picker = os.path.expanduser("~/.local/bin/fzf")
-        if os.path.exists(picker):
-            try:
-                result = subprocess.run(
-                    ["bash", "-c", f"find {home} -maxdepth 4 -type d ! -path '*/\\.*' ! -path '*/yay/*' ! -path '*/gopath/*' ! -path '*/node_modules/*' ! -path '*/go/pkg/*' ! -path '*/.cache/*' 2>/dev/null | {picker} --height=20 --prompt='Folder: '"],
-                    capture_output=True, text=True, timeout=60
-                )
-                folder = result.stdout.strip()
-                if not folder:
-                    folder = home
-            except subprocess.TimeoutExpired:
-                folder = home
-            except Exception:
-                folder = home
+        print("\nRecent project folders:")
+        dirs = []
+        seen = set()
+        for base in [home + '/Desktop', home + '/Documents', home + '/Projects', home]:
+            if os.path.isdir(base):
+                for d in sorted(os.listdir(base)):
+                    p = os.path.join(base, d)
+                    if os.path.isdir(p) and not d.startswith('.') and p not in seen:
+                        dirs.append(p)
+                        seen.add(p)
+        for i, d in enumerate(dirs, 1):
+            print(f"  {i:2d}. {d.replace(home, '~')}")
+        print()
+        inp = input("Pick number or type full path: ").strip()
+        if inp.isdigit():
+            idx = int(inp) - 1
+            folder = dirs[idx] if 0 <= idx < len(dirs) else home
+        elif inp:
+            folder = os.path.expanduser(inp)
         else:
             folder = home
 model = sys.argv[2] if len(sys.argv) > 2 else "qwen2.5-coder:1.5b"
