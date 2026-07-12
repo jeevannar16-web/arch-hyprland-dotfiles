@@ -51,7 +51,7 @@ Hey there! 👋 This repo is **two things in one**:
 │       without spending hours on r/unixporn.                                  │
 │                                                                              │
 │  🎯  "I want CHOICE."  →  4 desktop shells, 9 Ambxst themes                 │
-│       Switch between II / Ambxst / DMS / sshell instantly.                   │
+│       Switch between II / Ambxst / DMS / sshell / Tripathiji / Rumda.        │
 │       Change Ambxst themes with one command.                                 │
 │                                                                              │
 │  🎯  "I want AI on my desktop."  →  Ollama + Jarvis                         │
@@ -239,16 +239,18 @@ Hey there! 👋 This repo is **two things in one**:
 ## ⏱️ Install Times — What You Can Download
 
 ```
-SHELL              INSTALL TIME     SUDO?     EASY?     COMMAND
-══════════════════════════════════════════════════════════════════════════
-Ambxst               2-3 minutes    No        ✅        curl -L get.axeni.de/ambxst | sh
-II (via AUR)         2-3 minutes    No        ✅        yay -S illogical-impulse-git
-DMS                 2-3 minutes    Yes       ✅        yay -S dankmaterial-shell
-sshell               2-3 minutes    No        ✅        Manual clone + copy
-──────────────────────────────────────────────────────────────────────────
-Noctalia           30-60 minutes    Yes       ❌        Needs meson + gcc + 30+ libs
-hyprfabricated      5-30 minutes    Yes       ❌        Needs Fabric + Python deps
-ML4W Dotfiles      10-30 minutes    Yes       ❌        Needs pacman packages
+SHELL              INSTALL TIME     SUDO?     EASY?     RESOURCE (GitHub)
+══════════════════════════════════════════════════════════════════════════════════════
+Ambxst               2-3 minutes    No        ✅        github.com/Axenide/ax-shell
+II (via AUR)         2-3 minutes    No        ✅        github.com/clsty/illogical-impulse
+DMS                 2-3 minutes    Yes       ✅        github.com/AvengeMedia/DankMaterialShell
+sshell               2-3 minutes    No        ✅        Manually extracted from II
+Tripathiji           2-3 minutes    No        ✅        github.com/tripathiji1312/quickshell
+Rumda                2-3 minutes    No        ✅        github.com/Nytril-ark/rumda
+──────────────────────────────────────────────────────────────────────────────────────
+Noctalia           30-60 minutes    Yes       ❌        github.com/noctalia-dev/noctalia-shell
+hyprfabricated      5-30 minutes    Yes       ❌        github.com/notusknot/hyprfabricated
+ML4W Dotfiles      10-30 minutes    Yes       ❌        github.com/mylinuxforwork/dotfiles
 ```
 
 **Why the difference?** Quickshell shells are just config files + QML. No compilation.
@@ -261,7 +263,7 @@ C++ shells (like Noctalia) need a full build toolchain. Python shells need pip +
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│  All 4 shells run on QUICKSHELL — same engine, different configs.           │
+│  All 6 shells run on QUICKSHELL — same engine, different configs.           │
 │  Switch in ~2 seconds. No compilation, no package install needed.            │
 └──────────────────────────────────────────────────────────────────────────────┘
 
@@ -283,7 +285,8 @@ C++ shells (like Noctalia) need a full build toolchain. Python shells need pip +
 │                     │   ✓ Weather         │                    │             │
 │                     │   ✓ tmux manager    │                    │             │
 ├─────────────────────┴─────────────────────┴────────────────────┴─────────────┤
-│  Switch: Super+Shift+I  │  Super+Shift+A  │  dms run  │  Super+Shift+S    │
+│  Switch: Super+Shift+I  │  Super+Shift+A  │  dms run  │  Super+Shift+S  │  Super+Shift+T  │  Super+Shift+R
+GitHub: [II](https://github.com/clsty/illogical-impulse)  │  [Ambxst](https://github.com/Axenide/ax-shell)  │  [DMS](https://github.com/AvengeMedia/DankMaterialShell)  │  ─  │  [Tripathiji](https://github.com/tripathiji1312/quickshell)  │  [Rumda](https://github.com/Nytril-ark/rumda)    │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 

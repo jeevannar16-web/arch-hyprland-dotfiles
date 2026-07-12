@@ -13,16 +13,18 @@
 ## ⏱️ INSTALL TIME QUICK REFERENCE
 
 ```
-SHELL               TYPE              INSTALL TIME    SUDO NEEDED   EASY?
-══════════════════════════════════════════════════════════════════════════
-Ambxst              Quickshell (QML)    2-3 minutes     No (curl)    ✅
-II                  Quickshell (QML)    2-3 minutes     No (AUR)     ✅
-DMS                 Quickshell (QML)    2-3 minutes     Yes (pacman) ✅
-sshell              Quickshell (QML)    2-3 minutes     No (manual)  ✅
-──────────────────────────────────────────────────────────────────────────
-Noctalia            C++23 native       30-60 minutes    Yes (bldeps) ❌
-hyprfabricated      Python/Fabric       5-30 minutes    Yes (pacman) ❌
-ML4W Dotfiles       QML + Shell        10-30 minutes    Yes (pacman) ❌
+SHELL               TYPE              INSTALL TIME    SUDO NEEDED   EASY?     GITHUB
+═══════════════════════════════════════════════════════════════════════════════════════════
+Ambxst              Quickshell (QML)    2-3 minutes     No (curl)    ✅        Axenide/ax-shell
+II                  Quickshell (QML)    2-3 minutes     No (AUR)     ✅        clsty/illogical-impulse
+Tripathiji          Quickshell (QML)    2-3 minutes     No (git)     ✅        tripathiji1312/quickshell
+Rumda               Quickshell (QML)    2-3 minutes     No (git)     ✅        Nytril-ark/rumda
+DMS                 Quickshell (QML)    2-3 minutes     Yes (pacman) ✅        AvengeMedia/DankMaterialShell
+sshell              Quickshell (QML)    2-3 minutes     No (manual)  ✅        (extracted from II)
+───────────────────────────────────────────────────────────────────────────────────────────
+Noctalia            C++23 native       30-60 minutes    Yes (bldeps) ❌        noctalia-dev/noctalia-shell
+hyprfabricated      Python/Fabric       5-30 minutes    Yes (pacman) ❌        notusknot/hyprfabricated
+ML4W Dotfiles       QML + Shell        10-30 minutes    Yes (pacman) ❌        mylinuxforwork/dotfiles
 ```
 
 - **Quickshell shells** = fastest to install (just clone + copy config)
@@ -94,7 +96,7 @@ ML4W Dotfiles       QML + Shell        10-30 minutes    Yes (pacman) ❌
 ## ▸ SPEED COMPARISON — WHY THE DIFFERENCE?
 
 ```
-QUICKSHELL SHELLS (II, Ambxst, DMS, sshell)
+QUICKSHELL SHELLS (II, Ambxst, Tripathiji, DMS, sshell)
 ═══════════════════════════════════════════════════════════════
   Switch time:  ~2 seconds
   Why so fast?  All share the same `qs` process.
@@ -138,14 +140,14 @@ DOTFILE DISTROS (ML4W)
 ## ▸ INSTALLED SHELLS — SIDE BY SIDE
 
 ```
-FEATURE              II            AMBXST              DMS
-══════════════════════════════════════════════════════════════════
-Framework            Quickshell    Quickshell          Quickshell
-Config format        QML + JSON    12 JSON files       JSON
-Switch keybind       Super+Shift+I Super+Shift+A       dms run
-Themes               1 (built-in)  9 presets           1
-Dashboard            ✗             ✓ (Super+D)         ✗
-AI Assistant         ✓             ✓ (Super+A)         ✗
+FEATURE              II            AMBXST              TRIPATHIJI        DMS
+═══════════════════════════════════════════════════════════════════════════════════
+Framework            Quickshell    Quickshell          Quickshell        Quickshell
+Config format        QML + JSON    12 JSON files       JSON + pywal      JSON
+Switch keybind       Super+Shift+I Super+Shift+A       Super+Shift+T     dms run
+Themes               1 (built-in)  9 presets           pywal dynamic     1
+Dashboard            ✗             ✓ (Super+D)         ✓                 ✗
+AI Assistant         ✓             ✓ (Super+A)         ✗                 ✗
 App Launcher         ✓             ✓ (Super+Super_L)   ✗
 Clipboard            ✗             ✓ (Super+V)         ✗
 Emoji picker         ✗             ✓ (Super+.)         ✗
@@ -162,7 +164,7 @@ tmux manager         ✗             ✓ (Super+T)         ✗
 Weather              ✗             ✓ (in dashboard)    ✗
 System monitor       ✗             ✓ (in dashboard)    ✗
 ────────────────────────────────────────────────────────────────
-FEATURE RATING       ████░░ 40%   ██████████ 100%     ██░░░░ 20%
+FEATURE RATING       ████░░ 40%   ██████████ 100%     ██████░ 60%     ██░░░░ 20%
 ```
 
 ---
@@ -212,17 +214,17 @@ ambxst-preset
 ## ▸ NOT INSTALLED — FOR REFERENCE
 
 ```
-SHELL           FRAMEWORK       STARS   INSTALL TIME    BLOCKER
-══════════════════════════════════════════════════════════════════
-Noctalia        C++23 native    8.6k    15-60 min       Needs sudo for
-                (Wayland+GL)                            30+ build deps
+SHELL           FRAMEWORK       STARS   INSTALL TIME    GITHUB                          BLOCKER
+═══════════════════════════════════════════════════════════════════════════════════════════════════
+Noctalia        C++23 native    8.6k    15-60 min       noctalia-dev/noctalia-shell     Needs sudo for
+                (Wayland+GL)                                                             30+ build deps
 
-hyprfabricated  Python/Fabric   180     5-30 min        Archived Jan 2026.
-                (Ax-Shell fork)                         Needs sudo + Fabric
+hyprfabricated  Python/Fabric   180     5-30 min        notusknot/hyprfabricated        Archived Jan 2026.
+                (Ax-Shell fork)                                                          Needs sudo + Fabric
 
-ML4W dotfiles   QML+Shell       4.9k    10-30 min       Replaces whole
-                                                        ~/.config/. Needs
-                                                        sudo for packages
+ML4W dotfiles   QML+Shell       4.9k    10-30 min       mylinuxforwork/dotfiles         Replaces whole
+                                                                                         ~/.config/. Needs
+                                                                                         sudo for packages
 ```
 
 ---
@@ -258,15 +260,17 @@ ML4W dotfiles   QML+Shell       4.9k    10-30 min       Replaces whole
                                               │
                                               ▼
                                      ┌────────────────┐
-                                     │  Want minimal  │
-                                     │  + material?   │
-                                     └───────┬────────┘
-                                          │       │
-                                          ▼       ▼
-                                     ┌────────┐ ┌──────┐
-                                     │  DMS   │ │ Am-  │
-                                     │(mtrl)  │ │bxst  │
-                                     └────────┘ └──────┘
+          │  Want minimal  │
+          │  + material?   │
+          └───────┬────────┘
+               │       │
+               ▼       ▼
+          ┌────────┐ ┌──────────┐
+          │  DMS   │ │TRIPATHIJI│
+          │(mtrl)  │ │ pywal    │
+          └────────┘ │ bar+dash │
+                     │ +sidebar │
+                     └──────────┘
 ```
 
 ---
@@ -275,10 +279,12 @@ ML4W dotfiles   QML+Shell       4.9k    10-30 min       Replaces whole
 
 ```bash
 # Switch between installed shells
-Super+Shift+I    →  II shell (daily driver)
-Super+Shift+A    →  Ambxst (9 themes, all features)
-Super+Shift+S    →  sshell (minimal)
-dms run          →  DMS (Material Design)
+Super+Shift+I    →  II (github.com/clsty/illogical-impulse)
+Super+Shift+A    →  Ambxst (github.com/Axenide/ax-shell)
+Super+Shift+S    →  sshell (minimal, extracted from II)
+Super+Shift+T    →  Tripathiji (github.com/tripathiji1312/quickshell)
+Super+Shift+R    →  Rumda (github.com/Nytril-ark/rumda)
+dms run          →  DMS (github.com/AvengeMedia/DankMaterialShell)
 
 # Switch Ambxst themes
 ambxst-preset                          # List all presets

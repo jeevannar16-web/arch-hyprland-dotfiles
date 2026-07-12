@@ -261,12 +261,16 @@ hl.config({
 
         follow_mouse = 1,
         off_window_axis_events = 2,
+        accel_profile = "flat",
+    sensitivity = 0.85,
 
-        touchpad = {
-            natural_scroll = true,
+    touchpad = {
+            natural_scroll = false,
             disable_while_typing = true,
-            clickfinger_behavior = true,
-            scroll_factor = 0.7
+            tap_to_click = true,
+            drag_lock = true,
+            scroll_factor = 2.0,
+            middle_button_emulation = true
         }
     },
 

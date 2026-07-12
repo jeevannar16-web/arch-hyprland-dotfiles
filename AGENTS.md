@@ -19,12 +19,14 @@ You are continuing work on Jeevan's Arch/Hyprland dotfiles repo. Read this first
 ### Desktop shells (Quickshell-based) — 4 installed
 All Quickshell-based = instant switch (~2 seconds). No build/install needed.
 
-| Shell | Switch | Config Location |
-|-------|--------|----------------|
-| **II** (daily driver) | `Super+Shift+I` or `qs -c ii` | `~/.config/quickshell/ii/` |
-| **Ambxst** (rich, 9 presets) | `Super+Shift+A` or `ambxst` | `~/.config/ambxst/` (12 JSON) |
-| **DMS** (Material Design) | `dms run` | `~/.config/DankMaterialShell/` |
-| **sshell** (minimal) | `Super+Shift+S` | `~/.config/quickshell/sshell/` |
+| Shell | Switch | Config Location | GitHub |
+|-------|--------|----------------|--------|
+| **II** (daily driver) | `Super+Shift+I` or `qs -c ii` | `~/.config/quickshell/ii/` | [illogical-impulse](https://github.com/clsty/illogical-impulse) |
+| **Ambxst** (rich, 9 presets) | `Super+Shift+A` or `ambxst` | `~/.config/ambxst/` (12 JSON) | [ax-shell](https://github.com/Axenide/ax-shell) |
+| **DMS** (Material Design) | `dms run` | `~/.config/DankMaterialShell/` | [DankMaterialShell](https://github.com/AvengeMedia/DankMaterialShell) |
+| **sshell** (minimal) | `Super+Shift+S` | `~/.config/quickshell/sshell/` | (extracted from II) |
+| **Tripathiji** (modular, pywal) | `Super+Shift+T` or `tripathiji` | `~/.config/quickshell/tripathiji/` | [tripathiji1312/quickshell](https://github.com/tripathiji1312/quickshell) |
+| **Rumda** (cat-themed, vertical bar) | `Super+Shift+R` or `rumda` | `~/.config/rumda/common/quickshell/` | [Nytril-ark/rumda](https://github.com/Nytril-ark/rumda) |
 
 Ambxst preset switcher: `~/.local/bin/ambxst-preset "Preset Name"`
 - 9 presets: Ambxst Default, Caelestiax, Dotsquared, Frutiger Aero, Frutiger Aqua, GNOME, Liquid Glass, Manga, Retro
@@ -69,6 +71,8 @@ All the critical ones:
 - II shell: fully restored from backup (ii-vynx overlay removed), fixed bar hiding, notification popup schema mismatch, AI model crashes, missing translation/wallpaper files
 - Ambxst: installation verified, all 9 presets cycled and working, wallpaper picker tested, all features functional
 - DMS: confirmed installed at `/usr/bin/dms`, config at `~/.config/DankMaterialShell/`
+- **Tripathiji shell**: installed at `~/.config/quickshell/tripathiji/` (144 stars, 1.1.0). QML-based, pywal theming, bar+OSD+launcher+dashboard+sidebar+notifications+control center. Launches via `qs -c tripathiji` or `Super+Shift+T`. Fonts Inter+MateriaIcons installed locally to `~/.local/share/fonts/`; pywal (`~/.local/venv/pywal/bin/wal`) provides dynamic colors. shell.json symlinked via launcher script. Audio uses `wpctl`. Known: notification daemon may conflict with existing shell's notif server; dashboard/sidebar/launcher features rich.
+- **Rumda shell**: installed at `~/.config/rumda/common/quickshell/` (243 stars, Nytril-ark/rumda). Unique vertical bar (48px wide, left side), cat mascot animation, dashboard, controls. Launches via `quickshell -p ~/.config/rumda/common/quickshell/shell.qml` or `rumda` or `Super+Shift+R`. Full repo at `~/.config/rumda/` (needed for SVG icons and config). Light/dark theme toggle. Uses its own QML module system (`qs.*`). Known: missing some SVG icons (non-critical), needs aww wallpaper daemon for full functionality.
 - Noctalia: considered but blocked — needs `sudo pacman -S` for 30+ build deps (no sudo)
 - hyprfabricated: skipped — archived repo, Fabric-based, needs sudo
 - ML4W dotfiles: skipped — replaces entire ~/.config/, needs sudo
