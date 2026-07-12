@@ -1,0 +1,65 @@
+(defpoll cpu :interval "2s" "top -bn1 | grep 'Cpu(s)' | awk '{print $2}' | cut -d'%' -f1")
+(defpoll mem :interval "2s" "free -m | awk '/Mem:/ {printf \"%.0f\", $3/$2 * 100}'")
+(defpoll disk :interval "30s" "df -h / | awk 'NR==2 {print $5}'")
+(defpoll uptime :interval "60s" "uptime -p | sed 's/up //'")
+(defpoll date_str :interval "1s" "date '+%I:%M %p'")
+(defpoll hname :interval "3600s" "uname -n")
+
+(defwidget sysmon []
+  (box :class "sysmon-window"
+    :orientation "v"
+    :spacing 12
+    :space-evenly false
+    (box :class "header" :orientation "h" :spacing 6
+      (label :text "󰍹" :class "icon")
+      (label :text hname :class "hostname"))
+    (box :class "sep" :orientation "h")
+    (box :class "row" :orientation "h" :spacing 8
+      (label :text "CPU" :class "label")
+      (box :class "bar-bg" :vexpand false :hexpand true
+        (box :class "bar-fill cpu"))
+      (label :text cpu :class "perc"))
+    (box :class "row" :orientation "h" :spacing 8
+      (label :text "MEM" :class "label")
+      (box :class "bar-bg" :vexpand false :hexpand true
+        (box :class "bar-fill mem"))
+      (label :text mem :class "perc"))
+    (box :class "row" :orientation "h" :spacing 8
+      (label :text "DISK" :class "label")
+      (box :class "bar-bg" :vexpand false :hexpand true
+        (box :class "bar-fill disk"))
+      (label :text disk :class "perc"))
+    (box :class "sep" :orientation "h")
+    (box :class "row" :orientation "h" :spacing 6
+      (label :text "󰅐" :class "icon")
+      (label :text uptime :class "value"))
+    (box :class "row" :orientation "h" :spacing 6
+      (label :text "󰃰" :class "icon")
+      (label :text date_str :class "value"))
+    (box :class "sep" :orientation "h")
+    (button :onclick "eww close sysmon" :class "quit-btn"
+      (label :text "󰐥 Close"))))
+
+(defwindow sysmon
+  :monitor 0
+  :stacking "fg"
+  :geometry (geometry :x "10px" :y "50%"
+    :width "260px" :height "320px" :anchor "top left")
+  :reserve (struts :distance "0px")
+  :windowtype "normal"
+  (sysmon))
+
+(defwindow bar
+  :monitor 0
+  :stacking "fg"
+  :geometry (geometry :x "50%" :y "0%"
+    :width "100%" :height "36px" :anchor "top center")
+  :reserve (struts :side "top" :distance "36px")
+  :windowtype "dock"
+  (box :class "bar-window"
+    :orientation "h"
+    :spacing 0
+    (label :text "    " :class "bar-icon")
+    (box :hexpand true)
+    (label :text date_str :class "bar-date")
+    (label :text "  ")))

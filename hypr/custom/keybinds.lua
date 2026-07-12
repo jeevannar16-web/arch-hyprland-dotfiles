@@ -21,3 +21,7 @@ hl.bind("SUPER + D", hl.dsp.exec_cmd("$HOME/.local/bin/ambxst run launcher"), { 
 hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd("killall qs 2>/dev/null; ambxst &"), { description = "Ambxst: Launch shell" })
 hl.bind("SUPER + SHIFT + I", hl.dsp.exec_cmd("killall qs 2>/dev/null; qs -c ii &"), { description = "II: Launch shell" })
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("killall qs 2>/dev/null; qs -p $HOME/.config/quickshell/sshell/shell.qml &"), { description = "sshell: Launch shell" })
+
+-- EWW widget keybinds
+hl.bind("SUPER + E", hl.dsp.exec_cmd("$HOME/.config/eww/toggle-sysmon.sh"), { description = "EWW: Toggle system monitor" })
+hl.bind("SUPER + SHIFT + E", hl.dsp.exec_cmd("$HOME/.config/eww/toggle-bar.sh"), { description = "EWW: Toggle top bar" })

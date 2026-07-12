@@ -1,16 +1,27 @@
 {
   "ai": {
-    "extraModels": [
+    "models": [
       {
-        "api_format": "openai",
-        "description": "This is a custom model. Edit the config to add more! | Anyway, this is DeepSeek R1 Distill LLaMA 70B",
-        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
-        "homepage": "https://openrouter.ai/deepseek/deepseek-r1-distill-llama-70b:free",
-        "icon": "spark-symbolic",
-        "key_get_link": "https://openrouter.ai/settings/keys",
-        "key_id": "openrouter",
-        "model": "deepseek/deepseek-r1-distill-llama-70b:free",
-        "name": "Custom: DS R1 Dstl. LLaMA 70B",
+        "openrouter": [
+          {
+            "modelProvider": "google",
+            "title": "Gemini 2.5 Flash",
+            "value": "gemini-2.5-flash"
+          }
+        ]
+      },
+      {
+        "google": []
+      }
+    ],
+    "otherModels": [
+      {
+        "api_format": "mistral",
+        "endpoint": "https://api.mistral.ai/v1/chat/completions",
+        "icon": "mistral-symbolic",
+        "key_id": "mistral",
+        "model": "mistral-medium-2505",
+        "name": "Mistral Medium",
         "requires_key": true
       }
     ],
@@ -18,9 +29,12 @@
     "tool": "functions"
   },
   "appearance": {
+    "customColorSchemes": [],
+    "defaultBorderRadius": 18,
     "extraBackgroundTint": true,
     "fakeScreenRounding": 1,
     "fonts": {
+      "enableCustom": false,
       "expressive": "Space Grotesk",
       "iconNerd": "JetBrains Mono NF",
       "main": "Google Sans Flex",
@@ -33,6 +47,8 @@
       "accentColor": "",
       "type": "auto"
     },
+    "sharpMode": false,
+    "toggleWindowRounding": true,
     "transparency": {
       "automatic": true,
       "backgroundTransparency": 0.11,
@@ -49,7 +65,8 @@
         "harmony": 0.6,
         "termFgBoost": 0.35
       }
-    }
+    },
+    "wrappedFrameThickness": 10
   },
   "apps": {
     "bluetooth": "kcmshell6 kcm_bluetooth",
@@ -70,7 +87,24 @@
     }
   },
   "background": {
+    "animateWallpaperChanges": true,
+    "enable": true,
     "hideWhenFullscreen": true,
+    "mediaMode": {
+      "backgroundAnimation": {
+        "enable": true,
+        "speedScale": 10
+      },
+      "backgroundBlurRadius": 120,
+      "backgroundOpacity": 50,
+      "backgroundShape": "Square",
+      "changeShellColor": true,
+      "enableBackgroundAnimation": true,
+      "syllable": {
+        "textHighlightStyle": 0
+      },
+      "togglePerMonitor": false
+    },
     "parallax": {
       "autoVertical": false,
       "enableSidebar": false,
@@ -80,11 +114,15 @@
       "workspaceZoom": 1.07
     },
     "thumbnailPath": "",
-    "wallpaperPath": "/home/Jeevan/Pictures/Wallpapers/marina-bay-sands.png",
+    "transitionType": "radial",
+    "wallpaperPath": "/home/Jeevan/Pictures/Wallpapers/default.jpg",
     "widgets": {
       "clock": {
         "cookie": {
           "aiStyling": false,
+          "aiStylingModel": "gemini",
+          "backgroundShape": "Arch",
+          "backgroundStyle": "cookie",
           "constantlyRotate": false,
           "dateInClock": true,
           "dateStyle": "bubble",
@@ -95,11 +133,12 @@
           "secondHandStyle": "dot",
           "sides": 14,
           "timeIndicators": true,
-          "useSineCookie": false
+          "turnOffRotationOnTiledApps": false
         },
         "digital": {
           "adaptiveAlignment": true,
           "animateChange": true,
+          "colorful": false,
           "font": {
             "family": "Google Sans Flex",
             "roundness": 0,
@@ -107,6 +146,7 @@
             "weight": 350,
             "width": 100
           },
+          "showColon": true,
           "showDate": true,
           "vertical": false
         },
@@ -122,15 +162,40 @@
         "x": 1425,
         "y": 725
       },
+      "media": {
+        "backgroundShape": "Circle",
+        "enable": true,
+        "glow": {
+          "brightness": 10,
+          "enable": true
+        },
+        "hideAllButtons": false,
+        "placementStrategy": "free",
+        "showPreviousToggle": true,
+        "tintArtCover": false,
+        "useAlbumColors": true,
+        "visualizer": {
+          "blur": 1,
+          "enable": false,
+          "opacity": 0.15,
+          "smoothing": 2
+        },
+        "x": 800,
+        "y": 100
+      },
       "weather": {
         "enable": false,
         "placementStrategy": "free",
         "x": 400,
         "y": 100
       }
-    }
+    },
+    "wipeAngle": 0
   },
   "bar": {
+    "activeWindow": {
+      "fixedSize": false
+    },
     "autoHide": {
       "enable": false,
       "hoverRegionWidth": 2,
@@ -140,26 +205,121 @@
         "enable": true
       }
     },
-    "borderless": false,
+    "barBackgroundStyle": 1,
+    "barGroupStyle": 0,
     "bottom": false,
     "cornerStyle": 0,
     "floatStyleShadow": true,
     "indicators": {
       "notifications": {
         "showUnreadCount": true
+      },
+      "record": {
+        "minimal": false
       }
     },
+    "layouts": {
+      "center": [
+        {
+          "centered": false,
+          "id": "music_player",
+          "visible": true
+        },
+        {
+          "centered": true,
+          "id": "workspaces",
+          "visible": true
+        },
+        {
+          "centered": false,
+          "id": "system_monitor",
+          "visible": true
+        }
+      ],
+      "left": [
+        {
+          "centered": false,
+          "id": "policies_panel_button",
+          "visible": true
+        },
+        {
+          "centered": false,
+          "id": "active_window",
+          "visible": true
+        }
+      ],
+      "right": [
+        {
+          "centered": false,
+          "id": "screen_share_indicator",
+          "visible": false
+        },
+        {
+          "centered": false,
+          "id": "record_indicator",
+          "visible": false
+        },
+        {
+          "centered": false,
+          "id": "weather",
+          "visible": true
+        },
+        {
+          "centered": false,
+          "id": "clock",
+          "visible": true
+        },
+        {
+          "centered": false,
+          "id": "system_tray",
+          "visible": false
+        },
+        {
+          "centered": false,
+          "id": "dashboard_panel_button",
+          "visible": true
+        }
+      ]
+    },
+    "mediaPlayer": {
+      "artwork": {
+        "enable": false
+      },
+      "customSize": 250,
+      "lyrics": {
+        "customSize": 400,
+        "enable": false,
+        "style": "scroller",
+        "useGradientMask": true
+      },
+      "maxSize": 400,
+      "useFixedSize": false
+    },
+    "networkSpeed": {
+      "autoHide": true,
+      "displayMode": 0,
+      "iconPosition": 0,
+      "showIcons": true,
+      "updateInterval": 1000
+    },
     "resources": {
-      "alwaysShowCpu": true,
-      "alwaysShowSwap": true,
       "cpuWarningThreshold": 90,
       "memoryWarningThreshold": 95,
       "swapWarningThreshold": 85
     },
     "screenList": [],
-    "showBackground": true,
+    "sizes": {
+      "height": 40,
+      "width": 46
+    },
+    "timers": {
+      "showPomodoro": true,
+      "showStopwatch": true
+    },
     "tooltips": {
-      "clickToShow": false
+      "clickToShow": false,
+      "compactPopups": false,
+      "showSwap": false
     },
     "topLeftIcon": "spark",
     "utilButtons": {
@@ -181,13 +341,21 @@
       "useUSCS": false
     },
     "workspaces": {
+      "activeIndicatorOpacity": 100,
       "alwaysShowNumbers": true,
+      "dynamicWorkspaces": false,
+      "maxWindowCount": 1,
       "monochromeIcons": false,
       "numberMap": [],
       "showAppIcons": true,
       "showNumberDelay": 300,
       "shown": 10,
-      "useNerdFont": false
+      "useNerdFont": false,
+      "useWorkspaceMap": true,
+      "workspaceMap": [
+        0,
+        10
+      ]
     }
   },
   "battery": {
@@ -219,20 +387,32 @@
     "code": "0;P;d;1;0l;10;0o;2;1b;0"
   },
   "dock": {
+    "dimInactiveIcons": false,
     "enable": false,
+    "enableMediaWidget": false,
+    "enablePreview": true,
     "height": 60,
     "hoverRegionHeight": 2,
-    "hoverToReveal": true,
     "ignoredAppRegexes": [],
+    "isolateMonitors": false,
     "monochromeIcons": true,
     "pinnedApps": [
       "org.kde.dolphin",
       "kitty"
     ],
-    "pinnedOnStartup": false
+    "pinnedFiles": [],
+    "pinnedOnStartup": false,
+    "position": "bottom",
+    "revealOnEmptyWorkspace": true
+  },
+  "extensions": {
+    "enable": true
   },
   "hacks": {
     "arbitraryRaceConditionDelay": 20
+  },
+  "hyprland": {
+    "defaultHyprlandLayout": "dwindle"
   },
   "interactions": {
     "deadPixelWorkaround": {
@@ -271,6 +451,11 @@
       "to": "06:30"
     }
   },
+  "localsend": {
+    "autoStart": true,
+    "downloadPath": "/home/Jeevan/Downloads/localsend",
+    "showNotifications": true
+  },
   "lock": {
     "blur": {
       "enable": true,
@@ -287,8 +472,14 @@
     "showLockedText": true,
     "useHyprlock": false
   },
+  "lyricsService": {
+    "enable": true,
+    "enableGenius": true,
+    "enableLrclib": true
+  },
   "media": {
-    "filterDuplicatePlayers": true
+    "filterDuplicatePlayers": true,
+    "priorityPlayer": ""
   },
   "musicRecognition": {
     "interval": 4,
@@ -318,6 +509,16 @@
       "imageSource": "https://media.tenor.com/H5U5bJzj3oAAAAAi/kukuru.gif",
       "scale": 0.5
     },
+    "media": {
+      "backgroundOpacityPercentage": 100,
+      "lyricSize": 19,
+      "showSlider": true,
+      "useGradientMask": true
+    },
+    "notes": {
+      "allowEditingIcon": true,
+      "showTabs": true
+    },
     "openingZoomAnimation": true
   },
   "overview": {
@@ -327,11 +528,25 @@
     "orderBottomUp": false,
     "orderRightLeft": false,
     "rows": 2,
-    "scale": 0.18
+    "scale": 0.18,
+    "scrollingStyle": {
+      "backgroundStyle": "blur",
+      "dimPercentage": 50,
+      "zoomStyle": "in"
+    },
+    "showIcons": true,
+    "showOpeningAnimation": true,
+    "useWorkspaceMap": true,
+    "workspaceMap": [
+      0,
+      10
+    ]
   },
   "panelFamily": "ii",
   "policies": {
     "ai": 1,
+    "translator": 0,
+    "wallpapers": 1,
     "weeb": 1
   },
   "regionSelector": {
@@ -345,6 +560,7 @@
     "rect": {
       "showAimLines": true
     },
+    "showOnlyOnFocusedMonitor": false,
     "targetRegions": {
       "content": true,
       "contentRegionOpacity": 0.8,
@@ -366,11 +582,13 @@
     "savePath": ""
   },
   "search": {
+    "blurFileSearchResultPreviews": false,
     "engineBaseUrl": "https://www.google.com/search?q=",
     "excludedSites": [
       "quora.com",
       "facebook.com"
     ],
+    "fileSearchDirectory": "/home",
     "imageSearch": {
       "imageSearchEngineBaseUrl": "https://lens.google.com/uploadbyurl?url=",
       "useCircleSelection": false
@@ -381,6 +599,7 @@
       "app": ">",
       "clipboard": ";",
       "emojis": ":",
+      "fileSearch": ",",
       "math": "=",
       "shellCommand": "$",
       "showDefaultActionsWithoutPrefix": true,
@@ -390,6 +609,7 @@
   },
   "sidebar": {
     "ai": {
+      "showProviderAndModelButtons": true,
       "textFadeIn": false
     },
     "booru": {
@@ -412,9 +632,11 @@
       "visualize": false
     },
     "keepRightSidebarLoaded": true,
+    "position": "default",
     "quickSliders": {
       "enable": false,
       "showBrightness": true,
+      "showGamma": true,
       "showMic": false,
       "showVolume": true
     },
@@ -463,7 +685,9 @@
   "time": {
     "dateFormat": "ddd, dd/MM",
     "dateWithYearFormat": "dd/MM/yyyy",
+    "firstDayOfWeek": 0,
     "format": "h:mm:ss AP",
+    "longDateFormat": "dd/MM/yyyy",
     "pomodoro": {
       "breakTime": 300,
       "cyclesBeforeLongBreak": 4,
@@ -481,6 +705,10 @@
       "Fcitx"
     ],
     "showItemId": false
+  },
+  "update": {
+    "scriptFlags": "--no-backup --no-confirm",
+    "scriptPath": ""
   },
   "updates": {
     "adviseUpdateThreshold": 75,
@@ -523,6 +751,13 @@
     }
   },
   "wallpaperSelector": {
+    "directories": [
+      {
+        "icon": "wallpaper",
+        "name": "Wallpapers",
+        "path": "file:///home/Jeevan/Pictures/Wallpapers"
+      }
+    ],
     "useSystemFileDialog": false
   },
   "windows": {

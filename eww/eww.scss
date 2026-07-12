@@ -1,0 +1,70 @@
+* {
+  all: unset;
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 14px;
+}
+
+.sysmon-window {
+  background-color: rgba(30, 30, 46, 0.95);
+  border: 1px solid rgba(137, 180, 250, 0.4);
+  border-radius: 12px;
+  padding: 16px;
+  min-width: 240px;
+}
+
+.header { margin-bottom: 4px; }
+
+.hostname {
+  color: #cdd6f4;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.icon { color: #89b4fa; font-size: 16px; }
+
+.sep {
+  background-color: rgba(137, 180, 250, 0.2);
+  min-height: 1px;
+  margin: 6px 0;
+}
+
+.row { margin: 2px 0; }
+
+.label { color: #a6adc8; min-width: 40px; }
+.value { color: #cdd6f4; }
+.perc { color: #a6e3a1; min-width: 28px; }
+
+.bar-bg {
+  background-color: rgba(69, 71, 90, 0.6);
+  border-radius: 6px;
+  min-height: 10px;
+}
+
+.bar-fill {
+  border-radius: 6px;
+  min-height: 10px;
+}
+
+.bar-fill.cpu { background: #89b4fa; }
+.bar-fill.mem { background: #a6e3a1; }
+.bar-fill.disk { background: #fab387; }
+
+.quit-btn {
+  color: #f38ba8;
+  font-size: 13px;
+  padding: 4px 8px;
+  background: transparent;
+}
+
+.quit-btn:hover {
+  background-color: rgba(243, 139, 168, 0.15);
+  border-radius: 6px;
+}
+
+.bar-window {
+  background-color: rgba(30, 30, 46, 0.9);
+  border-bottom: 1px solid rgba(137, 180, 250, 0.3);
+}
+
+.bar-icon { color: #89b4fa; font-size: 18px; margin: 0 8px; }
+.bar-date { color: #cdd6f4; font-size: 14px; margin: 0 12px; }
