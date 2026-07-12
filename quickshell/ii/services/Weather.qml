@@ -28,6 +28,7 @@ Singleton {
         lat: 0,
         lon: 0
     })
+    property string detectedCity: ""
 
     property var data: ({
         uv: 0,
@@ -36,7 +37,6 @@ Singleton {
         sunset: 0,
         windDir: 0,
         wCode: 0,
-        wDesc: "",
         city: 0,
         wind: 0,
         precip: 0,
@@ -55,8 +55,7 @@ Singleton {
         temp.sunset = data?.astronomy?.sunset || "0.0";
         temp.windDir = data?.current?.winddir16Point || "N";
         temp.wCode = data?.current?.weatherCode || "113";
-        temp.wDesc = root.getWeatherDescription(temp.wCode);
-        temp.city = data?.location?.areaName[0]?.value || "City";
+        temp.city = root.detectedCity || root.city || data?.location?.areaName[0]?.value || "City";
         temp.temp = "";
         temp.tempFeelsLike = "";
         if (root.useUSCS) {
@@ -88,7 +87,8 @@ Singleton {
         if (root.gpsActive && root.location.valid) {
             command += `/${root.location.lat},${root.location.long}`;
         } else {
-            command += `/${formatCityName(root.city)}`;
+            const location = root.detectedCity || root.city;
+            command += `/${formatCityName(location)}`;
         }
 
         // format as json
@@ -100,54 +100,36 @@ Singleton {
         fetcher.running = true;
     }
 
-    function getWeatherDescription(code) {
-        const codeInt = parseInt(code);
-        const descriptions = {
-            "113": Translation.tr("Clear"),
-            "116": Translation.tr("Partly Cloudy"),
-            "119": Translation.tr("Cloudy"),
-            "122": Translation.tr("Overcast"),
-            "143": Translation.tr("Mist"),
-            "176": Translation.tr("Patchy Rain"),
-            "200": Translation.tr("Thundery Outbreaks"),
-            "248": Translation.tr("Fog"),
-            "266": Translation.tr("Light Drizzle"),
-            "296": Translation.tr("Light Rain"),
-            "302": Translation.tr("Moderate Rain"),
-            "308": Translation.tr("Heavy Rain"),
-            "326": Translation.tr("Light Snow"),
-            "332": Translation.tr("Moderate Snow"),
-            "338": Translation.tr("Heavy Snow"),
-            "353": Translation.tr("Light Rain Shower"),
-            "389": Translation.tr("Heavy Rain with Thunder")
-        };
-
-        if (descriptions[code]) {
-            return descriptions[code];
-        }
-
-        let keys = Object.keys(descriptions).map(Number).sort((a, b) => a - b);
-        let bestMatch = keys[0];
-
-        for (let i = 0; i < keys.length; i++) {
-            if (codeInt >= keys[i]) {
-                bestMatch = keys[i];
-            } else {
-                break;
-            }
-        }
-
-        return descriptions[bestMatch.toString()] || Translation.tr("Unknown");
-    }
-
     function formatCityName(cityName) {
         return cityName.trim().split(/\s+/).join('+');
     }
 
     Component.onCompleted: {
-        if (!root.gpsActive) return;
-        console.info("[WeatherService] Starting the GPS service.");
-        positionSource.start();
+        if (root.gpsActive) {
+            console.info("[WeatherService] Starting the GPS service.");
+            positionSource.start();
+        }
+        fetchLocation();
+    }
+
+    function fetchLocation() {
+        ipLocationProc.running = true;
+    }
+
+    Process {
+        id: ipLocationProc
+        command: ["bash", "-c", "curl -s ipinfo.io 2>/dev/null | python3 -c \"import json,sys; d=json.load(sys.stdin); print(d.get('city',''))\""]
+
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const city = text.trim();
+                if (city && city !== root.detectedCity) {
+                    root.detectedCity = city;
+                    console.info(`[WeatherService] Location detected: ${city}`);
+                    root.getData();
+                }
+            }
+        }
     }
 
     Process {
@@ -204,6 +186,9 @@ Singleton {
         repeat: true
         interval: root.fetchInterval
         triggeredOnStart: !root.gpsActive
-        onTriggered: root.getData()
+        onTriggered: {
+            root.fetchLocation();
+            root.getData();
+        }
     }
 }
