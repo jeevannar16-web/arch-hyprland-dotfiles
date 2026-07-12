@@ -1,172 +1,285 @@
-# Desktop Shells in This Repo
-
-> This repo has multiple desktop shell configurations for Hyprland.
-> Each uses a different framework, which determines how fast you can
-> switch between them.
-
----
-
-## Why Some Switch Instantly and Others Take Time
-
-### Fast (instant switch) — Quickshell-based
-Quickshell shells all run under the same `qs` process. Switching is
-just loading a different QML config file — no compilation, no
-dependency installs, no restart needed.
+# 🖥️ DESKTOP SHELLS — Complete Visual Guide
 
 ```
-Kill qs → Launch qs with new config → Done in ~2 seconds
-```
-
-### Slow (minutes to hours) — Everything else
-Fabric/Python shells need Python + Fabric installed with all deps.
-Native C++ shells (like Noctalia) need to be compiled with meson/gcc.
-Dotfile distributions (like ML4W) install dozens of packages.
-
-```
-Clone → Install deps (sudo) → Build (maybe) → Configure → Run
-Can take 5 minutes to 1+ hour depending on the shell
+╔═══════════════════════════════════════════════════════════════════╗
+║  What desktop shells are, which ones are installed,              ║
+║  why some switch instantly and others take time,                 ║
+║  and where you should start.                                     ║
+╚═══════════════════════════════════════════════════════════════════╝
 ```
 
 ---
 
-## Currently Installed
+## ▸ WHAT IS A "DESKTOP SHELL"?
 
-| Shell | Framework | Status | Switch Time | Config Location |
-|-------|-----------|--------|-------------|-----------------|
-| **II** | Quickshell (QML) | ✅ Working | ~2 sec | `~/.config/quickshell/ii/` |
-| **Ambxst** | Quickshell (QML) | ✅ Working | ~2 sec | `~/.config/ambxst/` |
-| **DMS** | Quickshell (QML) | ✅ Installed | ~2 sec | `~/.config/DankMaterialShell/` |
-| **sshell** | Quickshell (QML) | ✅ Working | ~2 sec | `~/.config/quickshell/sshell/` |
-
-### Quick Switch Keybinds
-- `Super+Shift+I` → II shell
-- `Super+Shift+A` → Ambxst
-- `Super+Shift+S` → sshell
-
----
-
-## II Shell (`~/.config/quickshell/ii/`)
-The main daily-driver shell. Originally from the illogical-impulse
-project. Features:
-- Bar with workspaces, clock, systray
-- Notification popups
-- AI assistant panel
-- Launcher
-- Translates to English (en_US)
-
-### Switch: `Super+Shift+I` or `qs -c ii`
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  A desktop shell is the VISUAL LAYER on top of your compositor.             │
+│  It provides:                                                               │
+│                                                                             │
+│   ┌──────────┐  ┌──────────┐  ┌──────────────┐  ┌──────────┐              │
+│   │  Bar     │  │  Dock    │  │  Launcher     │  │ Notifica- │              │
+│   │ workspace│  │ app icons│  │  (app drawer) │  │ -tions   │              │
+│   │ clock    │  │          │  │               │  │          │              │
+│   └──────────┘  └──────────┘  └──────────────┘  └──────────┘              │
+│                                                                             │
+│   ┌──────────┐  ┌──────────┐  ┌──────────────┐  ┌──────────┐              │
+│   │ Lock     │  │ Wall-    │  │ Dashboard     │  │ OSD      │              │
+│   │ Screen   │  │ paper    │  │ (system stats)│  │ (volume) │              │
+│   └──────────┘  └──────────┘  └──────────────┘  └──────────┘              │
+│                                                                             │
+│  Without a shell, you just see a blank wallpaper and can't do much.         │
+│  The shell makes your desktop feel like a complete OS.                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
 
 ---
 
-## Ambxst (`~/.config/ambxst/`)
-Feature-rich shell forked from Ax-Shell. 9 built-in theme presets.
+## ▸ THE BIG PICTURE — WHERE SHELLS FIT
 
-### All 9 Presets
-| Preset | Author | Bar Position | Dock Theme | Bar Style |
-|--------|--------|-------------|------------|-----------|
-| Ambxst Default | Axenide | top | default | default |
-| Caelestiax | Axenide | **left** | default | **squished** |
-| Dotsquared | Axenide | top | **floating** | squished |
-| Frutiger Aero | Axenide | top | **floating** | default |
-| Frutiger Aqua | Luwiblu | **bottom** | **integrated** | default |
-| GNOME | Axenide | top | floating | default |
-| Liquid Glass | Axenide | top | floating | default |
-| Manga | Axenide | top | default | default |
-| Retro | Axenide | **bottom** | **integrated** | default |
-
-Apply via: `ambxst-preset "Preset Name"` or use Super+Shift+C → Presets
-
-### Features
-- Dashboard (Super+D)
-- App launcher (Super+Super_L)
-- AI Assistant (Super+A)
-- Clipboard (Super+V)
-- Emoji picker (Super+.)
-- Notes (Super+N)
-- tmux manager (Super+T)
-- Wallpaper picker (Super+,)
-- Tools: OCR, color picker, QR scan, webcam (Super+S)
-- Overview (Super+Tab)
-- Power menu (Super+Escape)
-- Screenshot (Super+Shift+S)
-- Screen record (Super+Shift+R)
-
-### Switch: `Super+Shift+A` or `ambxst`
+```
+                    ┌──────────────────────────────────────┐
+                    │         HARDWARE (CPU, GPU, RAM)     │
+                    └────────────────┬─────────────────────┘
+                                     │
+                    ┌──────────────────────────────────────┐
+                    │         LINUX KERNEL                 │
+                    └────────────────┬─────────────────────┘
+                                     │
+                    ┌──────────────────────────────────────┐
+                    │     WAYLAND (display protocol)       │
+                    └────────────────┬─────────────────────┘
+                                     │
+                    ┌──────────────────────────────────────┐
+                    │     HYPRLAND (compositor)            │
+                    │  Manages windows, animations, input  │
+                    └────────────────┬─────────────────────┘
+                                     │
+               ┌─────────────────────┼─────────────────────┐
+               ▼                     ▼                     ▼
+     ┌─────────────────────┐ ┌───────────────┐ ┌─────────────────────┐
+     │   QUICKSHELL SHELLS │ │  EWW OVERLAY │ │  FABRIC / NATIVE    │
+     │  (II, Ambxst, DMS)  │ │ (dashboard)  │ │  shells (not here)  │
+     │                     │ │               │ │                     │
+     │  ★ Instant switch   │ │  On-demand   │ │  Need compile/      │
+     │  ★ Same process     │ │  overlay     │ │  install (slow)     │
+     │  ★ Different QML    │ │  not a shell │ │                     │
+     └─────────────────────┘ └───────────────┘ └─────────────────────┘
+```
 
 ---
 
-## DankMaterialShell (DMS) (`~/.config/DankMaterialShell/`)
-Another Quickshell-based shell with Material Design theming.
-- Go-based CLI (`dms`) for management
-- Material You color theming via Matugen
+## ▸ SPEED COMPARISON — WHY THE DIFFERENCE?
 
-### Commands
+```
+QUICKSHELL SHELLS (II, Ambxst, DMS, sshell)
+═══════════════════════════════════════════════════════════════
+  Switch time:  ~2 seconds
+  Why so fast?  All share the same `qs` process.
+                Switching = load a different QML file.
+                No compilation. No package install. No restart.
+
+  Flow:  Kill qs → Start qs with new config → Done
+         [████████░░░░░░░░░░░░░░░░]  2 sec
+
+FABRIC/PYTHON SHELLS (hyprfabricated, Ax-Shell)
+═══════════════════════════════════════════════════════════════
+  Setup time:   5-30 minutes (if sudo available)
+  Why so slow?  Needs Python + Fabric + PyGObject + system deps
+                pip install · pacman -S · clone · configure
+
+  Flow:  Clone → Install deps → pip install → Config → Run
+         [████████░░░░░░░░░░░░░░░░░░░░░░░░░░░]  5-30 min
+
+NATIVE C++ SHELLS (Noctalia)
+═══════════════════════════════════════════════════════════════
+  Setup time:   15-60 minutes (if sudo available)
+  Why so slow?  Needs meson + gcc + 30+ system libraries
+                Compile from source. Link. Install.
+
+  Flow:  Install deps → meson configure → ninja build → Install
+         [████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░]  15-60 min
+
+DOTFILE DISTROS (ML4W)
+═══════════════════════════════════════════════════════════════
+  Setup time:   10-30 minutes (if sudo available)
+  Why involved? Installs many packages via pacman
+                Replaces entire ~/.config/
+                Big download + setup script
+
+  Flow:  curl script → pacman packages → Config copy → Done
+         [████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░]  10-30 min
+```
+
+---
+
+## ▸ INSTALLED SHELLS — SIDE BY SIDE
+
+```
+FEATURE              II            AMBXST              DMS
+══════════════════════════════════════════════════════════════════
+Framework            Quickshell    Quickshell          Quickshell
+Config format        QML + JSON    12 JSON files       JSON
+Switch keybind       Super+Shift+I Super+Shift+A       dms run
+Themes               1 (built-in)  9 presets           1
+Dashboard            ✗             ✓ (Super+D)         ✗
+AI Assistant         ✓             ✓ (Super+A)         ✗
+App Launcher         ✓             ✓ (Super+Super_L)   ✗
+Clipboard            ✗             ✓ (Super+V)         ✗
+Emoji picker         ✗             ✓ (Super+.)         ✗
+Notes                ✗             ✓ (Super+N)         ✗
+Wallpaper picker     ✗             ✓ (Super+,)         ✗
+Screenshot           ✗             ✓ (Super+Shift+S)   ✗
+Screen record        ✗             ✓ (Super+Shift+R)   ✗
+Color picker         ✗             ✓ (Super+S)         ✗
+OCR                  ✗             ✓ (Super+S)         ✗
+Workspace overview   ✗             ✓ (Super+Tab)       ✗
+Power menu           ✗             ✓ (Super+Escape)    ✗
+Lock screen          ✗             ✓ (Super+L)         ✗
+tmux manager         ✗             ✓ (Super+T)         ✗
+Weather              ✗             ✓ (in dashboard)    ✗
+System monitor       ✗             ✓ (in dashboard)    ✗
+────────────────────────────────────────────────────────────────
+FEATURE RATING       ████░░ 40%   ██████████ 100%     ██░░░░ 20%
+```
+
+---
+
+## ▸ AMBXST — ALL 9 PRESETS VISUALIZED
+
+```
+PRESET            BAR POSITION        DOCK THEME       BAR STYLE
+══════════════════════════════════════════════════════════════════
+Ambxst Default    ─── Top ───         Default          Default
+Caelestiax        │ Left │            Default          Squished
+Dotsquared        ─── Top ───         Floating          Squished
+Frutiger Aero     ─── Top ───         Floating          Default
+Frutiger Aqua     ── Bottom ──        Integrated        Default
+GNOME             ─── Top ───         Floating          Default
+Liquid Glass      ─── Top ───         Floating          Default
+Manga             ─── Top ───         Default           Default
+Retro             ── Bottom ──        Integrated        Default
+```
+
+### How Each Preset Looks
+
+```
+█ Ambxst Default  →  Standard top bar + bottom dock. Clean baseline.
+█ Caelestiax      →  Bar on LEFT side. Squished pills. Different vibe.
+█ Dotsquared      →  Top bar (squished) + FLOATING dock (detached icons).
+█ Frutiger Aero   →  Top bar + Floating dock. Teal/cyan aesthetic.
+█ Frutiger Aqua   →  Bar on BOTTOM + Dock INTEGRATED into bar. Aqua tones.
+█ GNOME           →  Top bar + Floating dock + Frame. GNOME-inspired layout.
+█ Liquid Glass    →  Top bar + Floating dock. Glassy translucent look.
+█ Manga           →  Top bar + Default dock + Frame. Clean & simple.
+█ Retro           →  Bar on BOTTOM + Dock integrated + Frame + border.
+```
+
+### Apply a Preset
+
 ```bash
-dms run        # Launch DMS shell
-dms doctor     # Check dependencies
-dms config     # Manage config
+ambxst-preset "Preset Name"
+# or use: Super+Shift+C → Presets tab → Click a preset
+
+# List all available:
+ambxst-preset
 ```
 
-### Switch: `dms run`
-
 ---
 
-## sshell (`~/.config/quickshell/sshell/`)
-A minimal secondary Quickshell config. Lightweight and simple.
-
-### Switch: `Super+Shift+S` or `qs -p ~/.config/quickshell/sshell/shell.qml`
-
----
-
-## Not Installed (For Reference)
-
-| Shell | Framework | Why Not Installed |
-|-------|-----------|-------------------|
-| **Noctalia** | C++23 (native Wayland) | Needs `sudo pacman -S` for build deps (meson, gcc, 30+ libs) |
-| **hyprfabricated** | Python/Fabric | Archived Jan 2026; needs system deps + sudo |
-| **ML4W Dotfiles** | QML + Shell scripts | Replaces entire `~/.config/`; needs sudo for packages |
-
----
-
-## Wallpapers
-10 example wallpapers ship with Ambxst at:
-`~/.local/src/ambxst/assets/wallpapers_example/ambxst-01.png` through `ambxst-10.png`
-
-Apply via: `Super+,` (wallpaper picker) or `Super+W` (random)
-
----
-
-## EWW Dashboard (Separate)
-Not a shell — an overlay dashboard launched on demand.
-- Binary: `~/.local/bin/eww`
-- Config: `~/.config/eww/dashboard/`
-- 3 layouts switchable via `launch_dashboard [1|2|3]`
-- Keybinds: Super+E / Super+Shift+E / Super+Alt+E
-
----
-
-## Summary
+## ▸ NOT INSTALLED — FOR REFERENCE
 
 ```
-                    DESKTOP SHELLS IN THIS REPO
+SHELL           FRAMEWORK       STARS   INSTALL TIME    BLOCKER
+══════════════════════════════════════════════════════════════════
+Noctalia        C++23 native    8.6k    15-60 min       Needs sudo for
+                (Wayland+GL)                            30+ build deps
+
+hyprfabricated  Python/Fabric   180     5-30 min        Archived Jan 2026.
+                (Ax-Shell fork)                         Needs sudo + Fabric
+
+ML4W dotfiles   QML+Shell       4.9k    10-30 min       Replaces whole
+                                                        ~/.config/. Needs
+                                                        sudo for packages
+```
+
+---
+
+## ▸ DECISION TREE — WHICH SHELL FOR YOU?
+
+```
                     ┌─────────────────────────┐
-                    │     Quickshell-based     │
-                    │  (instant switch ~2sec)  │
-                    ├─────────┬───────┬───────┤
-                    │   II    │Ambxst │  DMS  │
-                    │(daily)  │(rich) │(mtrl) │
-                    └─────────┴───────┴───────┘
-                           │
-               ┌───────────┴───────────┐
-               │                       │
-          EWW Dashboard           Other shells
-          (overlay only)         (not installed)
-                                    │
-                          ┌─────────┼─────────┐
-                          │         │         │
-                      Noctalia  hyprfab.   ML4W
-                      (C++23)   (Python)  (QML)
+                    │  NEW TO HYPRLAND?       │
+                    └────────────┬────────────┘
+                                 │
+                     ┌───────────┴───────────┐
+                     │                       │
+                     ▼                       ▼
+          ┌────────────────────┐   ┌────────────────────┐
+          │  YES               │   │  NO                │
+          └────────┬───────────┘   └────────┬───────────┘
+                   │                        │
+                   ▼                        ▼
+          ┌──────────────────┐    ┌─────────────────────┐
+          │  Start with II   │    │  Want more features? │
+          │  ★ Simple        │    └──────────┬──────────┘
+          │  ★ Clean         │          YES  │      NO
+          │  ★ Daily driver  │           │   │       │
+          └──────────────────┘           │   │       │
+                                         ▼   │       ▼
+                                   ┌────────┐│ ┌──────────┐
+                                   │ AMBXST ││ │  STAY ON │
+                                   │ 9 themes││ │  II      │
+                                   │ all fea-││ │          │
+                                   │ tures!  ││ │          │
+                                   └─────────┘│ └──────────┘
+                                              │
+                                              ▼
+                                     ┌────────────────┐
+                                     │  Want minimal  │
+                                     │  + material?   │
+                                     └───────┬────────┘
+                                          │       │
+                                          ▼       ▼
+                                     ┌────────┐ ┌──────┐
+                                     │  DMS   │ │ Am-  │
+                                     │(mtrl)  │ │bxst  │
+                                     └────────┘ └──────┘
 ```
 
-Switch between installed shells instantly with `Super+Shift+I/A/S`.
-Explore Ambxst's 9 presets with `ambxst-preset "name"`.
+---
+
+## ▸ QUICK COMMANDS
+
+```bash
+# Switch between installed shells
+Super+Shift+I    →  II shell (daily driver)
+Super+Shift+A    →  Ambxst (9 themes, all features)
+Super+Shift+S    →  sshell (minimal)
+dms run          →  DMS (Material Design)
+
+# Switch Ambxst themes
+ambxst-preset                          # List all presets
+ambxst-preset "Frutiger Aqua"          # Apply a theme
+ambxst-preset "Ambxst Default"         # Back to default
+
+# Reload current shell
+ambxst reload                          # Reload Ambxst
+
+# See what's active
+cat ~/.config/ambxst/config/.active_preset
+```
+
+---
+
+## ▸ RELATED FILES
+
+```
+📄 KEYBINDS.md        →  All keyboard shortcuts
+📄 SHELLS.md          →  CLI shells (Fish, Zsh, Bash)
+📄 COMPOSITORS.md     →  Wayland compositors compared
+📄 WIDGETS.md         →  Widget engines (Quickshell, EWW, etc.)
+📄 MY_TOOLS.md        →  Every tool installed on this system
+📄 AMBXST_GUIDE.md    →  Ambxst-specific instructions
+📄 KNOWLEDGE_BASE.md  →  Linux learning resources
+```
