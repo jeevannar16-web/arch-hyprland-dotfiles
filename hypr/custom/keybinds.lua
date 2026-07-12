@@ -23,5 +23,5 @@ hl.bind("SUPER + SHIFT + I", hl.dsp.exec_cmd("killall qs 2>/dev/null; qs -c ii &
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("killall qs 2>/dev/null; qs -p $HOME/.config/quickshell/sshell/shell.qml &"), { description = "sshell: Launch shell" })
 
 -- EWW widget keybinds
-hl.bind("SUPER + E", hl.dsp.exec_cmd("$HOME/.config/eww/toggle-sysmon.sh"), { description = "EWW: Toggle system monitor" })
-hl.bind("SUPER + SHIFT + E", hl.dsp.exec_cmd("$HOME/.config/eww/toggle-bar.sh"), { description = "EWW: Toggle top bar" })
+hl.bind("SUPER + E", hl.dsp.exec_cmd("$HOME/.config/eww/dashboard/launch_dashboard"), { description = "EWW: Toggle dashboard (18 widgets)" })
+hl.bind("SUPER + SHIFT + E", hl.dsp.exec_cmd("$HOME/.config/eww/arin/launch_bar"), { description = "EWW: Toggle arin bar" })
