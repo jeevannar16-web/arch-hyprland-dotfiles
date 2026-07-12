@@ -6,6 +6,7 @@ models/
 
 # IDE configs (personal/large)
 Cursor/
+cursor/
 Trae/
 TabNine/
 
@@ -55,6 +56,25 @@ user-dirs.locale
 gtkrc
 gtkrc-2.0
 
+# KDE auto-generated (continued)
+kdeglobals
+darklyrc
+bluedevilglobalrc
+dolphinrc
+gwenviewrc
+kde-material-you-colors/
+DankMaterialShell/
+Kvantum/
+xdg-desktop-portal-kderc
+xdg-desktop-portal/
+dgop/
+
+# Qt auto
+QtProject.conf
+
+# Systemd wants (auto-generated symlinks)
+systemd/user/*.wants/
+
 # Misc auto
 .gsd-keyboard*
 environment.d/
@@ -62,3 +82,12 @@ foot/
 kilo/
 cava/
 qalculate/
+
+# Other DE leftovers
+cosmic/
+
+# II installer metadata
+illogical-impulse/installed_*
+
+# Auto-generated systemd targets
+systemd/user/hyprland-session.target
