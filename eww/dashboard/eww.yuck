@@ -1,14 +1,8 @@
-;; **
-;; ** Widgets config for EWW
-;; ** Created by : @adi1090x
-;; ** Converted by : @tripleo1
-;; **
-
-;; ** Variables ***********************************************************************
+;; EWW Dashboard - Customized for Jeevan's Arch/Hyprland setup
 
 ;; Profile vars
 (defvar IMAGE "images/profile.jpg")
-(defvar NAME "YOUR NAME")
+(defvar NAME "Jeevan")
 (defpoll UNAME :interval "5m" `whoami`)
 
 ;; System vars
@@ -19,14 +13,14 @@
 (defpoll BATTERY :interval "5s" `scripts/sys_info --bat`)
 
 ;; Time vars
-(defpoll HOUR :interval "5s" `date +\"%I\"`)
-(defpoll MIN :interval "5s" `date +\"%M\"`)
-(defpoll MER :interval "5s" `date +\"%p\"`)
-(defpoll DAY :interval "5s" `date +\"%A\"`)
+(defpoll HOUR :interval "5s" `date +"%I"`)
+(defpoll MIN :interval "5s" `date +"%M"`)
+(defpoll MER :interval "5s" `date +"%p"`)
+(defpoll DAY :interval "5s" `date +"%A"`)
 
 ;; Uptime vars
-(defpoll UPHOUR :interval "5s" `uptime -p | awk '{print $2 \" \" $3}' | sed 's/,//g'`)
-(defpoll UPMIN :interval "5s" `uptime -p | awk '{print $4 \" \" $5}'`)
+(defpoll UPHOUR :interval "5s" `uptime -p | awk '{print $2 " " $3}' | sed 's/,//g'`)
+(defpoll UPMIN :interval "5s" `uptime -p | awk '{print $4 " " $5}'`)
 
 ;; Music vars
 (defpoll SONG :interval "1s" `scripts/music_info --song`)
@@ -51,260 +45,255 @@
 ;; Files vars
 (defpoll FREE :interval "5s" `df -h / | awk '{print $4}' | tail -n 1 | sed 's/G/GB/'`)
 
+;; AI vars
+(defpoll AI_MODEL :interval "30s" `curl -s http://localhost:11434/api/tags 2>/dev/null | python3 -c "import sys,json; d=json.load(sys.stdin); print(d['models'][0]['name'] if d.get('models') else 'offline')" 2>/dev/null || echo "offline"`)
 
-;; ** Widgets *************************************************************************
-
+;; Widgets
 
 ;; background
-(defwidget bg [] 
-	(box :class "bg")
-)
+(defwidget bg []
+  (box :class "bg"))
 
 ;; profile
-(defwidget user [] 
-	(box :class "genwin" :orientation "v" :spacing 35 :space-evenly "false" :vexpand "false" :hexpand "false"
-		(box :style "background-image: url('${IMAGE}');" :class "face" :halign "center")
-		(label :class "fullname" :halign "center" :wrap "true" :limit-width 25 :text NAME)
-		(label :class "username" :halign "center" :wrap "true" :limit-width 25 :text UNAME)))
+(defwidget user []
+  (box :class "genwin" :orientation "v" :spacing 35 :space-evenly "false" :vexpand "false" :hexpand "false"
+    (box :style "background-image: url('${IMAGE}');" :class "face" :halign "center")
+    (label :class "fullname" :halign "center" :wrap "true" :limit-width 25 :text NAME)
+    (label :class "username" :halign "center" :wrap "true" :limit-width 25 :text UNAME)))
 
 ;; system
-(defwidget system [] 
-	(box :class "genwin" :vexpand "false" :hexpand "false" 
-		(box :orientation "v" :spacing 35 :halign "center" :valign "center" :space-evenly "false" :vexpand "false" :hexpand "false" 
-			(box :class "cpu_bar" :orientation "h" :spacing 20 :space-evenly "false" :vexpand "false" :hexpand "false" 
-				(label :class "iconcpu" :text "")
-				(scale :min 0 :max 100 :value CPU_USAGE :active "false"))
-			(box :class "mem_bar" :orientation "h" :spacing 20 :space-evenly "false" :vexpand "false" :hexpand "false" 
-				(label :class "iconmem" :text "")
-				(scale :min 0 :max 100 :value MEM_USAGE :active "false"))
-			(box :class "bright_bar" :orientation "h" :spacing 20 :space-evenly "false" :vexpand "false" :hexpand "false" 
-				(label :class "iconbright" :text "")
-				(scale :min 0 :max 100 :value BLIGHT :active "false"))
-			(box :class "bat_bar" :orientation "h" :spacing 20 :space-evenly "false" :vexpand "false" :hexpand "false" 
-				(label :class "iconbat" :text "")
-				(scale :min 0 :max 100 :value BATTERY :active "false")))))
+(defwidget system []
+  (box :class "genwin" :vexpand "false" :hexpand "false"
+    (box :orientation "v" :spacing 35 :halign "center" :valign "center" :space-evenly "false" :vexpand "false" :hexpand "false"
+      (box :class "cpu_bar" :orientation "h" :spacing 20 :space-evenly "false" :vexpand "false" :hexpand "false"
+        (label :class "iconcpu" :text "󰻠")
+        (scale :min 0 :max 100 :value CPU_USAGE :active "false"))
+      (box :class "mem_bar" :orientation "h" :spacing 20 :space-evenly "false" :vexpand "false" :hexpand "false"
+        (label :class "iconmem" :text "󰍛")
+        (scale :min 0 :max 100 :value MEM_USAGE :active "false"))
+      (box :class "bright_bar" :orientation "h" :spacing 20 :space-evenly "false" :vexpand "false" :hexpand "false"
+        (label :class "iconbright" :text "󰃟")
+        (scale :min 0 :max 100 :value BLIGHT :active "false")))))
 
 ;; clock
-(defwidget clock [] 
-	(box :class "genwin" :orientation "h" :spacing 50 :space-evenly false :vexpand "false" :hexpand "false" 
-		(box :orientation "h" :spacing 0
-			(label :class "time_hour" :valign "start" :wrap "true" :limit-width 25 :text HOUR)
-			(label :class "time_min" :valign "end" :wrap "true" :limit-width 25 :text MIN))
-		(box :orientation "v" :spacing 0 
-			(label :class "time_mer" :valign "start" :halign "end" :wrap "true" :limit-width 25 :text MER)
-			(label :class "time_day" :valign "end" :halign "end" :wrap "true" :limit-width 25 :text DAY))))
+(defwidget clock []
+  (box :class "genwin" :orientation "h" :spacing 50 :space-evenly false :vexpand "false" :hexpand "false"
+    (box :orientation "h" :spacing 0
+      (label :class "time_hour" :valign "start" :wrap "true" :limit-width 25 :text HOUR)
+      (label :class "time_min" :valign "end" :wrap "true" :limit-width 25 :text MIN))
+    (box :orientation "v" :spacing 0
+      (label :class "time_mer" :valign "start" :halign "end" :wrap "true" :limit-width 25 :text MER)
+      (label :class "time_day" :valign "end" :halign "end" :wrap "true" :limit-width 25 :text DAY))))
 
 ;; uptime
-(defwidget uptime [] 
-	(box :class "genwin" 
-		(box :orientation "h" :halign "center" :spacing 40 :space-evenly "false" :vexpand "false" :hexpand "false" 
-			(label :class "icontimer" :valign "center" :text "祥")
-			(box :orientation "v" :valign "center" :spacing 0 :space-evenly "false" :vexpand "false" :hexpand "false" 
-				(label :class "uphour" :halign "start" :wrap "true" :limit-width 25 :text UPHOUR)
-				(label :class "upmin" :halign "start" :wrap "true" :limit-width 25 :text UPMIN)))))
+(defwidget uptime []
+  (box :class "genwin"
+    (box :orientation "h" :halign "center" :spacing 40 :space-evenly "false" :vexpand "false" :hexpand "false"
+      (label :class "icontimer" :valign "center" :text "󰅐")
+      (box :orientation "v" :valign "center" :spacing 0 :space-evenly "false" :vexpand "false" :hexpand "false"
+        (label :class "uphour" :halign "start" :wrap "true" :limit-width 25 :text UPHOUR)
+        (label :class "upmin" :halign "start" :wrap "true" :limit-width 25 :text UPMIN)))))
 
 ;; Music
-(defwidget music [] 
-	(box :class "genwin" :orientation "h" :space-evenly "false" :vexpand "false" :hexpand "false" 
-		(box :class "album_art" :vexpand "false" :hexpand "false" :style "background-image: url('${COVER}');")
-		(box :orientation "v" :spacing 20 :space-evenly "false" :vexpand "false" :hexpand "false" 
-			(label :halign "center" :class "song" :wrap "true" :limit-width 20 :text SONG)
-			(label :halign "center" :class "artist" :wrap "true" :limit-width 15 :text ARTIST)
-			(box :orientation "h" :spacing 20 :halign "center" :space-evenly "true" :vexpand "false" :hexpand "false" 
-				(button :class "btn_prev" :onclick "scripts/music_info --prev" "玲")
-				(button :class "btn_play" :onclick "scripts/music_info --toggle" STATUS)
-				(button :class "btn_next" :onclick "scripts/music_info --next" "怜"))
-			(box :class "music_bar" :halign "center" :vexpand "false" :hexpand "false" 
-				(scale :onscroll "mpc -q seek +1" :min 0 :active "true" :max 100 :value CURRENT)))))
+(defwidget music []
+  (box :class "genwin" :orientation "h" :space-evenly "false" :vexpand "false" :hexpand "false"
+    (box :class "album_art" :vexpand "false" :hexpand "false" :style "background-image: url('${COVER}');")
+    (box :orientation "v" :spacing 20 :space-evenly "false" :vexpand "false" :hexpand "false"
+      (label :halign "center" :class "song" :wrap "true" :limit-width 20 :text SONG)
+      (label :halign "center" :class "artist" :wrap "true" :limit-width 15 :text ARTIST)
+      (box :orientation "h" :spacing 20 :halign "center" :space-evenly "true" :vexpand "false" :hexpand "false"
+        (button :class "btn_prev" :onclick "scripts/music_info --prev" "󰒮")
+        (button :class "btn_play" :onclick "scripts/music_info --toggle" STATUS)
+        (button :class "btn_next" :onclick "scripts/music_info --next" "󰒭"))
+      (box :class "music_bar" :halign "center" :vexpand "false" :hexpand "false"
+        (scale :min 0 :active "true" :max 100 :value CURRENT)))))
+
+;; AI tools row
+(defwidget ai_tools []
+  (box :class "genwin" :orientation "h" :spacing 0 :space-evenly "true" :vexpand "false" :hexpand "false"
+    (button :class "ai_btn" :onclick "scripts/open_apps --ai"
+      (box :orientation "v" :spacing 6 :halign "center"
+        (label :text "󰭻" :class "ai_icon")
+        (label :text "Ollama" :class "ai_label")))
+    (button :class "ai_btn" :onclick "scripts/open_apps --vo"
+      (box :orientation "v" :spacing 6 :halign "center"
+        (label :text "󰔐" :class "ai_icon")
+        (label :text "Voice" :class "ai_label")))
+    (button :class "ai_btn" :onclick "scripts/open_apps --tr"
+      (box :orientation "v" :spacing 6 :halign "center"
+        (label :text "󰇘" :class "ai_icon")
+        (label :text "Kitty" :class "ai_label")))))
 
 ;; github
-(defwidget github [] 
-	(box :class "github" :vexpand "false" :hexpand "false" 
-		(button :class "iconweb" :onclick "scripts/open_links --gh" "")))
+(defwidget github []
+  (box :class "github" :vexpand "false" :hexpand "false"
+    (button :class "iconweb" :onclick "scripts/open_links --gh" "󰊤")))
 
-;; reddit
-(defwidget reddit [] 
-	(box :class "reddit" :vexpand "false" :hexpand "false" 
-		(button :class "iconweb" :onclick "scripts/open_links --rd" "樓")))
+;; openrouter
+(defwidget openrouter []
+  (box :class "openrouter" :vexpand "false" :hexpand "false"
+    (button :class "iconweb" :onclick "scripts/open_links --or" "󱖏")))
 
 ;; twitter
-(defwidget twitter [] 
-	(box :class "twitter" :vexpand "false" :hexpand "false" 
-		(button :class "iconweb" :onclick "scripts/open_links --tw" "")))
+(defwidget twitter []
+  (box :class "twitter" :vexpand "false" :hexpand "false"
+    (button :class "iconweb" :onclick "scripts/open_links --tw" "󰘙")))
 
 ;; youtube
-(defwidget youtube [] 
-	(box :class "youtube" :vexpand "false" :hexpand "false" 
-		(button :class "iconweb" :onclick "scripts/open_links --yt" "")))
+(defwidget youtube []
+  (box :class "youtube" :vexpand "false" :hexpand "false"
+    (button :class "iconweb" :onclick "scripts/open_links --yt" "󰗃")))
 
 ;; mail
-(defwidget mail [] 
-	(box :class "mail" 
-		(box :orientation "h" :halign "center" :spacing 20 :space-evenly "false" :vexpand "false" :hexpand "false" 
-			(button :class "iconmail" :onclick "scripts/open_links --mail" "")
-			(box :class "mailbox" :space-evenly "false" :vexpand "false" :hexpand "false" 
-				(button :class "label_mails" :onclick "scripts/open_links --mail" MAILS)))))
+(defwidget mail []
+  (box :class "mail"
+    (box :orientation "h" :halign "center" :spacing 20 :space-evenly "false" :vexpand "false" :hexpand "false"
+      (button :class "iconmail" :onclick "scripts/open_links --mail" "󰇮")
+      (box :class "mailbox" :space-evenly "false" :vexpand "false" :hexpand "false"
+        (button :class "label_mails" :onclick "scripts/open_links --mail" MAILS)))))
 
 ;; weather
-(defwidget weather [] 
-	(box :class "genwin" 
-		(box :orientation "v" :spacing 10 :space-evenly "false" :vexpand "false" :hexpand "false" 
-			(box :orientation "h" :vexpand "false" :hexpand "false" 
-				(label :class "iconweather" :halign "start" :style "color: ${HEX};" :text ICON)
-				(label :class "label_temp" :halign "end" :text TEMP))
-			(box :orientation "v" :spacing 10 :halign "center" :space-evenly "false" :vexpand "false" :hexpand "false" 
-				(label :class "label_stat" :text STAT)
-				(label :class "label_quote" :text QUOTE)
-				(label :class "label_quote" :text QUOTE2)))))
+(defwidget weather []
+  (box :class "genwin"
+    (box :orientation "v" :spacing 10 :space-evenly "false" :vexpand "false" :hexpand "false"
+      (box :orientation "h" :vexpand "false" :hexpand "false"
+        (label :class "iconweather" :halign "start" :style "color: ${HEX};" :text ICON)
+        (label :class "label_temp" :halign "end" :text TEMP))
+      (box :orientation "v" :spacing 10 :halign "center" :space-evenly "false" :vexpand "false" :hexpand "false"
+        (label :class "label_stat" :text STAT)
+        (label :class "label_quote" :text QUOTE)
+        (label :class "label_quote" :text QUOTE2)))))
 
-;; apps
-(defwidget apps [] 
-	(box :class "genwin" :orientation "v" :space-evenly "false" :vexpand "false" :hexpand "false" 
-		(box :class "appbox" :orientation "h" :space-evenly "false" :vexpand "false" :hexpand "false" 
-			(button :style "background-image: url('images/icons/firefox.svg');" :class "app_fox" :onclick "scripts/open_apps --ff")
-			(button :style "background-image: url('images/icons/telegram.svg');" :class "app_telegram" :onclick "scripts/open_apps --tg")
-			(button :style "background-image: url('images/icons/discord.svg');" :class "app_discord" :onclick "scripts/open_apps --dc"))
-		(box :class "appbox" :orientation "h" :space-evenly "false" :vexpand "false" :hexpand "false" 
-			(button :style "background-image: url('images/icons/terminal.svg');" :class "app_terminal" :onclick "scripts/open_apps --tr")
-			(button :style "background-image: url('images/icons/files.svg');" :class "app_files" :onclick "scripts/open_apps --fm")
-			(button :style "background-image: url('images/icons/geany.svg');" :class "app_geany" :onclick "scripts/open_apps --ge"))
-		(box :class "appbox" :orientation "h" :space-evenly "false" :vexpand "false" :hexpand "false" 
-			(button :style "background-image: url('images/icons/code.svg');" :class "app_code" :onclick "scripts/open_apps --cd")
-			(button :style "background-image: url('images/icons/gimp.svg');" :class "app_gimp" :onclick "scripts/open_apps --gp")
-			(button :style "background-image: url('images/icons/virtualbox.svg');" :class "app_vbox" :onclick "scripts/open_apps --vb"))))
+;; apps - user's tools
+(defwidget apps []
+  (box :class "genwin" :orientation "v" :space-evenly "false" :vexpand "false" :hexpand "false"
+    (box :class "appbox" :orientation "h" :space-evenly "false" :vexpand "false" :hexpand "false"
+      (button :class "app_btn" :onclick "scripts/open_apps --cd"
+        (label :text "󰨞" :class "app_icon"))
+      (button :class "app_btn" :onclick "scripts/open_apps --ob"
+        (label :text "󰈮" :class "app_icon"))
+      (button :class "app_btn" :onclick "scripts/open_apps --vo"
+        (label :text "󰔐" :class "app_icon")))
+    (box :class "appbox" :orientation "h" :space-evenly "false" :vexpand "false" :hexpand "false"
+      (button :class "app_btn" :onclick "scripts/open_apps --ff"
+        (label :text "󰈹" :class "app_icon"))
+      (button :class "app_btn" :onclick "scripts/open_apps --fm"
+        (label :text "󰉋" :class "app_icon"))
+      (button :class "app_btn" :onclick "scripts/open_apps --tr"
+        (label :text "󰄛" :class "app_icon")))))
 
 ;; power buttons
-(defwidget logout [] 
-	(box :class "genwin" :vexpand "false" :hexpand "false" 
-		(button :class "btn_logout" :onclick "openbox --exit" "")))
-(defwidget sleep [] 
-	(box :class "genwin" :vexpand "false" :hexpand "false" 
-		(button :class "btn_sleep" :onclick "systemctl suspend" "")))
-(defwidget reboot [] 
-	(box :class "genwin" :vexpand "false" :hexpand "false" 
-		(button :class "btn_reboot" :onclick "systemctl reboot" "")))
-(defwidget poweroff [] 
-	(box :class "genwin" :vexpand "false" :hexpand "false" 
-		(button :class "btn_poweroff" :onclick "systemctl poweroff" "")))
+(defwidget logout []
+  (box :class "genwin" :vexpand "false" :hexpand "false"
+    (button :class "btn_logout" :onclick "hyprctl dispatch exit" "󰍃")))
+(defwidget sleep []
+  (box :class "genwin" :vexpand "false" :hexpand "false"
+    (button :class "btn_sleep" :onclick "systemctl suspend" "󰤄")))
+(defwidget reboot []
+  (box :class "genwin" :vexpand "false" :hexpand "false"
+    (button :class "btn_reboot" :onclick "systemctl reboot" "󰜉")))
+(defwidget poweroff []
+  (box :class "genwin" :vexpand "false" :hexpand "false"
+    (button :class "btn_poweroff" :onclick "systemctl poweroff" "󰐥")))
 
 ;; folders
-(defwidget folders [] 
-	(box :class "genwin" :orientation "v" :space-evenly "false" :vexpand "false" :hexpand "false" 
-		(box :class "hddbox" :orientation "h" :space-evenly "false" :vexpand "false" :hexpand "false" 
-			(box :space-evenly "false" :vexpand "false" :hexpand "false"
-				(button :class "hddicon" :onclick "scripts/open_apps --fm" "")
-				(label :class "fs_sep" :text "|"))
-			(box :space-evenly "false" :vexpand "false" :hexpand "false" 
-				(label :class "hdd_label" :wrap "true" :limit-width 25 :text FREE)))
-		(box :orientation "h" :space-evenly "false" :vexpand "false" :hexpand "false" 
-			(button :class "iconfolder1" :onclick "scripts/open_folders --docs" "")
-			(button :class "label_folder1" :onclick "scripts/open_folders --docs" "Documents"))
-		(box :orientation "h" :space-evenly "false" :vexpand "false" :hexpand "false" 
-			(button :class "iconfolder2" :onclick "scripts/open_folders --dl" "")
-			(button :class "label_folder2" :onclick "scripts/open_folders --dl" "Downloads"))
-		(box :orientation "h" :space-evenly "false" :vexpand "false" :hexpand "false" 
-			(button :class "iconfolder3" :onclick "scripts/open_folders --music" "")
-			(button :class "label_folder3" :onclick "scripts/open_folders --music" "Music"))
-		(box :orientation "h" :space-evenly "false" :vexpand "false" :hexpand "false" 
-			(button :class "iconfolder4" :onclick "scripts/open_folders --pics" "")
-			(button :class "label_folder4" :onclick "scripts/open_folders --pics" "Pictures"))
-		(box :orientation "h" :space-evenly "false" :vexpand "false" :hexpand "false" 
-			(button :class "iconfolder5" :onclick "scripts/open_folders --cfg" "ﮛ")
-			(button :class "label_folder5" :onclick "scripts/open_folders --cfg" "~/.config"))
-		(box :orientation "h" :space-evenly "false" :vexpand "false" :hexpand "false" 
-			(button :class "iconfolder6" :onclick "scripts/open_folders --local" "ﮛ")
-			(button :class "label_folder6" :onclick "scripts/open_folders --local" "~/.local"))))
+(defwidget folders []
+  (box :class "genwin" :orientation "v" :space-evenly "false" :vexpand "false" :hexpand "false"
+    (box :class "hddbox" :orientation "h" :space-evenly "false" :vexpand "false" :hexpand "false"
+      (box :space-evenly "false" :vexpand "false" :hexpand "false"
+        (button :class "hddicon" :onclick "scripts/open_apps --fm" "󰋊")
+        (label :class "fs_sep" :text "|"))
+      (box :space-evenly "false" :vexpand "false" :hexpand "false"
+        (label :class "hdd_label" :wrap "true" :limit-width 25 :text FREE)))
+    (box :orientation "h" :space-evenly "false" :vexpand "false" :hexpand "false"
+      (button :class "iconfolder1" :onclick "scripts/open_folders --docs" "󰈙")
+      (button :class "label_folder1" :onclick "scripts/open_folders --docs" "Documents"))
+    (box :orientation "h" :space-evenly "false" :vexpand "false" :hexpand "false"
+      (button :class "iconfolder2" :onclick "scripts/open_folders --dl" "󰉍")
+      (button :class "label_folder2" :onclick "scripts/open_folders --dl" "Downloads"))
+    (box :orientation "h" :space-evenly "false" :vexpand "false" :hexpand "false"
+      (button :class "iconfolder3" :onclick "scripts/open_folders --music" "󰝚")
+      (button :class "label_folder3" :onclick "scripts/open_folders --music" "Music"))
+    (box :orientation "h" :space-evenly "false" :vexpand "false" :hexpand "false"
+      (button :class "iconfolder4" :onclick "scripts/open_folders --pics" "󰉏")
+      (button :class "label_folder4" :onclick "scripts/open_folders --pics" "Pictures"))
+    (box :orientation "h" :space-evenly "false" :vexpand "false" :hexpand "false"
+      (button :class "iconfolder5" :onclick "scripts/open_folders --cfg" "󱃖")
+      (button :class "label_folder5" :onclick "scripts/open_folders --cfg" "~/.config"))
+    (box :orientation "h" :space-evenly "false" :vexpand "false" :hexpand "false"
+      (button :class "iconfolder6" :onclick "scripts/open_folders --local" "󱃖")
+      (button :class "label_folder6" :onclick "scripts/open_folders --local" "~/.local"))))
 
+;; Windows
 
-;; ** Windows *************************************************************************
+(defwindow background :stacking "bg" :focusable "false" :monitor 0
+    :geometry (geometry :x 0 :y 0 :width "100%" :height "100%")
+    (bg))
 
+(defwindow profile :stacking "fg" :focusable "false" :monitor 0
+    :geometry (geometry :x 60 :y 80 :width 260 :height 360)
+    (user))
 
-;; background
-(defwindow background :stacking "bg" :focusable "false" :monitor 0 
-	    :geometry (geometry :x 0 :y 0 :width "1920px" :height "1080px")
-					(bg))
+(defwindow system :stacking "fg" :focusable "false" :monitor 0
+    :geometry (geometry :x 60 :y 455 :width 260 :height 285)
+    (system))
 
-;; profile
-(defwindow profile :stacking "fg" :focusable "false" :monitor 0 
-	    :geometry (geometry :x 150 :y 150 :width 350 :height 440)
-					(user))
+(defwindow clock :stacking "fg" :focusable "false" :monitor 0
+    :geometry (geometry :x 340 :y 80 :width 260 :height 130)
+    (clock))
 
-;; system
-(defwindow system :stacking "fg" :focusable "false" :monitor 0 
-	    :geometry (geometry :x 150 :y 605 :width 350 :height 325)
-					(system))
+(defwindow uptime :stacking "fg" :focusable "false" :monitor 0
+    :geometry (geometry :x 340 :y 220 :width 260 :height 130)
+    (uptime))
 
-;; clock
-(defwindow clock :stacking "fg" :focusable "false" :monitor 0 
-	    :geometry (geometry :x 515 :y 150 :width 350 :height 155)
-					(clock))
+(defwindow ai_tools :stacking "fg" :focusable "false" :monitor 0
+    :geometry (geometry :x 340 :y 360 :width 260 :height 110)
+    (ai_tools))
 
-;; uptime
-(defwindow uptime :stacking "fg" :focusable "false" :monitor 0 
-	    :geometry (geometry :x 515 :y 320 :width 350 :height 155)
-					(uptime))
+(defwindow music :stacking "fg" :focusable "false" :monitor 0
+    :geometry (geometry :x 340 :y 480 :width 520 :height 260)
+    (music))
 
-;; music
-(defwindow music :stacking "fg" :focusable "false" :monitor 0 
-	    :geometry (geometry :x 515 :y 490 :width 610 :height 280)
-					(music))
+(defwindow weather :stacking "fg" :focusable "false" :monitor 0
+    :geometry (geometry :x 880 :y 80 :width 460 :height 300)
+    (weather))
 
-;; github
-(defwindow github :stacking "fg" :focusable "false" :monitor 0 
-	    :geometry (geometry :x 515 :y 785 :width 141 :height 145)
-					(github))
+(defwindow github :stacking "fg" :focusable "false" :monitor 0
+    :geometry (geometry :x 880 :y 395 :width 140 :height 140)
+    (github))
 
-;; reddit
-(defwindow reddit :stacking "fg" :focusable "false" :monitor 0 
-	    :geometry (geometry :x 671 :y 785 :width 141 :height 145)
-					(reddit))
+(defwindow openrouter :stacking "fg" :focusable "false" :monitor 0
+    :geometry (geometry :x 1040 :y 395 :width 140 :height 140)
+    (openrouter))
 
-;; twitter
-(defwindow twitter :stacking "fg" :focusable "false" :monitor 0 
-	    :geometry (geometry :x 827 :y 785 :width 141 :height 145)
-					(twitter))
+(defwindow twitter :stacking "fg" :focusable "false" :monitor 0
+    :geometry (geometry :x 1200 :y 395 :width 140 :height 140)
+    (twitter))
 
-;; youtube
-(defwindow youtube :stacking "fg" :focusable "false" :monitor 0 
-	    :geometry (geometry :x 983 :y 785 :width 142 :height 145)
-					(youtube))
+(defwindow apps :stacking "fg" :focusable "false" :monitor 0
+    :geometry (geometry :x 880 :y 480 :width 460 :height 260)
+    (apps))
 
-;; weather
-(defwindow weather :stacking "fg" :focusable "false" :monitor 0 
-	    :geometry (geometry :x 880 :y 150 :width 550 :height 325)
-					(weather))
+(defwindow mail :stacking "fg" :focusable "false" :monitor 0
+    :geometry (geometry :x 615 :y 395 :width 250 :height 140)
+    (mail))
 
-;; apps
-(defwindow apps :stacking "fg" :focusable "false" :monitor 0 
-	    :geometry (geometry :x 1140 :y 490 :width 290 :height 280)
-					(apps))
+(defwindow logout :stacking "fg" :focusable "false" :monitor 0
+    :geometry (geometry :x 1390 :y 80 :width 140 :height 140)
+    (logout))
 
-;; mail
-(defwindow mail :stacking "fg" :focusable "false" :monitor 0 
-	    :geometry (geometry :x 1140 :y 785 :width 290 :height 145)
-					(mail))
+(defwindow sleep :stacking "fg" :focusable "false" :monitor 0
+    :geometry (geometry :x 1550 :y 80 :width 140 :height 140)
+    (sleep))
 
-;; logout
-(defwindow logout :stacking "fg" :focusable "false" :monitor 0 
-	    :geometry (geometry :x 1445 :y 150 :width 155 :height 155)
-					(logout))
+(defwindow reboot :stacking "fg" :focusable "false" :monitor 0
+    :geometry (geometry :x 1390 :y 235 :width 140 :height 140)
+    (reboot))
 
-;; sleep
-(defwindow sleep :stacking "fg" :focusable "false" :monitor 0 
-	    :geometry (geometry :x 1615 :y 150 :width 155 :height 155)
-					(sleep))
+(defwindow poweroff :stacking "fg" :focusable "false" :monitor 0
+    :geometry (geometry :x 1550 :y 235 :width 140 :height 140)
+    (poweroff))
 
-;; reboot
-(defwindow reboot :stacking "fg" :focusable "false" :monitor 0 
-	    :geometry (geometry :x 1445 :y 320 :width 155 :height 155)
-					(reboot))
-
-;; poweroff
-(defwindow poweroff :stacking "fg" :focusable "false" :monitor 0 
-	    :geometry (geometry :x 1615 :y 320 :width 155 :height 155)
-					(poweroff))
-
-;; folders
-(defwindow folders :stacking "fg" :focusable "false" :monitor 0 
-	    :geometry (geometry :x 1445 :y 490 :width 325 :height 440)
-					(folders))
+(defwindow folders :stacking "fg" :focusable "false" :monitor 0
+    :geometry (geometry :x 1390 :y 395 :width 300 :height 345)
+    (folders))

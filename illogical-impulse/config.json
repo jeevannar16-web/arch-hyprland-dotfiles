@@ -117,7 +117,7 @@
         },
         "thumbnailPath": "",
         "transitionType": "radial",
-        "wallpaperPath": "/home/Jeevan/Pictures/Wallpapers/StaryNightMoon.jpg",
+        "wallpaperPath": "/home/Jeevan/Pictures/Wallpapers/ai-machine.png",
         "widgets": {
             "clock": {
                 "cookie": {
@@ -228,13 +228,18 @@
                     "visible": true
                 },
                 {
-                    "centered": true,
+                    "centered": false,
                     "id": "workspaces",
                     "visible": true
                 },
                 {
-                    "centered": false,
+                    "centered": true,
                     "id": "system_monitor",
+                    "visible": true
+                },
+                {
+                    "centered": false,
+                    "id": "battery",
                     "visible": true
                 }
             ],

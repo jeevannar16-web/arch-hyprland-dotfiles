@@ -1,31 +1,18 @@
 #!/bin/bash
 
-## Open links in firefox
 FILE="$HOME/.cache/eww_launch.dashboard"
 CFG="$HOME/.config/eww/dashboard"
-EWW=`which eww`
-cmd="firefox --new-tab"
+EWW=$(which eww)
 
 close_dash() {
-	${EWW} --config "$CFG" close \
-					background profile system clock uptime music github \
-					reddit twitter youtube weather apps mail logout sleep reboot poweroff folders
-	rm -rf "$FILE"
+  ${EWW} --config "$CFG" close background profile system clock uptime music github reddit twitter youtube weather apps mail logout sleep reboot poweroff folders
+  rm -rf "$FILE"
 }
 
-if [[ "$1" == "--mail" ]]; then
-	close_dash && ${cmd} "https://mail.google.com"
-
-elif [[ "$1" == "--gh" ]]; then
-	close_dash && ${cmd} "https://github.com"
-
-elif [[ "$1" == "--rd" ]]; then
-	close_dash && ${cmd} "https://reddit.com"
-
-elif [[ "$1" == "--tw" ]]; then
-	close_dash && ${cmd} "https://twitter.com"
-
-elif [[ "$1" == "--yt" ]]; then
-	close_dash && ${cmd} "https://youtube.com"
-
-fi
+case "$1" in
+  --gh) close_dash && xdg-open "https://github.com/jeevannar16-web" & ;;
+  --or) close_dash && xdg-open "https://openrouter.ai" & ;;
+  --tw) close_dash && xdg-open "https://x.com" & ;;
+  --yt) close_dash && xdg-open "https://youtube.com" & ;;
+  --mail) close_dash && xdg-open "https://mail.google.com" & ;;
+esac

@@ -31,7 +31,7 @@ get_cpu() {
 		let "DIFF_USAGE=(1000*($DIFF_TOTAL-$DIFF_IDLE)/$DIFF_TOTAL+5)/10"
 		echo "${DIFF_USAGE}"
 	else
-		echo "?"
+		echo "0"
 	fi
 
 	# Remember the total and idle CPU times for the next check.
@@ -45,20 +45,21 @@ get_mem() {
 }
 
 ## Get Brightness
-get_blight() {
-	CARD=`ls /sys/class/backlight | head -n 1`
+ get_blight() {
+ 	CARD=`ls /sys/class/backlight 2>/dev/null | head -n 1`
 
-	if [[ "$CARD" == *"intel_"* ]]; then
-		BNESS=`xbacklight -get`
-		LIGHT=${BNESS%.*}
-	else
-		BNESS=`blight -d $CARD get brightness`
-		PERC="$(($BNESS*100/255))"
-		LIGHT=${PERC%.*}
-	fi
-
-	echo "$LIGHT"
-}
+ 	if [[ -z "$CARD" ]]; then
+ 		echo "0"
+ 	elif [[ "$CARD" == *"intel_"* ]] && command -v xbacklight &>/dev/null; then
+ 		BNESS=`xbacklight -get 2>/dev/null`
+ 		echo "${BNESS%.*}"
+ 	elif command -v blight &>/dev/null; then
+ 		BNESS=`blight -d $CARD get brightness 2>/dev/null`
+ 		echo "$((BNESS*100/255))"
+ 	else
+ 		echo "0"
+ 	fi
+ }
 
 ## Get Battery 
 get_battery() {
