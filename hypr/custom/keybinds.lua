@@ -23,6 +23,8 @@ hl.bind("SUPER + SHIFT + I", hl.dsp.exec_cmd("killall qs 2>/dev/null; qs -c ii &
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("killall qs 2>/dev/null; qs -p $HOME/.config/quickshell/sshell/shell.qml &"), { description = "sshell: Launch shell" })
 
 -- EWW widget keybinds
-hl.bind("SUPER + E", hl.dsp.exec_cmd("$HOME/.config/eww/dashboard/launch_dashboard"), { description = "EWW: Toggle dashboard (18 widgets)" })
-hl.bind("SUPER + SHIFT + E", hl.dsp.exec_cmd("$HOME/.config/eww/arin/launch_bar"), { description = "EWW: Toggle arin bar" })
+hl.bind("SUPER + E", hl.dsp.exec_cmd("$HOME/.config/eww/dashboard/launch_dashboard 1"), { description = "EWW: Dashboard layout 1 (3-column)" })
+hl.bind("SUPER + SHIFT + E", hl.dsp.exec_cmd("$HOME/.config/eww/dashboard/launch_dashboard 2"), { description = "EWW: Dashboard layout 2 (asymmetric)" })
+hl.bind("SUPER + ALT + E", hl.dsp.exec_cmd("$HOME/.config/eww/dashboard/launch_dashboard 3"), { description = "EWW: Dashboard layout 3 (2x2 grid)" })
+hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd("$HOME/.config/eww/arin/launch_bar"), { description = "EWW: Toggle arin bar" })
 hl.bind("SUPER + Escape", hl.dsp.exec_cmd("killall eww 2>/dev/null; rm -f $HOME/.cache/eww*"), { description = "EWW: Emergency kill all widgets" })

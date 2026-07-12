@@ -3,15 +3,38 @@ FILE="$HOME/.cache/eww_launch.dashboard"
 CFG="$HOME/.config/eww/dashboard"
 EWW=$(which eww)
 
+LAYOUT="${1:-1}"
+
+case "$LAYOUT" in
+  1|"")
+    WIN="lpanel cpanel rpanel"
+    ;;
+  2)
+    WIN="lpanel2 rpanel2"
+    ;;
+  3)
+    WIN="grid_tl grid_tr grid_bl grid_br"
+    ;;
+  *)
+    echo "Usage: launch_dashboard [1|2|3]"
+    echo "  layout 1: 3-column (default)"
+    echo "  layout 2: asymmetric 2-panel"
+    echo "  layout 3: 2x2 grid"
+    exit 1
+    ;;
+esac
+
 if [[ ! $(pidof eww) ]]; then
   ${EWW} daemon
   sleep 1
 fi
 
+ALL_WINS="lpanel cpanel rpanel lpanel2 rpanel2 grid_tl grid_tr grid_bl grid_br"
+
 if [[ ! -f "$FILE" ]]; then
   touch "$FILE"
-  ${EWW} --config "$CFG" open-many lpanel cpanel rpanel
+  ${EWW} --config "$CFG" open-many $WIN
 else
-  ${EWW} --config "$CFG" close lpanel cpanel rpanel
+  ${EWW} --config "$CFG" close $ALL_WINS
   rm "$FILE"
 fi

@@ -1,14 +1,13 @@
-(defvar IMAGE "images/profile.jpg")
 (defvar NAME "Jeevan")
 (defpoll UNAME :interval "5m" `whoami`)
 
 ;; System
-(defpoll CPU :interval "2s" `top -bn1 | grep 'Cpu(s)' | awk '{print $2}' | cut -d'%' -f1`)
-(defpoll MEM :interval "2s" `free -m | awk '/Mem:/ {printf "%.0f", $3/$2 * 100}'`)
-(defpoll DISK :interval "30s" `df -h / | awk 'NR==2 {print $5}' | tr -d '%'`)
-(defpoll TEMP :interval "5s" `cat /sys/class/thermal/thermal_zone0/temp 2>/dev/null | awk '{printf "%.0f", $1/1000}'`)
-(defpoll BAT :interval "10s" `cat /sys/class/power_supply/BAT0/capacity 2>/dev/null || echo "100"`)
-(defpoll NET :interval "3s" `nmcli -t -f DEVICE,STATE dev status 2>/dev/null | grep ':connected' | head -1 | cut -d: -f1 || echo "offline"`)
+(defpoll CPU :interval "2s" `top -bn1 2>/dev/null | grep 'Cpu(s)' | awk '{printf "%.0f", $2}' || echo "0"`)
+(defpoll MEM :interval "2s" `free -m 2>/dev/null | awk '/Mem:/ {printf "%.0f", $3/$2 * 100}' || echo "0"`)
+(defpoll DISK :interval "30s" `df -h / 2>/dev/null | awk 'NR==2 {gsub(/%/,""); print $5}' || echo "0"`)
+(defpoll TEMP :interval "5s" `cat /sys/class/thermal/thermal_zone0/temp 2>/dev/null | awk '{printf "%.0f", $1/1000}' || echo "0"`)
+(defpoll BAT :interval "10s" `cat /sys/class/power_supply/BAT0/capacity 2>/dev/null || echo "0"`)
+(defpoll NET :interval "3s" `nmcli -t -f DEVICE,STATE dev status 2>/dev/null | grep ':connected' | head -1 | cut -d: -f1 || echo "none"`)
 
 ;; Time
 (defpoll HOUR :interval "1s" `date +"%I"`)
@@ -32,7 +31,7 @@
 (defwidget profile_w []
   (box :class "tile profile-tile"
     :orientation "v" :spacing 16
-    (box :style "background-image: url('${IMAGE}');" :class "avatar")
+    (box :class "avatar" :style "background: linear-gradient(135deg, #89b4fa, #cba6f7);")
     (label :text NAME :class "name")
     (label :text UNAME :class "uname")))
 
@@ -79,34 +78,36 @@
         (box :class "bar-fill dsk-bar"))
       (label :text DISK :class "sys-val"))
     (box :class "sep")
-    (box :orientation "h" :spacing 12
+    (box :orientation "h" :spacing 8
       (label :text "󰈁" :class "info-icon")
       (label :text TEMP :class "info-val")
       (label :text "°C" :class "info-unit")
-      (box :hexpand true)
+      (label :text "·" :class "info-dot")
       (label :text "󰤢" :class "info-icon")
       (label :text NET :class "info-val")
-      (box :hexpand true)
+      (label :text "·" :class "info-dot")
       (label :text "󱊣" :class "info-icon")
       (label :text BAT :class "info-val")
       (label :text "%" :class "info-unit"))))
 
-;; Clock widget
+;; Clock widget (merged with uptime)
 (defwidget clock_w []
-  (box :class "tile clock-tile" :orientation "h" :spacing 20
-    (box :orientation "h" :spacing 0
-      (label :text HOUR :class "clock-h")
-      (label :text MIN :class "clock-m"))
-    (box :orientation "v" :spacing 2
-      (label :text MER :class "clock-mer")
-      (label :text DAY :class "clock-day")
-      (label :text DATE :class "clock-date"))))
-
-;; Uptime widget
-(defwidget uptime_w []
-  (box :class "tile uptime-tile" :orientation "h" :spacing 10
-    (label :text "󰅐" :class "up-icon")
-    (label :text UP :class "up-text")))
+  (box :class "tile clock-tile" :orientation "v" :spacing 8
+    (box :orientation "h" :spacing 20
+      (box :orientation "h" :spacing 0
+        (label :text HOUR :class "clock-h")
+        (label :text MIN :class "clock-m"))
+      (box :orientation "v" :spacing 2
+        (label :text MER :class "clock-mer")
+        (label :text DAY :class "clock-day")
+        (label :text DATE :class "clock-date")))
+    (box :class "sep")
+    (box :orientation "h" :spacing 8
+      (label :text "󰅐" :class "up-icon")
+      (label :text UP :class "up-text")
+      (box :hexpand true)
+      (label :text "󰻞" :class "info-icon")
+      (label :text "Session" :class "up-text"))))
 
 ;; Music widget
 (defwidget music_w []
@@ -190,7 +191,6 @@
   :geometry (geometry :x 320 :y 80 :width 360 :height 680 :anchor "top left")
   (box :orientation "v" :spacing 10
     (clock_w)
-    (uptime_w)
     (music_w)
     (apps_w)))
 
@@ -199,3 +199,33 @@
   (box :orientation "v" :spacing 10
     (folders_w)
     (power_w)))
+
+;; ── Layout 2: Asymmetric ──
+(defwindow lpanel2 :stacking "fg" :focusable false :monitor 0
+  :geometry (geometry :x 60 :y 80 :width 280 :height 680 :anchor "top left")
+  (box :orientation "v" :spacing 10 (profile_w) (clock_w) (quick_w)))
+
+(defwindow rpanel2 :stacking "fg" :focusable false :monitor 0
+  :geometry (geometry :x 360 :y 80 :width 560 :height 680 :anchor "top left")
+  (box :orientation "v" :spacing 10
+    (box :orientation "h" :spacing 10
+      (box :orientation "v" :spacing 10 :hexpand true (sys_w) (power_w))
+      (box :orientation "v" :spacing 10 :hexpand true (folders_w) (music_w)))
+    (apps_w)))
+
+;; ── Layout 3: 2x2 Grid ──
+(defwindow grid_tl :stacking "fg" :focusable false :monitor 0
+  :geometry (geometry :x 60 :y 80 :width 320 :height 320 :anchor "top left")
+  (box :orientation "v" :spacing 10 (profile_w) (quick_w)))
+
+(defwindow grid_tr :stacking "fg" :focusable false :monitor 0
+  :geometry (geometry :x 400 :y 80 :width 320 :height 320 :anchor "top left")
+  (box :orientation "v" :spacing 10 (clock_w) (sys_w)))
+
+(defwindow grid_bl :stacking "fg" :focusable false :monitor 0
+  :geometry (geometry :x 60 :y 420 :width 320 :height 340 :anchor "top left")
+  (box :orientation "v" :spacing 10 (music_w) (folders_w)))
+
+(defwindow grid_br :stacking "fg" :focusable false :monitor 0
+  :geometry (geometry :x 400 :y 420 :width 320 :height 340 :anchor "top left")
+  (box :orientation "v" :spacing 10 (apps_w) (power_w)))
