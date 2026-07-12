@@ -1,0 +1,5 @@
+[Unit]
+Description=Update Nepali BS date file
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c "%h/.local/bin/nepali_date.py > %h/.local/state/nepali_date/today.txt"

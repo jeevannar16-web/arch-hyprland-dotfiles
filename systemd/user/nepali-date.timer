@@ -1,0 +1,7 @@
+[Unit]
+Description=Daily Nepali date refresh
+[Timer]
+OnCalendar=*-*-* 00:01:00
+Persistent=true
+[Install]
+WantedBy=timers.target

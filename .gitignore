@@ -2,3 +2,63 @@ __pycache__/
 *.pyc
 node_modules/
 ollama/
+models/
+
+# IDE configs (personal/large)
+Cursor/
+Trae/
+TabNine/
+
+# Browsers
+google-chrome/
+opera/
+mozilla/
+chromium/
+
+# KDE / Plasma auto-generated
+k*rc
+plasma*
+kwin*
+kscreen*
+kconf*
+kactivity*
+kded*
+kglobal*
+kio*
+konsolerc
+ksmserverrc
+ktimezonedrc
+baloo*
+
+# App-specific auto-generated
+pulse/
+session/
+go/
+uv/
+dconf/
+matugen/
+libaccounts-glib/
+xdg-portal/
+trashrc
+Trolltech.conf
+electron*-flags.conf
+chrome-flags.conf
+code-flags.conf
+thorium-flags.conf
+
+# XDG
+user-dirs.*
+user-dirs.dirs
+user-dirs.locale
+
+# GTK generated
+gtkrc
+gtkrc-2.0
+
+# Misc auto
+.gsd-keyboard*
+environment.d/
+foot/
+kilo/
+cava/
+qalculate/
