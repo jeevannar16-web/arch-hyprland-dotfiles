@@ -9,7 +9,7 @@
     "tintIcons": false,
     "enableCorners": true,
     "animDuration": 300,
-    "shadowOpacity": 0.5,
+    "shadowOpacity": 0,
     "shadowColor": "shadow",
     "shadowXOffset": 0,
     "shadowYOffset": 0,
@@ -18,8 +18,73 @@
         "label": "Background",
         "gradient": [
             [
-                "background",
-                0
+                "#99D0FC",
+                0.003
+            ],
+            [
+                "#0D75BC",
+                0.249
+            ],
+            [
+                "#1686D1",
+                0.183
+            ],
+            [
+                "#99D0FC",
+                0.994
+            ],
+            [
+                "#1686D1",
+                0.79
+            ]
+        ],
+        "gradientType": "linear",
+        "gradientAngle": 0,
+        "gradientCenterX": 0.5271337365591398,
+        "gradientCenterY": 0.44585853494623656,
+        "halftoneDotMin": 0,
+        "halftoneDotMax": 2,
+        "halftoneStart": 0,
+        "halftoneEnd": 1,
+        "halftoneDotColor": "surface",
+        "halftoneBackgroundColor": "background",
+        "border": [
+            "#4DA1DA",
+            2
+        ],
+        "itemColor": "overWhiteContainer",
+        "opacity": 0.81
+    },
+    "srPopup": {
+        "label": "Popup",
+        "gradient": [
+            [
+                "#99D0FC",
+                0.145
+            ],
+            [
+                "#1686D1",
+                0.306
+            ],
+            [
+                "#1686D1",
+                0.37
+            ],
+            [
+                "#0D75BC",
+                0.484
+            ],
+            [
+                "#1686D1",
+                0.642
+            ],
+            [
+                "#128ADB",
+                0.776
+            ],
+            [
+                "#99D0FC",
+                0.986
             ]
         ],
         "gradientType": "linear",
@@ -33,49 +98,40 @@
         "halftoneDotColor": "surface",
         "halftoneBackgroundColor": "background",
         "border": [
-            "surfaceBright",
-            0
-        ],
-        "itemColor": "overBackground",
-        "opacity": 1
-    },
-    "srPopup": {
-        "label": "Popup",
-        "gradient": [
-            [
-                "background",
-                0
-            ]
-        ],
-        "gradientType": "linear",
-        "gradientAngle": 0,
-        "gradientCenterX": 0.5,
-        "gradientCenterY": 0.5,
-        "halftoneDotMin": 0,
-        "halftoneDotMax": 2,
-        "halftoneStart": 0,
-        "halftoneEnd": 1,
-        "halftoneDotColor": "surface",
-        "halftoneBackgroundColor": "background",
-        "border": [
-            "surfaceBright",
+            "#4DA1DA",
             2
         ],
-        "itemColor": "overBackground",
-        "opacity": 1
+        "itemColor": "white",
+        "opacity": 0.9
     },
     "srInternalBg": {
-        "label": "Internal BG",
+        "label": "Internal Background",
         "gradient": [
             [
-                "background",
+                "#1686D1",
                 0
+            ],
+            [
+                "#1686D1",
+                0.402
+            ],
+            [
+                "#0D75BC",
+                0.631
+            ],
+            [
+                "#1686D1",
+                0.827
+            ],
+            [
+                "#99D0FC",
+                1
             ]
         ],
-        "gradientType": "linear",
+        "gradientType": "radial",
         "gradientAngle": 0,
         "gradientCenterX": 0.5,
-        "gradientCenterY": 0.5,
+        "gradientCenterY": 0,
         "halftoneDotMin": 0,
         "halftoneDotMax": 2,
         "halftoneStart": 0,
@@ -83,49 +139,85 @@
         "halftoneDotColor": "surface",
         "halftoneBackgroundColor": "background",
         "border": [
-            "surfaceBright",
-            0
+            "#4DA1DA",
+            2
         ],
-        "itemColor": "overBackground",
-        "opacity": 1
+        "itemColor": "white",
+        "opacity": 0.8
     },
     "srBarBg": {
         "label": "Bar BG",
         "gradient": [
             [
-                "surfaceDim",
+                "#769CDB",
                 0
+            ],
+            [
+                "#1A548B",
+                1
+            ],
+            [
+                "#1A548B",
+                0.387
+            ],
+            [
+                "#769CDB",
+                0.124
             ]
         ],
-        "gradientType": "linear",
-        "gradientAngle": 0,
-        "gradientCenterX": 0.5,
-        "gradientCenterY": 0.5,
+        "gradientType": "radial",
+        "gradientAngle": 126,
+        "gradientCenterX": 0.5240780409946236,
+        "gradientCenterY": 0,
         "halftoneDotMin": 0,
-        "halftoneDotMax": 2,
+        "halftoneDotMax": 3.910456730769231,
         "halftoneStart": 0,
-        "halftoneEnd": 1,
-        "halftoneDotColor": "surface",
-        "halftoneBackgroundColor": "surfaceDim",
+        "halftoneEnd": 0.9996669089147286,
+        "halftoneDotColor": "#769CDB",
+        "halftoneBackgroundColor": "#154F86",
         "border": [
             "surfaceBright",
             0
         ],
         "itemColor": "overBackground",
-        "opacity": 0
+        "opacity": 0.81
     },
     "srPane": {
         "label": "Pane",
         "gradient": [
             [
-                "surface",
+                "#99D0FC",
                 0
+            ],
+            [
+                "#1686D1",
+                0.306
+            ],
+            [
+                "#1686D1",
+                0.37
+            ],
+            [
+                "#0D75BC",
+                0.484
+            ],
+            [
+                "#1686D1",
+                0.642
+            ],
+            [
+                "#128ADB",
+                0.776
+            ],
+            [
+                "#99D0FC",
+                1
             ]
         ],
-        "gradientType": "linear",
+        "gradientType": "radial",
         "gradientAngle": 0,
         "gradientCenterX": 0.5,
-        "gradientCenterY": 0.5,
+        "gradientCenterY": 0,
         "halftoneDotMin": 0,
         "halftoneDotMax": 2,
         "halftoneStart": 0,
@@ -133,18 +225,42 @@
         "halftoneDotColor": "surfaceBright",
         "halftoneBackgroundColor": "surface",
         "border": [
-            "surfaceBright",
-            0
+            "cyan",
+            2
         ],
-        "itemColor": "overBackground",
-        "opacity": 1
+        "itemColor": "white",
+        "opacity": 0.88
     },
     "srCommon": {
         "label": "Common",
         "gradient": [
             [
-                "surface",
+                "#99D0FC",
                 0
+            ],
+            [
+                "#1686D1",
+                0.306
+            ],
+            [
+                "#1686D1",
+                0.37
+            ],
+            [
+                "#0D75BC",
+                0.484
+            ],
+            [
+                "#1686D1",
+                0.642
+            ],
+            [
+                "#128ADB",
+                0.776
+            ],
+            [
+                "#99D0FC",
+                1
             ]
         ],
         "gradientType": "linear",
@@ -158,24 +274,36 @@
         "halftoneDotColor": "background",
         "halftoneBackgroundColor": "surface",
         "border": [
-            "surfaceBright",
-            0
+            "cyan",
+            1
         ],
         "itemColor": "overBackground",
-        "opacity": 1
+        "opacity": 0.9
     },
     "srFocus": {
         "label": "Focus",
         "gradient": [
             [
-                "surfaceBright",
+                "#324CC8",
                 0
+            ],
+            [
+                "#090A3B",
+                0.987
+            ],
+            [
+                "#182183",
+                0.517
+            ],
+            [
+                "#050C2D",
+                0.592
             ]
         ],
         "gradientType": "linear",
         "gradientAngle": 0,
         "gradientCenterX": 0.5,
-        "gradientCenterY": 0.5,
+        "gradientCenterY": 0,
         "halftoneDotMin": 0,
         "halftoneDotMax": 2,
         "halftoneStart": 0,
@@ -183,24 +311,40 @@
         "halftoneDotColor": "surfaceVariant",
         "halftoneBackgroundColor": "surfaceBright",
         "border": [
-            "surfaceBright",
-            0
+            "#273192",
+            2
         ],
-        "itemColor": "overBackground",
-        "opacity": 1
+        "itemColor": "white",
+        "opacity": 0.8
     },
     "srPrimary": {
         "label": "Primary",
         "gradient": [
             [
-                "primary",
+                "#5A76C3",
                 0
+            ],
+            [
+                "#2A4083",
+                0.993
+            ],
+            [
+                "#44519F",
+                0.417
+            ],
+            [
+                "#222E89",
+                0.557
+            ],
+            [
+                "#1B2A55",
+                0.668
             ]
         ],
-        "gradientType": "linear",
+        "gradientType": "radial",
         "gradientAngle": 0,
         "gradientCenterX": 0.5,
-        "gradientCenterY": 0.5,
+        "gradientCenterY": 0.02842531922043011,
         "halftoneDotMin": 0,
         "halftoneDotMax": 2,
         "halftoneStart": 0,
@@ -208,11 +352,11 @@
         "halftoneDotColor": "overPrimaryContainer",
         "halftoneBackgroundColor": "primary",
         "border": [
-            "primary",
-            0
+            "primaryFixed",
+            2
         ],
-        "itemColor": "overPrimary",
-        "opacity": 1
+        "itemColor": "white",
+        "opacity": 0.8
     },
     "srPrimaryFocus": {
         "label": "Primary Focus",
@@ -220,12 +364,24 @@
             [
                 "overPrimaryContainer",
                 0
+            ],
+            [
+                "surfaceTint",
+                0.501
+            ],
+            [
+                "primaryFixed",
+                0.5
+            ],
+            [
+                "primaryContainer",
+                1
             ]
         ],
-        "gradientType": "linear",
+        "gradientType": "radial",
         "gradientAngle": 0,
         "gradientCenterX": 0.5,
-        "gradientCenterY": 0.5,
+        "gradientCenterY": 0,
         "halftoneDotMin": 0,
         "halftoneDotMax": 2,
         "halftoneStart": 0,
@@ -233,11 +389,11 @@
         "halftoneDotColor": "primary",
         "halftoneBackgroundColor": "overPrimaryContainer",
         "border": [
-            "overBackground",
-            0
+            "primaryFixed",
+            2
         ],
-        "itemColor": "overPrimary",
-        "opacity": 1
+        "itemColor": "overWhite",
+        "opacity": 0.5
     },
     "srOverPrimary": {
         "label": "Over Primary",
@@ -245,12 +401,24 @@
             [
                 "overPrimary",
                 0
+            ],
+            [
+                "surfaceBright",
+                0.5
+            ],
+            [
+                "overPrimary",
+                0.501
+            ],
+            [
+                "primaryContainer",
+                1
             ]
         ],
-        "gradientType": "linear",
+        "gradientType": "radial",
         "gradientAngle": 0,
         "gradientCenterX": 0.5,
-        "gradientCenterY": 0.5,
+        "gradientCenterY": 0,
         "halftoneDotMin": 0,
         "halftoneDotMax": 2,
         "halftoneStart": 0,
@@ -259,23 +427,35 @@
         "halftoneBackgroundColor": "overPrimary",
         "border": [
             "overPrimary",
-            0
+            2
         ],
-        "itemColor": "primary",
+        "itemColor": "white",
         "opacity": 1
     },
     "srSecondary": {
         "label": "Secondary",
         "gradient": [
             [
-                "secondary",
+                "secondaryFixedDim",
                 0
+            ],
+            [
+                "surfaceContainerLowest",
+                0.5
+            ],
+            [
+                "secondary",
+                0.501
+            ],
+            [
+                "secondaryContainer",
+                1
             ]
         ],
-        "gradientType": "linear",
+        "gradientType": "radial",
         "gradientAngle": 0,
         "gradientCenterX": 0.5,
-        "gradientCenterY": 0.5,
+        "gradientCenterY": 0,
         "halftoneDotMin": 0,
         "halftoneDotMax": 2,
         "halftoneStart": 0,
@@ -284,7 +464,7 @@
         "halftoneBackgroundColor": "secondary",
         "border": [
             "secondary",
-            0
+            2
         ],
         "itemColor": "overSecondary",
         "opacity": 1
@@ -295,12 +475,24 @@
             [
                 "overSecondaryContainer",
                 0
+            ],
+            [
+                "surfaceBright",
+                0.5
+            ],
+            [
+                "secondary",
+                0.501
+            ],
+            [
+                "secondaryFixed",
+                1
             ]
         ],
-        "gradientType": "linear",
+        "gradientType": "radial",
         "gradientAngle": 0,
         "gradientCenterX": 0.5,
-        "gradientCenterY": 0.5,
+        "gradientCenterY": 0,
         "halftoneDotMin": 0,
         "halftoneDotMax": 2,
         "halftoneStart": 0,
@@ -309,7 +501,7 @@
         "halftoneBackgroundColor": "overSecondaryContainer",
         "border": [
             "overBackground",
-            0
+            2
         ],
         "itemColor": "overSecondary",
         "opacity": 1
@@ -320,12 +512,24 @@
             [
                 "overSecondary",
                 0
+            ],
+            [
+                "surfaceBright",
+                0.5
+            ],
+            [
+                "overSecondary",
+                0.501
+            ],
+            [
+                "secondaryContainer",
+                1
             ]
         ],
-        "gradientType": "linear",
+        "gradientType": "radial",
         "gradientAngle": 0,
         "gradientCenterX": 0.5,
-        "gradientCenterY": 0.5,
+        "gradientCenterY": 0,
         "halftoneDotMin": 0,
         "halftoneDotMax": 2,
         "halftoneStart": 0,
@@ -334,7 +538,7 @@
         "halftoneBackgroundColor": "overSecondary",
         "border": [
             "overSecondary",
-            0
+            2
         ],
         "itemColor": "secondary",
         "opacity": 1
@@ -343,14 +547,26 @@
         "label": "Tertiary",
         "gradient": [
             [
-                "tertiary",
+                "tertiaryFixedDim",
                 0
+            ],
+            [
+                "surfaceContainerLowest",
+                0.5
+            ],
+            [
+                "tertiary",
+                0.501
+            ],
+            [
+                "tertiaryContainer",
+                1
             ]
         ],
-        "gradientType": "linear",
+        "gradientType": "radial",
         "gradientAngle": 0,
         "gradientCenterX": 0.5,
-        "gradientCenterY": 0.5,
+        "gradientCenterY": 0,
         "halftoneDotMin": 0,
         "halftoneDotMax": 2,
         "halftoneStart": 0,
@@ -359,7 +575,7 @@
         "halftoneBackgroundColor": "tertiary",
         "border": [
             "tertiary",
-            0
+            2
         ],
         "itemColor": "overTertiary",
         "opacity": 1
@@ -370,12 +586,24 @@
             [
                 "overTertiaryContainer",
                 0
+            ],
+            [
+                "surfaceBright",
+                0.5
+            ],
+            [
+                "tertiary",
+                0.501
+            ],
+            [
+                "tertiaryFixed",
+                1
             ]
         ],
-        "gradientType": "linear",
+        "gradientType": "radial",
         "gradientAngle": 0,
         "gradientCenterX": 0.5,
-        "gradientCenterY": 0.5,
+        "gradientCenterY": 0,
         "halftoneDotMin": 0,
         "halftoneDotMax": 2,
         "halftoneStart": 0,
@@ -384,7 +612,7 @@
         "halftoneBackgroundColor": "overTertiaryContainer",
         "border": [
             "overBackground",
-            0
+            2
         ],
         "itemColor": "overTertiary",
         "opacity": 1
@@ -395,12 +623,24 @@
             [
                 "overTertiary",
                 0
+            ],
+            [
+                "surfaceBright",
+                0.5
+            ],
+            [
+                "overTertiary",
+                0.501
+            ],
+            [
+                "tertiaryContainer",
+                1
             ]
         ],
-        "gradientType": "linear",
+        "gradientType": "radial",
         "gradientAngle": 0,
         "gradientCenterX": 0.5,
-        "gradientCenterY": 0.5,
+        "gradientCenterY": 0,
         "halftoneDotMin": 0,
         "halftoneDotMax": 2,
         "halftoneStart": 0,
@@ -409,7 +649,7 @@
         "halftoneBackgroundColor": "overTertiary",
         "border": [
             "overTertiary",
-            0
+            2
         ],
         "itemColor": "tertiary",
         "opacity": 1
@@ -418,14 +658,22 @@
         "label": "Error",
         "gradient": [
             [
-                "error",
+                "#F87474",
                 0
+            ],
+            [
+                "#CF1111",
+                1
+            ],
+            [
+                "#A40909",
+                0.523
             ]
         ],
-        "gradientType": "linear",
+        "gradientType": "radial",
         "gradientAngle": 0,
         "gradientCenterX": 0.5,
-        "gradientCenterY": 0.5,
+        "gradientCenterY": 0,
         "halftoneDotMin": 0,
         "halftoneDotMax": 2,
         "halftoneStart": 0,
@@ -434,9 +682,9 @@
         "halftoneBackgroundColor": "error",
         "border": [
             "error",
-            0
+            2
         ],
-        "itemColor": "overError",
+        "itemColor": "white",
         "opacity": 1
     },
     "srErrorFocus": {
@@ -445,12 +693,24 @@
             [
                 "overBackground",
                 0
+            ],
+            [
+                "surfaceContainerLowest",
+                0.5
+            ],
+            [
+                "overBackground",
+                0.501
+            ],
+            [
+                "surfaceVariant",
+                1
             ]
         ],
-        "gradientType": "linear",
+        "gradientType": "radial",
         "gradientAngle": 0,
         "gradientCenterX": 0.5,
-        "gradientCenterY": 0.5,
+        "gradientCenterY": 0,
         "halftoneDotMin": 0,
         "halftoneDotMax": 2,
         "halftoneStart": 0,
@@ -459,7 +719,7 @@
         "halftoneBackgroundColor": "overErrorContainer",
         "border": [
             "overBackground",
-            0
+            2
         ],
         "itemColor": "overError",
         "opacity": 1
@@ -468,14 +728,26 @@
         "label": "Over Error",
         "gradient": [
             [
-                "overError",
+                "errorContainer",
                 0
+            ],
+            [
+                "surfaceContainerLowest",
+                1
+            ],
+            [
+                "overError",
+                0.5
+            ],
+            [
+                "errorContainer",
+                0.501
             ]
         ],
-        "gradientType": "linear",
+        "gradientType": "radial",
         "gradientAngle": 0,
         "gradientCenterX": 0.5,
-        "gradientCenterY": 0.5,
+        "gradientCenterY": 0,
         "halftoneDotMin": 0,
         "halftoneDotMax": 2,
         "halftoneStart": 0,
@@ -484,7 +756,7 @@
         "halftoneBackgroundColor": "overError",
         "border": [
             "overError",
-            0
+            2
         ],
         "itemColor": "error",
         "opacity": 1
