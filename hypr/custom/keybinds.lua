@@ -13,3 +13,4 @@ hl.bind("SUPER + H", hl.dsp.exec_cmd("kitty --hold -e $HOME/.local/bin/jarvis-cm
 hl.bind("SUPER + SHIFT + H", hl.dsp.exec_cmd("kitty --hold -e $HOME/.local/bin/jarvis-cmd test"), { description = "Jarvis: Voice test mode" })
 hl.bind("SUPER + J", hl.dsp.exec_cmd("kitty -e $HOME/.local/bin/jarvis-cmd once"), { description = "Jarvis: AI command" })
 hl.bind("SUPER + K", hl.dsp.exec_cmd("$HOME/.local/bin/ollama-chat"), { description = "Ollama: Local AI chat" })
+hl.bind("SUPER + SHIFT + K", hl.dsp.exec_cmd("$HOME/.local/bin/code-assist"), { description = "Ollama: Code assistant (current folder)" })

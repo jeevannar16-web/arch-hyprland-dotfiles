@@ -4,7 +4,7 @@ import sys
 import subprocess
 import urllib.request
 
-model = sys.argv[1] if len(sys.argv) > 1 else "qwen2.5-coder:0.5b"
+model = sys.argv[1] if len(sys.argv) > 1 else "qwen2.5-coder:1.5b"
 
 # Check if server is running
 try:
