@@ -226,10 +226,6 @@
 
 ;; Windows
 
-(defwindow background :stacking "bg" :focusable "false" :monitor 0
-    :geometry (geometry :x 0 :y 0 :width "100%" :height "100%")
-    (bg))
-
 (defwindow profile :stacking "fg" :focusable "false" :monitor 0
     :geometry (geometry :x 60 :y 80 :width 260 :height 360)
     (user))

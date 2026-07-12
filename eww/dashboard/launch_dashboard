@@ -11,7 +11,7 @@ fi
 
 run_eww() {
   ${EWW} --config "$CFG" open-many \
-    background profile system clock uptime ai_tools music \
+    profile system clock uptime ai_tools music \
     weather github openrouter twitter apps mail \
     logout sleep reboot poweroff folders
 }
@@ -21,7 +21,7 @@ if [[ ! -f "$FILE" ]]; then
   run_eww
 else
   ${EWW} --config "$CFG" close \
-    background profile system clock uptime ai_tools music \
+    profile system clock uptime ai_tools music \
     weather github openrouter twitter apps mail \
     logout sleep reboot poweroff folders
   rm "$FILE"
