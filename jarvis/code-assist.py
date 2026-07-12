@@ -18,7 +18,10 @@ IGNORE_SEGMENTS = {'gopath', 'pkg/mod', 'node_modules', '.cache', 'composer', 'L
 
 MAX_FILES = 200
 
-folder = sys.argv[1] if len(sys.argv) > 1 else os.getcwd()
+if len(sys.argv) > 1:
+    folder = sys.argv[1]
+else:
+    folder = input("Project folder path (default: ~): ").strip() or os.path.expanduser("~")
 model = sys.argv[2] if len(sys.argv) > 2 else "qwen2.5-coder:1.5b"
 
 def find_files(base):
