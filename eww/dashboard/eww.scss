@@ -1,218 +1,126 @@
 * {
   all: unset;
-  font-family: JetBrainsMono Nerd Font, Iosevka, feather, sans-serif;
+  font-family: JetBrainsMono Nerd Font;
+  font-size: 13px;
 }
 
-.bg {
-  background-image: url("images/bg.png");
-  background-color: #1e1e2e;
-  opacity: 0.85;
+.tile {
+  background-color: rgba(17, 17, 27, 0.85);
+  border: 1px solid rgba(137, 180, 250, 0.12);
+  border-radius: 12px;
+  padding: 14px;
 }
 
-.genwin {
-  background-color: rgba(30, 30, 46, 0.92);
-  border: 1px solid rgba(137, 180, 250, 0.15);
-  border-radius: 14px;
-  padding: 16px;
-}
-
-.face {
+/* Profile */
+.avatar {
   background-size: cover;
-  min-height: 120px;
-  min-width: 120px;
-  border-radius: 60px;
+  min-height: 80px; min-width: 80px;
+  border-radius: 40px;
   background-position: center;
+  border: 2px solid rgba(137, 180, 250, 0.3);
 }
+.name { color: #cdd6f4; font-size: 18px; font-weight: bold; }
+.uname { color: #6c7086; font-size: 12px; }
 
-.fullname {
-  color: #cdd6f4;
-  font-size: 20px;
-  font-weight: bold;
+/* Quick shortcuts */
+.quick-tile { padding: 10px; }
+.quick-btn {
+  border-radius: 8px; padding: 6px 4px;
+  min-width: 44px;
 }
+.quick-btn:hover { background-color: rgba(137, 180, 250, 0.1); }
+.quick-icon { color: #89b4fa; font-size: 20px; }
+.quick-label { color: #a6adc8; font-size: 10px; }
 
-.username {
-  color: #a6adc8;
-  font-size: 14px;
+/* System stats */
+.sys-tile { padding: 12px 14px; }
+.sys-label { color: #6c7086; font-size: 11px; min-width: 32px; }
+.sys-val { color: #cdd6f4; font-size: 12px; min-width: 28px; }
+
+.bar-bg {
+  background-color: rgba(69, 71, 90, 0.4);
+  border-radius: 4px;
+  min-height: 6px;
 }
-
-/* System scales */
-.cpu_bar scale trough,
-.mem_bar scale trough,
-.bright_bar scale trough,
-.bat_bar scale trough {
-  background-color: rgba(69, 71, 90, 0.6);
-  border-radius: 8px;
-  min-height: 8px;
-  min-width: 140px;
+.bar-fill {
+  border-radius: 4px;
+  min-height: 6px;
 }
+.cpu-bar { background: #89b4fa; }
+.mem-bar { background: #a6e3a1; }
+.dsk-bar { background: #fab387; }
 
-.cpu_bar scale trough highlight { background: linear-gradient(90deg, #89b4fa, #b4befe); border-radius: 8px; }
-.mem_bar scale trough highlight { background: linear-gradient(90deg, #a6e3a1, #94e2d5); border-radius: 8px; }
-.bright_bar scale trough highlight { background: linear-gradient(90deg, #fab387, #f9e2af); border-radius: 8px; }
-.bat_bar scale trough highlight { background: linear-gradient(90deg, #f38ba8, #eba0ac); border-radius: 8px; }
+.sep { background-color: rgba(137, 180, 250, 0.1); min-height: 1px; margin: 4px 0; }
 
-.iconcpu, .iconmem, .iconbright, .iconbat {
-  color: #89b4fa;
-  font-size: 20px;
-  min-width: 30px;
-}
+.info-icon { color: #6c7086; font-size: 14px; }
+.info-val { color: #cdd6f4; font-size: 12px; }
+.info-unit { color: #6c7086; font-size: 11px; }
 
 /* Clock */
-.time_hour { color: #cdd6f4; font-size: 48px; font-weight: bold; }
-.time_min { color: #a6adc8; font-size: 36px; }
-.time_mer { color: #89b4fa; font-size: 16px; }
-.time_day { color: #a6e3a1; font-size: 14px; }
+.clock-tile { padding: 14px; }
+.clock-h { color: #cdd6f4; font-size: 48px; font-weight: bold; }
+.clock-m { color: #6c7086; font-size: 36px; }
+.clock-mer { color: #89b4fa; font-size: 14px; }
+.clock-day { color: #a6e3a1; font-size: 13px; }
+.clock-date { color: #6c7086; font-size: 12px; }
 
 /* Uptime */
-.icontimer { color: #f9e2af; font-size: 32px; }
-.uphour { color: #cdd6f4; font-size: 18px; }
-.upmin { color: #a6adc8; font-size: 14px; }
+.uptime-tile { padding: 10px 14px; }
+.up-icon { color: #f9e2af; font-size: 20px; }
+.up-text { color: #a6adc8; font-size: 13px; }
 
 /* Music */
-.album_art {
+.music-tile { padding: 12px; }
+.album {
   background-size: cover;
-  min-height: 140px;
-  min-width: 140px;
-  border-radius: 10px;
+  min-height: 80px; min-width: 80px;
+  border-radius: 8px;
   background-position: center;
 }
-
-.song { color: #cdd6f4; font-size: 16px; font-weight: bold; }
-.artist { color: #a6adc8; font-size: 13px; }
-
-.btn_prev, .btn_play, .btn_next {
-  color: #cdd6f4;
-  font-size: 22px;
-  padding: 6px 12px;
-  border-radius: 8px;
+.m-title { color: #cdd6f4; font-size: 14px; font-weight: bold; }
+.m-artist { color: #6c7086; font-size: 12px; }
+.m-btn {
+  padding: 4px 10px; border-radius: 6px;
+  color: #cdd6f4; font-size: 18px;
 }
+.m-btn:hover { background-color: rgba(137, 180, 250, 0.1); }
+.m-play { background-color: rgba(137, 180, 250, 0.15); }
+.m-play:hover { background-color: rgba(137, 180, 250, 0.25); }
+.m-play-icon { font-size: 16px; }
 
-.btn_prev:hover, .btn_play:hover, .btn_next:hover {
-  background-color: rgba(137, 180, 250, 0.15);
+/* App launcher */
+.apps-tile { padding: 12px; }
+.section-label {
+  color: #6c7086; font-size: 10px;
+  font-weight: bold; letter-spacing: 1px;
 }
-
-.music_bar scale trough {
-  background-color: rgba(69, 71, 90, 0.6);
-  border-radius: 6px;
-  min-height: 6px;
-  min-width: 200px;
+.section-divider {
+  background-color: rgba(137, 180, 250, 0.08);
+  min-height: 1px; margin: 2px 0;
 }
-
-.music_bar scale trough highlight {
-  background: linear-gradient(90deg, #cba6f7, #f5c2e7);
-  border-radius: 6px;
+.app-btn {
+  border-radius: 8px; padding: 6px 4px;
+  min-width: 60px;
 }
-
-/* Weather */
-.iconweather { font-size: 48px; }
-.label_temp { color: #cdd6f4; font-size: 28px; font-weight: bold; }
-.label_stat { color: #a6adc8; font-size: 15px; }
-.label_quote { color: #6c7086; font-size: 12px; font-style: italic; }
-
-/* Apps grid */
-.appbox {
-  margin: 4px 0;
-}
-
-.app_btn {
-  min-width: 70px;
-  min-height: 60px;
-  border-radius: 10px;
-}
-
-.app_btn:hover {
-  background-color: rgba(137, 180, 250, 0.12);
-}
-
-.app_icon {
-  color: #cdd6f4;
-  font-size: 28px;
-}
-
-/* AI Tools */
-.ai_btn {
-  min-width: 70px;
-  min-height: 60px;
-  border-radius: 10px;
-}
-
-.ai_btn:hover {
-  background-color: rgba(203, 166, 247, 0.12);
-}
-
-.ai_icon {
-  color: #cba6f7;
-  font-size: 22px;
-}
-
-.ai_label {
-  color: #a6adc8;
-  font-size: 11px;
-}
-
-/* Social / Web icons */
-.github, .openrouter, .twitter, .mail {
-  background-color: rgba(30, 30, 46, 0.92);
-  border: 1px solid rgba(137, 180, 250, 0.15);
-  border-radius: 14px;
-}
-
-.iconweb, .iconmail {
-  color: #a6adc8;
-  font-size: 28px;
-  padding: 20px;
-  border-radius: 14px;
-}
-
-.iconweb:hover, .iconmail:hover {
-  background-color: rgba(137, 180, 250, 0.1);
-}
-
-.mailbox {
-  padding: 0 10px;
-}
-
-.label_mails {
-  color: #a6e3a1;
-  font-size: 16px;
-}
-
-/* Power buttons */
-.btn_logout { color: #f38ba8; font-size: 28px; padding: 20px; border-radius: 14px; }
-.btn_sleep { color: #f9e2af; font-size: 28px; padding: 20px; border-radius: 14px; }
-.btn_reboot { color: #fab387; font-size: 28px; padding: 20px; border-radius: 14px; }
-.btn_poweroff { color: #f38ba8; font-size: 28px; padding: 20px; border-radius: 14px; }
-
-.btn_logout:hover { background-color: rgba(243, 139, 168, 0.1); }
-.btn_sleep:hover { background-color: rgba(249, 226, 175, 0.1); }
-.btn_reboot:hover { background-color: rgba(250, 179, 135, 0.1); }
-.btn_poweroff:hover { background-color: rgba(243, 139, 168, 0.1); }
+.app-btn:hover { background-color: rgba(137, 180, 250, 0.08); }
+.app-icon { color: #cdd6f4; font-size: 22px; }
+.app-label { color: #6c7086; font-size: 10px; }
 
 /* Folders */
-.hddbox { margin-bottom: 6px; }
-.hddicon { color: #89b4fa; font-size: 20px; }
-.fs_sep { color: #45475a; font-size: 16px; margin: 0 8px; }
-.hdd_label { color: #a6e3a1; font-size: 14px; }
-
-.iconfolder1, .iconfolder2, .iconfolder3, .iconfolder4, .iconfolder5, .iconfolder6 {
-  color: #89b4fa;
-  font-size: 16px;
-  min-width: 40px;
-  padding: 4px;
-  border-radius: 6px;
+.folders { padding: 12px; }
+.folder-btn {
+  border-radius: 8px; padding: 4px 6px;
 }
+.folder-btn:hover { background-color: rgba(137, 180, 250, 0.08); }
+.folder-icon { color: #89b4fa; font-size: 18px; }
+.folder-label { color: #6c7086; font-size: 10px; }
 
-.label_folder1, .label_folder2, .label_folder3,
-.label_folder4, .label_folder5, .label_folder6 {
-  color: #a6adc8;
-  font-size: 13px;
-  padding: 4px;
-  border-radius: 6px;
+/* Power */
+.power-tile { padding: 10px; }
+.power-btn {
+  border-radius: 8px; padding: 4px 6px;
 }
-
-.iconfolder1:hover, .iconfolder2:hover, .iconfolder3:hover,
-.iconfolder4:hover, .iconfolder5:hover, .iconfolder6:hover,
-.label_folder1:hover, .label_folder2:hover, .label_folder3:hover,
-.label_folder4:hover, .label_folder5:hover, .label_folder6:hover {
-  background-color: rgba(137, 180, 250, 0.08);
-}
+.power-btn:hover { background-color: rgba(243, 139, 168, 0.1); }
+.power-icon { color: #f38ba8; font-size: 20px; }
+.power-label { color: #6c7086; font-size: 10px; }
+.pwr-sep { min-width: 0; }

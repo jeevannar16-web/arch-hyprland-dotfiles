@@ -1,5 +1,4 @@
 #!/bin/bash
-
 FILE="$HOME/.cache/eww_launch.dashboard"
 CFG="$HOME/.config/eww/dashboard"
 EWW=$(which eww)
@@ -9,20 +8,10 @@ if [[ ! $(pidof eww) ]]; then
   sleep 1
 fi
 
-run_eww() {
-  ${EWW} --config "$CFG" open-many \
-    profile system clock uptime ai_tools music \
-    weather github openrouter twitter apps mail \
-    logout sleep reboot poweroff folders
-}
-
 if [[ ! -f "$FILE" ]]; then
   touch "$FILE"
-  run_eww
+  ${EWW} --config "$CFG" open-many lpanel cpanel rpanel
 else
-  ${EWW} --config "$CFG" close \
-    profile system clock uptime ai_tools music \
-    weather github openrouter twitter apps mail \
-    logout sleep reboot poweroff folders
+  ${EWW} --config "$CFG" close lpanel cpanel rpanel
   rm "$FILE"
 fi
