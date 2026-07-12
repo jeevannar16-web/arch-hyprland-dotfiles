@@ -16,14 +16,21 @@ You are continuing work on Jeevan's Arch/Hyprland dotfiles repo. Read this first
 
 ## Architecture — what exists
 
-### Desktop shells (Quickshell-based)
-Three shell configs in `~/.config/quickshell/`:
-- `ii/` — II / ii-vynx (overlaid, backup at `ii.backup-20260712/`)
-- `sshell/` — separate QML config
-- `ambxst/` — in `~/.config/ambxst/` (12 JSON files)
+### Desktop shells (Quickshell-based) — 4 installed
+All Quickshell-based = instant switch (~2 seconds). No build/install needed.
 
-Switch shell: `killall qs 2>/dev/null; qs -c ii &` (or `ambxst &` or `qs -p .../sshell/shell.qml &`)
-Keybinds for switching: Super+Shift+I/S/A (defined in `hypr/custom/keybinds.lua`)
+| Shell | Switch | Config Location |
+|-------|--------|----------------|
+| **II** (daily driver) | `Super+Shift+I` or `qs -c ii` | `~/.config/quickshell/ii/` |
+| **Ambxst** (rich, 9 presets) | `Super+Shift+A` or `ambxst` | `~/.config/ambxst/` (12 JSON) |
+| **DMS** (Material Design) | `dms run` | `~/.config/DankMaterialShell/` |
+| **sshell** (minimal) | `Super+Shift+S` | `~/.config/quickshell/sshell/` |
+
+Ambxst preset switcher: `~/.local/bin/ambxst-preset "Preset Name"`
+- 9 presets: Ambxst Default, Caelestiax, Dotsquared, Frutiger Aero, Frutiger Aqua, GNOME, Liquid Glass, Manga, Retro
+- Each has different bar position (top/left/bottom), dock theme (default/floating/integrated), colors
+
+Keybinds for switching defined in `hypr/custom/keybinds.lua`
 
 ### EWW dashboard
 Binary at `~/.local/bin/eww` (v0.5.0, cargo-built). Config at `~/.config/eww/dashboard/`.
@@ -57,6 +64,15 @@ All the critical ones:
 - **Ctrl+Shift+P** — Media play/pause
 - **Super+Shift+Z** — Swap workspaces 1 and 10
 - **Ctrl+Super+Alt+Slash** — Edit this keybind file
+
+## Recent changes (Jul 12 2026)
+- II shell: fully restored from backup (ii-vynx overlay removed), fixed bar hiding, notification popup schema mismatch, AI model crashes, missing translation/wallpaper files
+- Ambxst: installation verified, all 9 presets cycled and working, wallpaper picker tested, all features functional
+- DMS: confirmed installed at `/usr/bin/dms`, config at `~/.config/DankMaterialShell/`
+- Noctalia: considered but blocked — needs `sudo pacman -S` for 30+ build deps (no sudo)
+- hyprfabricated: skipped — archived repo, Fabric-based, needs sudo
+- ML4W dotfiles: skipped — replaces entire ~/.config/, needs sudo
+- Docs revamped: README.md, DESKTOP_SHELLS.md, AGENTS.md updated with current state
 
 ## Current state (known issues)
 - EWW weather: needs OpenWeatherMap API key in `scripts/weather_info`
