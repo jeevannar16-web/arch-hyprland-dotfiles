@@ -10,6 +10,28 @@
 
 ---
 
+## ⏱️ INSTALL TIME QUICK REFERENCE
+
+```
+SHELL               TYPE              INSTALL TIME    SUDO NEEDED   EASY?
+══════════════════════════════════════════════════════════════════════════
+Ambxst              Quickshell (QML)    2-3 minutes     No (curl)    ✅
+II                  Quickshell (QML)    2-3 minutes     No (AUR)     ✅
+DMS                 Quickshell (QML)    2-3 minutes     Yes (pacman) ✅
+sshell              Quickshell (QML)    2-3 minutes     No (manual)  ✅
+──────────────────────────────────────────────────────────────────────────
+Noctalia            C++23 native       30-60 minutes    Yes (bldeps) ❌
+hyprfabricated      Python/Fabric       5-30 minutes    Yes (pacman) ❌
+ML4W Dotfiles       QML + Shell        10-30 minutes    Yes (pacman) ❌
+```
+
+- **Quickshell shells** = fastest to install (just clone + copy config)
+- **C++ shells** = slowest (need compiler + 30+ libraries)
+- **Python shells** = medium (need pip + system deps)
+- **Sudo needed** = blocked on this system, but you can try
+
+---
+
 ## ▸ WHAT IS A "DESKTOP SHELL"?
 
 ```

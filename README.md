@@ -236,6 +236,26 @@ Hey there! 👋 This repo is **two things in one**:
 
 ---
 
+## ⏱️ Install Times — What You Can Download
+
+```
+SHELL              INSTALL TIME     SUDO?     EASY?     COMMAND
+══════════════════════════════════════════════════════════════════════════
+Ambxst               2-3 minutes    No        ✅        curl -L get.axeni.de/ambxst | sh
+II (via AUR)         2-3 minutes    No        ✅        yay -S illogical-impulse-git
+DMS                 2-3 minutes    Yes       ✅        yay -S dankmaterial-shell
+sshell               2-3 minutes    No        ✅        Manual clone + copy
+──────────────────────────────────────────────────────────────────────────
+Noctalia           30-60 minutes    Yes       ❌        Needs meson + gcc + 30+ libs
+hyprfabricated      5-30 minutes    Yes       ❌        Needs Fabric + Python deps
+ML4W Dotfiles      10-30 minutes    Yes       ❌        Needs pacman packages
+```
+
+**Why the difference?** Quickshell shells are just config files + QML. No compilation.
+C++ shells (like Noctalia) need a full build toolchain. Python shells need pip + system deps.
+
+---
+
 ## 🖥️ Desktop Shells — Which One for You
 <a id="shells"></a>
 
@@ -382,7 +402,7 @@ Binary: `~/.local/bin/eww` · Config: `~/.config/eww/dashboard/`
   └──────────────────────────────────────────────────────────────────────────┘
 ```
 
-> 📖 [DESKTOP_SHELLS.md](DESKTOP_SHELLS.md) — full comparison with feature table
+> 📖 [DESKTOP_SHELLS.md](DESKTOP_SHELLS.md) — full comparison with feature table + install times
 > 📖 [KEYBINDS.md](KEYBINDS.md) — all keyboard shortcuts
 
 ---
