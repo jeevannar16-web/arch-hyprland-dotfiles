@@ -21,7 +21,28 @@ MAX_FILES = 200
 if len(sys.argv) > 1:
     folder = sys.argv[1]
 else:
-    folder = input("Project folder path (default: ~): ").strip() or os.path.expanduser("~")
+    home = os.path.expanduser("~")
+    inp = input(f"Project folder [Enter to browse]: ").strip()
+    if inp:
+        folder = os.path.expanduser(inp)
+    else:
+        print("\nSelect folder (type to filter, Enter to pick, Esc to cancel):")
+        picker = os.path.expanduser("~/.local/bin/fzf")
+        if os.path.exists(picker):
+            try:
+                result = subprocess.run(
+                    ["bash", "-c", f"find {home} -maxdepth 4 -type d ! -path '*/\\.*' ! -path '*/yay/*' ! -path '*/gopath/*' ! -path '*/node_modules/*' ! -path '*/go/pkg/*' ! -path '*/.cache/*' 2>/dev/null | {picker} --height=20 --prompt='Folder: '"],
+                    capture_output=True, text=True, timeout=60
+                )
+                folder = result.stdout.strip()
+                if not folder:
+                    folder = home
+            except subprocess.TimeoutExpired:
+                folder = home
+            except Exception:
+                folder = home
+        else:
+            folder = home
 model = sys.argv[2] if len(sys.argv) > 2 else "qwen2.5-coder:1.5b"
 
 def find_files(base):
