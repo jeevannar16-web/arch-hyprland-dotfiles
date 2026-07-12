@@ -345,7 +345,7 @@ hl.bind("CTRL + SHIFT + ALT + SUPER + Delete", hl.dsp.exec_cmd("systemctl powero
 hl.bind("SUPER + Return", hl.dsp.exec_cmd(terminal), { description = "App: Terminal" })
 hl.bind("SUPER + T", hl.dsp.exec_cmd(terminal))
 hl.bind("CTRL + ALT + T", hl.dsp.exec_cmd(terminal))
-hl.bind("SUPER + E", hl.dsp.exec_cmd(fileManager), { description = "App: File manager" })
+-- hl.bind("SUPER + E", hl.dsp.exec_cmd(fileManager), { description = "App: File manager" }) -- Disabled, SUPER+E is for EWW
 -- hl.bind("SUPER + W", hl.dsp.exec_cmd(browser), { description = "App: Browser" }) -- Disabled by user, SUPER+W is for wallpaper
 hl.bind("SUPER + C", hl.dsp.exec_cmd(codeEditor), { description = "App: Code editor" })
 hl.bind("CTRL + SUPER + SHIFT + ALT + W", hl.dsp.exec_cmd(officeSoftware), { description = "App: Office software" })
