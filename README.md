@@ -25,6 +25,7 @@
 [![Desktop](https://img.shields.io/badge/Desktop-II-🎨-f38ba8?style=for-the-badge&logo=materialdesignicons&logoColor=white)](https://ii.clsty.link/en/ii-qs/01setup/)
 [![OS](https://img.shields.io/badge/OS-Arch-🔵-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)](https://archlinux.org)
 [![License](https://img.shields.io/badge/License-MIT-📜-f9e2af?style=for-the-badge)](LICENSE)
+[![Security](https://img.shields.io/badge/Security-Pass-🟢-a6e3a1?style=for-the-badge)](https://github.com/jeevannar16-web/arch-hyprland-dotfiles)
 
 </div>
 
