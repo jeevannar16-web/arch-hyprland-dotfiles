@@ -25,3 +25,4 @@ hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("killall qs 2>/dev/null; qs -p $HOM
 -- EWW widget keybinds
 hl.bind("SUPER + E", hl.dsp.exec_cmd("$HOME/.config/eww/dashboard/launch_dashboard"), { description = "EWW: Toggle dashboard (18 widgets)" })
 hl.bind("SUPER + SHIFT + E", hl.dsp.exec_cmd("$HOME/.config/eww/arin/launch_bar"), { description = "EWW: Toggle arin bar" })
+hl.bind("SUPER + Escape", hl.dsp.exec_cmd("killall eww 2>/dev/null; rm -f $HOME/.cache/eww*"), { description = "EWW: Emergency kill all widgets" })
