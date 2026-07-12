@@ -110,10 +110,21 @@ ambxst
 | `~/.local/state/ambxst/` | Runtime state (cache, colors, logs) |
 | `~/.cache/ambxst/colors.json` | Live-generated color palette from wallpaper |
 
+## Keybinds
+
+| Key | Action |
+|-----|--------|
+| `Super+Shift+A` | Launch Ambxst shell |
+| `Super+Shift+I` | Switch back to II shell |
+| `Super+A` | Open Ambxst Dashboard |
+| `Super+D` | Open Ambxst Launcher |
+
 ## Revert (Go Back to II)
 
 ```bash
 ambxst remove hyprland   # Remove the Hyprland import line
-rm -rf ~/.local/share/ambxst ~/.config/ambxst ~/.local/state/ambxst
+rm -rf ~/.local/src/ambxst ~/.config/ambxst ~/.local/state/ambxst ~/.cache/ambxst
+rm -f ~/.local/bin/ambxst
 # Restart Quickshell → II is back
+# Or: Super+Shift+I
 ```

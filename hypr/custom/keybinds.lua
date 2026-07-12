@@ -14,3 +14,9 @@ hl.bind("SUPER + SHIFT + H", hl.dsp.exec_cmd("kitty --hold -e $HOME/.local/bin/j
 hl.bind("SUPER + J", hl.dsp.exec_cmd("kitty -e $HOME/.local/bin/jarvis-cmd once"), { description = "Jarvis: AI command" })
 hl.bind("SUPER + K", hl.dsp.exec_cmd("$HOME/.local/bin/ollama-chat"), { description = "Ollama: Local AI chat" })
 hl.bind("SUPER + SHIFT + K", hl.dsp.exec_cmd("$HOME/.local/bin/code-assist"), { description = "Ollama: Code assistant (current folder)" })
+
+-- Ambxst keybinds (only effective when Ambxst is running)
+hl.bind("SUPER + A", hl.dsp.exec_cmd("$HOME/.local/bin/ambxst run dashboard"), { description = "Ambxst: Dashboard" })
+hl.bind("SUPER + D", hl.dsp.exec_cmd("$HOME/.local/bin/ambxst run launcher"), { description = "Ambxst: Launcher" })
+hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd("killall qs 2>/dev/null; ambxst &"), { description = "Ambxst: Launch shell" })
+hl.bind("SUPER + SHIFT + I", hl.dsp.exec_cmd("killall qs 2>/dev/null; qs -c ii &"), { description = "II: Launch shell" })

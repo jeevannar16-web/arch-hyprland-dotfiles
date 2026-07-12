@@ -40,5 +40,10 @@ if is_file_exists(HOME .. "/.config/hypr/monitors.lua") then
     require("monitors")
 end
 
+-- Ambxst shell (load if installed)
+if is_file_exists(HOME .. "/.local/share/ambxst/hyprland.lua") then
+    loadfile(HOME .. "/.local/share/ambxst/hyprland.lua")()
+end
+
 -- Shell overrides --
 require("hyprland.shellOverrides.main")
