@@ -71,7 +71,7 @@
         (box :class "card card-glow" :orientation "v" :spacing 8
           (box :orientation "h" :spacing 0
             (label :text HOUR :class "clock-time")
-            (label :text MIN :class "clock-time" :style "color: #6c7086;")
+            (label :text MIN :class "clock-time")
             (label :text MER :class "clock-mer"))
           (label :text DAY :class "clock-day")
           (label :text DATE :class "clock-date")
@@ -90,21 +90,21 @@
             (label :text "CPU" :class "vital-label")
             (label :text CPU :class "vital-value"))
           (box :class "vital-bar-bg" :vexpand false
-            (box :class "vital-bar-fill vital-bar-cpu" :style "min-width: ${CPU}%;"))
+            (box :class "vital-bar-fill vital-bar-cpu"))
           (box :orientation "v" :spacing 4
             (label :text "RAM" :class "vital-label")
             (label :text MEM :class "vital-value"))
           (box :class "vital-bar-bg" :vexpand false
-            (box :class "vital-bar-fill vital-bar-ram" :style "min-width: ${MEM}%;"))
+            (box :class "vital-bar-fill vital-bar-ram"))
           (box :orientation "v" :spacing 4
             (label :text "DISK" :class "vital-label")
             (label :text DISK :class "vital-value"))
           (box :class "vital-bar-bg" :vexpand false
-            (box :class "vital-bar-fill vital-bar-dsk" :style "min-width: ${DISK}%;")))
+            (box :class "vital-bar-fill vital-bar-dsk")))
         (box :class "card card-glow" :orientation "h" :spacing 16
           (box :orientation "v" :spacing 2
             (label :text "Uptime" :class "vital-label")
-            (label :text UPTIME :class "vital-value" :style "font-size: 14px;"))
+            (label :text UPTIME :class "vital-value"))
           (box :class "sep-v")
           (box :orientation "v" :spacing 2
             (label :text "Temp" :class "vital-label")
@@ -124,22 +124,22 @@
     (box :class "sys-stat-row" :orientation "h" :spacing 12
       (label :text "CPU" :class "sys-stat-label")
       (box :class "sys-bar" :vexpand false
-        (box :class "sys-bar-fill sys-bar-cpu" :style "min-width: ${CPU}%;"))
+        (box :class "sys-bar-fill sys-bar-cpu"))
       (label :text "${CPU}%" :class "sys-stat-value"))
     (box :class "sys-stat-row" :orientation "h" :spacing 12
       (label :text "RAM" :class "sys-stat-label")
       (box :class "sys-bar" :vexpand false
-        (box :class "sys-bar-fill sys-bar-ram" :style "min-width: ${MEM}%;"))
+        (box :class "sys-bar-fill sys-bar-ram"))
       (label :text "${MEM}%" :class "sys-stat-value"))
     (box :class "sys-stat-row" :orientation "h" :spacing 12
       (label :text "DISK" :class "sys-stat-label")
       (box :class "sys-bar" :vexpand false
-        (box :class "sys-bar-fill sys-bar-dsk" :style "min-width: ${DISK}%;"))
+        (box :class "sys-bar-fill sys-bar-dsk"))
       (label :text "${DISK}%" :class "sys-stat-value"))
     (box :class "sys-stat-row" :orientation "h" :spacing 12
       (label :text "TEMP" :class "sys-stat-label")
       (box :class "sys-bar" :vexpand false
-        (box :class "sys-bar-fill sys-bar-tmp" :style "min-width: ${TEMP}%;"))
+        (box :class "sys-bar-fill sys-bar-tmp"))
       (label :text "${TEMP}C" :class "sys-stat-value"))))
 
 (defwidget shell_system []
@@ -154,7 +154,7 @@
           (box :class "sys-grid" :orientation "h" :spacing 12 :space-evenly true
             (box :class "sys-grid-item" :orientation "v" :spacing 4 :halign "center"
               (label :text "Uptime" :class "sys-grid-label")
-              (label :text UPTIME :class "sys-grid-value" :style "font-size: 13px;"))
+              (label :text UPTIME :class "sys-grid-value"))
             (box :class "sys-grid-item" :orientation "v" :spacing 4 :halign "center"
               (label :text "Temp" :class "sys-grid-label")
               (label :text "${TEMP}C" :class "sys-grid-value"))
@@ -168,8 +168,8 @@
           (label :text "Services" :class "card-header")
           (box :orientation "h" :spacing 8
             (label :text "Ollama" :class "sys-stat-label")
-            (box :class "status-dot" :style "background-color: #a6e3a1;" :visible {OLLAMA == "running"})
-            (box :class "status-dot" :style "background-color: #45475a;" :visible {OLLAMA != "running"})
+            (box :class "status-dot status-dot-on" :visible {OLLAMA == "running"})
+            (box :class "status-dot status-dot-off" :visible {OLLAMA != "running"})
             (label :text OLLAMA :class "session-info-value")))))))
 
 ;; ---- Shell 3: LAUNCHER ----
@@ -215,7 +215,7 @@
         (box :class "sep-h")
         (box :orientation "v" :spacing 4
           (box :class "media-progress-bg" :vexpand false
-            (box :class "media-progress-fill" :style "min-width: 30%;"))
+            (box :class "media-progress-fill"))
           (box :orientation "h" :spacing 4
             (label :text "${MPOS}s" :class "media-time")
             (box :hexpand true)
@@ -224,15 +224,16 @@
           (button :class "media-btn" :onclick "scripts/music_info --prev"
             (label :text "|<"))
           (button :class "media-btn-play" :onclick "scripts/music_info --toggle"
-            (label :text ">" :visible {MSTATUS != "Playing"})
-            (label :text "||" :visible {MSTATUS == "Playing"}))
+            (box :orientation "h" :spacing 0
+              (label :text ">" :visible {MSTATUS != "Playing"})
+              (label :text "||" :visible {MSTATUS == "Playing"})))
           (button :class "media-btn" :onclick "scripts/music_info --next"
             (label :text ">|")))
         (box :class "sep-h")
         (box :orientation "v" :spacing 4
           (label :text "Volume" :class "vital-label")
           (box :class "volume-slider-bg" :vexpand false
-            (box :class "volume-slider-fill" :style "min-width: 70%;")))))))
+            (box :class "volume-slider-fill")))))))
 
 ;; ---- Shell 5: FILES ----
 (defwidget folder_btn [icon label cmd]
@@ -288,24 +289,25 @@
         (box :orientation "v" :spacing 4
           (label :text "OLLAMA" :class "session-info-label")
           (box :orientation "h" :spacing 6
-            (box :class "status-dot" :style "background-color: #a6e3a1;" :visible {OLLAMA == "running"})
-            (box :class "status-dot" :style "background-color: #45475a;" :visible {OLLAMA != "running"})
+            (box :class "status-dot status-dot-on" :visible {OLLAMA == "running"})
+            (box :class "status-dot status-dot-off" :visible {OLLAMA != "running"})
             (label :text OLLAMA :class "session-info-value"))))
       (box :class "card card-glow" :orientation "v" :spacing 16
         (label :text "Session Actions" :class "card-header")
         (box :orientation "h" :spacing 12 :space-evenly true
           (power_btn :icon "Lock" :label "Lock" :cls "" :oncmd "hyprlock")
-          (power_btn :icon "X" :label "Logout" :cls "power-btn-danger" :oncmd "hyprctl dispatch exit")
+          (power_btn :icon "X" :label "Logout" :cls "danger" :oncmd "hyprctl dispatch exit")
           (power_btn :icon "Zzz" :label "Sleep" :cls "" :oncmd "systemctl suspend")
-          (power_btn :icon "R" :label "Reboot" :cls "power-btn-danger" :oncmd "systemctl reboot")
-          (power_btn :icon "O" :label "Shutdown" :cls "power-btn-danger" :oncmd "systemctl poweroff"))))))
+          (power_btn :icon "R" :label "Reboot" :cls "danger" :oncmd "systemctl reboot")
+          (power_btn :icon "O" :label "Shutdown" :cls "danger" :oncmd "systemctl poweroff"))))))
 
 ;; ---- MAIN WINDOW ----
 (defwindow dashboard
   :stacking "fg"
   :focusable false
+  :exclusive false
   :monitor 0
-  :geometry (geometry :x 0 :y 0 :width 1920 :height 1080 :anchor "top left")
+  :geometry (geometry :x 0 :y 0 :width 1200 :height 600 :anchor "top center")
   (box :class "shell" :orientation "v"
     (nav_w)
     (box :orientation "h" :hexpand true :vexpand true

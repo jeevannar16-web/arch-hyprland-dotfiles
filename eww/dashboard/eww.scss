@@ -250,7 +250,6 @@ $fs-4xl: 64px;
   font-family: $font-sans;
   font-weight: 700;
   letter-spacing: 1.5px;
-  text-transform: uppercase;
   margin: 0 0 $spacing-sm 0;
 }
 
@@ -371,7 +370,7 @@ $fs-4xl: 64px;
   border: 1px solid $border-accent;
 }
 
-.power-btn-danger:hover {
+.power-btn.danger:hover {
   border-color: rgba(243, 139, 168, 0.3);
   background-color: rgba(243, 139, 168, 0.08);
 }
@@ -411,3 +410,6 @@ $fs-4xl: 64px;
   min-height: 8px;
   border-radius: 4px;
 }
+
+.status-dot-on { background-color: $accent-green; }
+.status-dot-off { background-color: $text-dim; }
