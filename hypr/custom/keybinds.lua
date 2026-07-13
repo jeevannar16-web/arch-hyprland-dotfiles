@@ -23,6 +23,7 @@ hl.bind("SUPER + SHIFT + I", hl.dsp.exec_cmd("killall qs 2>/dev/null; qs -c ii &
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("killall qs 2>/dev/null; qs -p $HOME/.config/quickshell/sshell/shell.qml &"), { description = "sshell: Launch shell" })
 hl.bind("SUPER + SHIFT + T", hl.dsp.exec_cmd("killall qs 2>/dev/null; qs -c tripathiji &"), { description = "Tripathiji: Launch shell" })
 hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("killall qs 2>/dev/null; $HOME/.local/bin/rumda"), { description = "Rumda: Launch shell" })
+hl.bind("SUPER + SHIFT + U", hl.dsp.exec_cmd("killall qs 2>/dev/null; quickshell -p $HOME/.config/quickshell/hyprui/shell.qml &"), { description = "HyprUI: Launch shell" })
 
 -- EWW widget keybinds
 hl.bind("SUPER + E", hl.dsp.exec_cmd("$HOME/.config/eww/dashboard/launch_dashboard 1"), { description = "EWW: Dashboard layout 1 (3-column)" })
