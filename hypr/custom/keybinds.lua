@@ -26,8 +26,8 @@ hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("killall quickshell qs 2>/dev/null;
 hl.bind("SUPER + SHIFT + U", hl.dsp.exec_cmd("killall quickshell qs 2>/dev/null; sleep 0.4; nohup quickshell -p $HOME/.config/quickshell/hyprui/shell.qml >/dev/null 2>&1 &"), { description = "HyprUI: Launch shell" })
 
 -- EWW widget keybinds
-hl.bind("SUPER + E", hl.dsp.exec_cmd("$HOME/.config/eww/dashboard/launch_dashboard 1"), { description = "EWW: Dashboard layout 1 (3-column)" })
-hl.bind("SUPER + SHIFT + E", hl.dsp.exec_cmd("$HOME/.config/eww/dashboard/launch_dashboard 2"), { description = "EWW: Dashboard layout 2 (asymmetric)" })
-hl.bind("SUPER + ALT + E", hl.dsp.exec_cmd("$HOME/.config/eww/dashboard/launch_dashboard 3"), { description = "EWW: Dashboard layout 3 (2x2 grid)" })
+hl.bind("SUPER + E", hl.dsp.exec_cmd("$HOME/.config/eww/dashboard/launch_dashboard home"), { description = "EWW: Dashboard (Home)" })
+hl.bind("SUPER + SHIFT + E", hl.dsp.exec_cmd("$HOME/.config/eww/dashboard/launch_dashboard system"), { description = "EWW: Dashboard (System)" })
+hl.bind("SUPER + ALT + E", hl.dsp.exec_cmd("$HOME/.config/eww/dashboard/launch_dashboard launcher"), { description = "EWW: Dashboard (Launcher)" })
 hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd("$HOME/.config/eww/arin/launch_bar"), { description = "EWW: Toggle arin bar" })
 hl.bind("SUPER + Escape", hl.dsp.exec_cmd("killall eww 2>/dev/null; rm -f $HOME/.cache/eww*"), { description = "EWW: Emergency kill all widgets" })
