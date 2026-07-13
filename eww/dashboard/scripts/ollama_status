@@ -1,0 +1,11 @@
+#!/bin/bash
+# Returns ollama service status: "running", "idle", or "stopped"
+if systemctl --user is-active ollama.service &>/dev/null 2>&1; then
+  echo "running"
+elif pgrep -x ollama &>/dev/null; then
+  echo "running"
+elif [[ -S "${XDG_RUNTIME_DIR}/ollama.sock" ]] || [[ -S "/run/ollama/ollama.sock" ]]; then
+  echo "idle"
+else
+  echo "stopped"
+fi

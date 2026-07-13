@@ -1,79 +1,101 @@
 #!/bin/bash
-
-## Files and Data
 PREV_TOTAL=0
 PREV_IDLE=0
-cpuFile="/tmp/.cpu_usage"
+cpuFile="/tmp/.eww_cpu_usage"
 
-## Get CPU usage
 get_cpu() {
-	if [[ -f "${cpuFile}" ]]; then
-		fileCont=$(cat "${cpuFile}")
-		PREV_TOTAL=$(echo "${fileCont}" | head -n 1)
-		PREV_IDLE=$(echo "${fileCont}" | tail -n 1)
-	fi
-
-	CPU=(`cat /proc/stat | grep '^cpu '`) # Get the total CPU statistics.
-	unset CPU[0]                          # Discard the "cpu" prefix.
-	IDLE=${CPU[4]}                        # Get the idle CPU time.
-
-	# Calculate the total CPU time.
-	TOTAL=0
-
-	for VALUE in "${CPU[@]:0:4}"; do
-		let "TOTAL=$TOTAL+$VALUE"
-	done
-
-	if [[ "${PREV_TOTAL}" != "" ]] && [[ "${PREV_IDLE}" != "" ]]; then
-		# Calculate the CPU usage since we last checked.
-		let "DIFF_IDLE=$IDLE-$PREV_IDLE"
-		let "DIFF_TOTAL=$TOTAL-$PREV_TOTAL"
-		let "DIFF_USAGE=(1000*($DIFF_TOTAL-$DIFF_IDLE)/$DIFF_TOTAL+5)/10"
-		echo "${DIFF_USAGE}"
-	else
-		echo "0"
-	fi
-
-	# Remember the total and idle CPU times for the next check.
-	echo "${TOTAL}" > "${cpuFile}"
-	echo "${IDLE}" >> "${cpuFile}"
+  if [[ -f "${cpuFile}" ]]; then
+    fileCont=$(cat "${cpuFile}")
+    PREV_TOTAL=$(echo "${fileCont}" | head -n 1)
+    PREV_IDLE=$(echo "${fileCont}" | tail -n 1)
+  fi
+  CPU=($(cat /proc/stat | grep '^cpu '))
+  unset CPU[0]
+  IDLE=${CPU[4]}
+  TOTAL=0
+  for VALUE in "${CPU[@]:0:4}"; do
+    let "TOTAL=$TOTAL+$VALUE"
+  done
+  if [[ "${PREV_TOTAL}" != "" ]] && [[ "${PREV_IDLE}" != "" ]]; then
+    let "DIFF_IDLE=$IDLE-$PREV_IDLE"
+    let "DIFF_TOTAL=$TOTAL-$PREV_TOTAL"
+    let "DIFF_USAGE=(1000*($DIFF_TOTAL-$DIFF_IDLE)/$DIFF_TOTAL+5)/10"
+    echo "${DIFF_USAGE}"
+  else
+    echo "0"
+  fi
+  echo "${TOTAL}" > "${cpuFile}"
+  echo "${IDLE}" >> "${cpuFile}"
 }
 
-## Get Used memory
 get_mem() {
-	printf "%.0f\n" $(free -m | grep Mem | awk '{print ($3/$2)*100}')
+  printf "%.0f\n" $(free -m | grep Mem | awk '{print ($3/$2)*100}')
 }
 
-## Get Brightness
- get_blight() {
- 	CARD=`ls /sys/class/backlight 2>/dev/null | head -n 1`
+get_disk() {
+  df -h / 2>/dev/null | awk 'NR==2 {gsub(/%/,""); print $5}'
+  echo "0"
+}
 
- 	if [[ -z "$CARD" ]]; then
- 		echo "0"
- 	elif [[ "$CARD" == *"intel_"* ]] && command -v xbacklight &>/dev/null; then
- 		BNESS=`xbacklight -get 2>/dev/null`
- 		echo "${BNESS%.*}"
- 	elif command -v blight &>/dev/null; then
- 		BNESS=`blight -d $CARD get brightness 2>/dev/null`
- 		echo "$((BNESS*100/255))"
- 	else
- 		echo "0"
- 	fi
- }
+get_temp() {
+  if [[ -f /sys/class/thermal/thermal_zone0/temp ]]; then
+    awk '{printf "%.0f", $1/1000}' /sys/class/thermal/thermal_zone0/temp
+  elif command -v sensors &>/dev/null; then
+    sensors | grep -oP 'Package id 0:\s+\+\K[0-9]+' || echo "0"
+  else
+    echo "0"
+  fi
+}
 
-## Get Battery 
 get_battery() {
-	BAT=`ls /sys/class/power_supply | grep BAT | head -n 1`
-	cat /sys/class/power_supply/${BAT}/capacity
+  local bat=$(ls /sys/class/power_supply/ 2>/dev/null | grep BAT | head -n1)
+  if [[ -n "$bat" ]]; then
+    cat /sys/class/power_supply/${bat}/capacity 2>/dev/null || echo "0"
+  else
+    echo "0"
+  fi
 }
 
-## Execute accordingly
-if [[ "$1" == "--cpu" ]]; then
-	get_cpu
-elif [[ "$1" == "--mem" ]]; then
-	get_mem
-elif [[ "$1" == "--blight" ]]; then
-	get_blight
-elif [[ "$1" == "--bat" ]]; then
-	get_battery
+get_bat_status() {
+  local bat=$(ls /sys/class/power_supply/ 2>/dev/null | grep BAT | head -n1)
+  if [[ -n "$bat" ]]; then
+    cat /sys/class/power_supply/${bat}/status 2>/dev/null || echo "Unknown"
+  else
+    echo "None"
+  fi
+}
+
+get_uptime() {
+  uptime -p | sed 's/up //;s/,//g'
+}
+
+get_network() {
+  local iface=$(nmcli -t -f DEVICE,STATE dev status 2>/dev/null | grep ':connected' | head -1 | cut -d: -f1)
+  if [[ -n "$iface" ]]; then
+    echo "$iface"
+  else
+    echo "disconnected"
+  fi
+}
+
+get_blight() {
+  local card=$(ls /sys/class/backlight 2>/dev/null | head -n1)
+  if [[ -z "$card" ]]; then
+    echo "0"
+  elif command -v brightnessctl &>/dev/null; then
+    brightnessctl get 2>/dev/null | awk '{printf "%.0f", $1/255*100}'
+  else
+    echo "0"
+  fi
+}
+
+if [[ "$1" == "--cpu" ]]; then get_cpu
+elif [[ "$1" == "--mem" ]]; then get_mem
+elif [[ "$1" == "--disk" ]]; then get_disk | head -1
+elif [[ "$1" == "--temp" ]]; then get_temp
+elif [[ "$1" == "--bat" ]]; then get_battery
+elif [[ "$1" == "--bat-status" ]]; then get_bat_status
+elif [[ "$1" == "--uptime" ]]; then get_uptime
+elif [[ "$1" == "--network" ]]; then get_network
+elif [[ "$1" == "--blight" ]]; then get_blight
 fi

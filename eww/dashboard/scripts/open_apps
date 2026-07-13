@@ -5,8 +5,8 @@ CFG="$HOME/.config/eww/dashboard"
 EWW=$(which eww)
 
 close_dash() {
-  ${EWW} --config "$CFG" close background profile system clock uptime music github reddit twitter youtube weather apps mail logout sleep reboot poweroff folders
-  rm -rf "$FILE"
+  ${EWW} --config "$CFG" close dashboard 2>/dev/null
+  rm -f "$FILE"
 }
 
 case "$1" in
@@ -18,4 +18,5 @@ case "$1" in
   --ai) close_dash && kitty -e "$HOME/.local/bin/ollama-chat" & ;;
   --vo) close_dash && kitty -e "$HOME/.local/bin/jarvis-cmd listen" & ;;
   --st) close_dash && kitty --hold -e "$HOME/.local/bin/jarvis-cmd test" & ;;
+  --set) close_dash && XDG_CURRENT_DESKTOP=gnome qs -c ii settings & ;;
 esac
