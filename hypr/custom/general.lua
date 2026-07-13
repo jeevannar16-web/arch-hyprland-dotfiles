@@ -1,6 +1,6 @@
 hl.config({
     input = {
-        sensitivity = 0.95,
+        sensitivity = 0.8,
         accel_profile = "adaptive",
         follow_mouse = 1,
         touchpad = {
