@@ -1,703 +1,211 @@
-$bg: #0a0e14;
-$bg-alt: #131721;
-$bg-surface: #1a1f2e;
-$border: #5c9fd6;
-$border-dim: #2d334a;
-$text: #d7d7d7;
+$bg: #1a1b26;
+$bg-alt: #1f2233;
+$border: #24273a;
+$pink: #f7768e;
+$blue: #7aa2f7;
+$purple: #bb9af7;
+$cyan: #78a8ff;
+$cyan-dim: #2493a2;
+$orange: #ff9e64;
+$text: #c0caf5;
 $text-dim: #8b92a8;
 $text-muted: #565e75;
-$accent: #89b4fa;
-$green: #a6e3a1;
-$yellow: #f9e2af;
-$red: #f38ba8;
 $font: "JetBrainsMono Nerd Font Mono";
 
 * {
   all: unset;
   font-family: $font;
-  font-size: 12px;
+  font-size: 10px;
   color: $text;
 }
 
-window.dashboard {
-  background: $bg;
+window.main-window {
+  background: transparent;
 }
 
-.root-box {
-  background: $bg;
+.glass-panel {
+  background: rgba(26, 27, 38, 0.92);
+  border: 1px solid $border;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15), 0 8px 40px rgba(0, 0, 0, 0.4);
 }
 
-// ── TOP BAR ──────────────────────────────────────
 .top-bar {
-  background: $bg-alt;
-  border-bottom: 1px solid $border;
-  padding: 0 12px;
-  min-height: 40px;
-  display: flex;
-  align-items: center;
-}
-
-.tb-left {
-  display: flex;
-  align-items: center;
+  padding: 14px 18px 10px 18px;
 }
 
 .tb-time {
-  display: flex;
-  align-items: baseline;
-}
-
-.tb-hour {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
   color: $text;
 }
 
 .tb-colon {
-  font-size: 16px;
+  font-size: 14px;
+  color: $pink;
   font-weight: 700;
-  color: $accent;
   margin: 0 1px;
 }
 
-.tb-min {
-  font-size: 16px;
-  font-weight: 700;
-  color: $text;
-}
-
-.tb-sep {
-  min-width: 4px;
-}
-
 .tb-mer {
-  font-size: 11px;
-  font-weight: 700;
-  color: $accent;
-}
-
-.tb-date {
-  font-size: 11px;
-  color: $text-dim;
-}
-
-.tb-sep-v {
-  min-width: 1px;
-  min-height: 18px;
-  background: $border-dim;
-}
-
-.tb-right {
-  display: flex;
-  align-items: center;
-}
-
-.tb-item {
-  display: flex;
-  align-items: center;
+  font-size: 10px;
+  color: $text-muted;
+  margin-left: 2px;
 }
 
 .tb-icon {
-  font-size: 12px;
+  font-size: 11px;
   min-width: 16px;
 }
 
 .tb-val {
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 10px;
   color: $text-dim;
 }
 
-.tb-sub {
-  font-size: 10px;
-  color: $text-muted;
-}
-
-.tb-btn {
-  padding: 2px 6px;
-  border-radius: 2px;
-}
-
-.tb-btn:hover {
-  background: rgba(137, 180, 250, 0.08);
-}
-
-// ── SIDE PANEL ───────────────────────────────────
-.side-panel {
-  min-width: 200px;
-  max-width: 200px;
-  background: $bg-alt;
-  border-right: 1px solid $border-dim;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-}
-
-.sp-header {
-  color: $text-muted;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  padding: 4px 0;
-}
-
-.sp-row {
-  display: flex;
-  align-items: center;
-  min-height: 20px;
-}
-
-.sp-label {
-  color: $text-dim;
-  font-size: 10px;
-  font-weight: 600;
-}
-
-.sp-val {
-  color: $text;
-  font-size: 11px;
-  font-weight: 700;
-  font-family: $font;
-}
-
-.sp-bar {
-  background: rgba(22, 28, 46, 0.8);
-  border: 1px solid $border-dim;
-  border-radius: 2px;
-  min-height: 4px;
-  margin: 2px 0 6px 0;
-}
-
-.sp-bar-fill {
-  min-height: 4px;
-  border-radius: 2px;
-  transition: min-width 0.3s ease;
-}
-
-.sp-bar-cpu {
-  background: linear-gradient(90deg, $accent, #b4befe);
-}
-
-.sp-bar-mem {
-  background: linear-gradient(90deg, $green, #a6e3a1);
-}
-
-.sp-bar-dsk {
-  background: linear-gradient(90deg, $yellow, #f9e2af);
-}
-
-.sp-divider {
+.divider {
   min-height: 1px;
-  background: $border-dim;
-  margin: 6px 0;
+  background: $border;
+  margin: 0 18px;
 }
 
-.sp-btn-sm {
-  padding: 2px 8px;
-  border: 1px solid $border-dim;
-  border-radius: 2px;
-  min-width: 24px;
-}
-
-.sp-btn-sm:hover {
-  background: rgba(137, 180, 250, 0.08);
-  border-color: $border;
-}
-
-.sp-btn-text {
-  font-size: 14px;
-  font-weight: 700;
-  color: $text-dim;
-}
-
-.sp-btn-sm:hover .sp-btn-text {
-  color: $accent;
-}
-
-.sp-mouse-bar {
-  background: $bg-surface;
-  border: 1px solid $border-dim;
-  border-radius: 2px;
-  min-height: 6px;
-  min-width: 80px;
-}
-
-.sp-mouse-fill {
-  min-height: 6px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, $yellow, $accent);
-}
-
-.sp-mouse-val {
-  font-size: 11px;
-  font-weight: 700;
-  color: $accent;
-  text-align: center;
-}
-
-.sp-toggle {
-  padding: 6px 10px;
-  border: 1px solid $border-dim;
-  border-radius: 4px;
-  min-width: 36px;
-}
-
-.sp-toggle:hover {
-  background: rgba(137, 180, 250, 0.08);
-  border-color: $border;
-}
-
-.sp-toggle-on {
-  background: rgba(137, 180, 250, 0.12);
-  border-color: $accent;
-}
-
-.sp-toggle-icon {
-  font-size: 14px;
-}
-
-// ── LAYOUT ───────────────────────────────────────
-.body {
-  display: flex;
-}
-
-.content-area {
-  display: flex;
-  flex-direction: column;
-  padding: 0;
-}
-
-// ── PANELS ───────────────────────────────────────
-.tui-panel {
-  background: $bg-alt;
-  border: 1px solid $border-dim;
-  border-radius: 4px;
-  padding: 12px;
-  margin: 0;
-}
-
-.sys-card {
-  min-width: 180px;
-  max-width: 180px;
-}
-
-.stat-panel {
-  background: #12161f;
-  border: 1px solid $border-dim;
-  border-radius: 4px;
-  padding: 12px;
-}
-
-.stat-title {
-  color: $text-muted;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.stat-value {
-  color: $text;
-  font-size: 16px;
-  font-weight: 700;
-  font-family: $font;
-}
-
-.stat-value-lg {
-  color: $text;
-  font-size: 26px;
-  font-weight: 700;
-  font-family: $font;
-}
-
-.stat-value-sm {
-  color: $text;
-  font-size: 11px;
-  font-weight: 600;
-  font-family: $font;
-  min-width: 80px;
-}
-
-.stat-sub {
-  color: $text-dim;
-  font-size: 10px;
-}
-
-.stat-mer {
-  color: $accent;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.stat-greeting {
-  color: $accent;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.stat-icon {
-  font-size: 22px;
-  min-width: 28px;
-}
-
-.stat-divider {
-  background: $border-dim;
-  min-width: 1px;
-}
-
-.stat-fc-day {
-  color: $text-muted;
-  font-size: 9px;
-}
-
-.stat-fc-val {
-  color: $text-dim;
-  font-size: 10px;
-}
-
-.stat-fc-icon {
-  font-size: 11px;
-}
-
-.shell-inner {
-  padding: 8px 12px;
-}
-
-.shell {
-  background: transparent;
+.section {
+  padding: 12px 18px;
 }
 
 .section-title {
   color: $text-muted;
-  font-size: 10px;
-  letter-spacing: 1px;
-}
-
-// ── CLOCK ────────────────────────────────────────
-.clock-time {
-  color: $text;
-  font-size: 24px;
+  font-size: 8px;
   font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 2px 0 8px 0;
 }
 
-.clock-mer {
-  color: $accent;
-  font-size: 14px;
-  font-weight: 500;
+.stat-row {
+  padding: 4px 0;
 }
 
-.clock-sub {
-  color: $text-dim;
-  font-size: 11px;
-}
-
-.greeting {
-  color: $accent;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-// ── WEATHER ──────────────────────────────────────
-.weather-icon {
-  font-size: 20px;
+.stat-icon {
+  font-size: 13px;
   min-width: 24px;
-}
-
-.weather-temp {
-  color: $text;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.weather-desc {
   color: $text-dim;
-  font-size: 10px;
 }
 
-.fc-label {
-  color: $text-muted;
-  font-size: 9px;
-}
-
-.fc-icon {
-  font-size: 12px;
-}
-
-.fc-temp {
-  color: $text-dim;
+.stat-label {
   font-size: 10px;
   font-weight: 600;
-}
-
-.sep-char {
-  color: $border-dim;
-  font-size: 12px;
-}
-
-// ── SYSTEM INFO ──────────────────────────────────
-.info-text {
   color: $text-dim;
-  font-size: 10px;
+  min-width: 28px;
 }
 
-// ── RESOURCE GRAPHS ──────────────────────────────
-.res-row {
-  padding: 0;
-  min-height: 24px;
-}
-
-.res-label {
-  color: $accent;
+.stat-val {
   font-size: 10px;
   font-weight: 700;
-  min-width: 32px;
+  font-family: $font;
+  color: $text;
 }
 
-.graph-wrap {
-  background: rgba(22, 28, 46, 0.8);
-  border: 1px solid $border-dim;
+.bar-bg {
+  background: rgba(36, 39, 58, 0.6);
   border-radius: 4px;
-  min-height: 48px;
+  min-height: 6px;
+}
+
+.bar-fill {
+  min-height: 6px;
+  border-radius: 4px;
+}
+
+.bar-cpu { background: linear-gradient(90deg, #f7768e, #ff9e64); }
+.bar-ram { background: linear-gradient(90deg, #7aa2f7, #78a8ff); }
+.bar-dsk { background: linear-gradient(90deg, #bb9af7, #7aa2f7); }
+.bar-gpu { background: linear-gradient(90deg, #78a8ff, #2493a2); }
+.bar-tmp { background: linear-gradient(90deg, #ff9e64, #f7768e); }
+
+.accel-btn {
+  padding: 0;
+  min-width: 24px;
+  min-height: 24px;
+  border: 1px solid $border;
+  border-radius: 4px;
+}
+
+.accel-btn:hover {
+  background: #24273a;
+  border-color: $pink;
+}
+
+.accel-icon {
+  font-size: 12px;
+  color: $text-dim;
+}
+
+.accel-btn:hover .accel-icon {
+  color: $pink;
+}
+
+.accel-slider trough {
+  background: rgba(36, 39, 58, 0.6);
+  border-radius: 4px;
+  min-height: 6px;
   min-width: 120px;
 }
 
-.res-value {
-  color: $text;
+.accel-slider highlight {
+  background: linear-gradient(90deg, $pink, $blue);
+  border-radius: 4px;
+}
+
+.accel-slider slider {
+  background: $text;
+  border-radius: 8px;
+  min-width: 14px;
+  min-height: 14px;
+}
+
+.accel-val {
   font-size: 12px;
   font-weight: 700;
-  font-family: $font;
-  min-width: 48px;
-}
-
-.res-value-sm {
-  color: $text;
-  font-size: 10px;
-  font-family: $font;
-  min-width: 80px;
-}
-
-.res-value-lg {
-  color: $text;
-  font-size: 24px;
-  font-weight: 700;
+  color: $pink;
   font-family: $font;
 }
 
-.res-sub {
-  color: $text-muted;
-  font-size: 9px;
-  font-family: $font;
-}
-
-// ── PROCESSES ────────────────────────────────────
-.proc-header {
-  color: $text-muted;
-  font-size: 10px;
-  letter-spacing: 0.5px;
-}
-
-.proc-text {
-  color: $text-dim;
-  font-size: 10px;
-  font-family: $font;
-  white-space: pre;
-}
-
-// ── LAUNCHER ─────────────────────────────────────
-.launcher-cat {
-  color: $text-muted;
-  font-size: 10px;
-  font-weight: 700;
-  min-width: 36px;
-}
-
-.app-btn {
-  padding: 1px 8px;
-  border: 1px solid $border-dim;
-  border-radius: 2px;
-  background: transparent;
-}
-
-.app-btn:hover {
-  background: rgba(137, 180, 250, 0.08);
-  border-color: $border;
-}
-
-.app-btn-text {
-  color: $text-dim;
-  font-size: 10px;
-  font-weight: 600;
-}
-
-.app-btn:hover .app-btn-text {
-  color: $accent;
-}
-
-// ── SERVICES ─────────────────────────────────────
-.srv-badge {
-  background: $bg-surface;
-  border: 1px solid $border-dim;
-  border-radius: 2px;
-  padding: 1px 4px;
-}
-
-.srv-label {
-  color: $text-dim;
-  font-size: 10px;
-}
-
-.srv-status {
-  color: $text;
-  font-size: 10px;
-  font-weight: 700;
-  font-family: $font;
-}
-
-.srv-sub {
-  color: $text-muted;
-  font-size: 9px;
-}
-
-.dot-on {
-  min-width: 6px;
-  min-height: 6px;
-  border-radius: 3px;
-  background: $green;
-}
-
-.dot-off {
-  min-width: 6px;
-  min-height: 6px;
-  border-radius: 3px;
-  background: $text-muted;
-}
-
-// ── MEDIA ────────────────────────────────────────
-.media-title {
-  color: $text;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.media-artist {
-  color: $text-dim;
-  font-size: 12px;
-}
-
-.media-bar {
-  background: $bg-surface;
-  border: 1px solid $border-dim;
-  min-height: 4px;
-  border-radius: 2px;
-}
-
-.media-bar-fill {
-  background: $accent;
-  min-height: 4px;
-  border-radius: 2px;
-}
-
-.media-time {
-  color: $text-muted;
-  font-size: 10px;
-  font-family: $font;
-}
-
-.media-icon {
-  font-size: 14px;
-}
-
-.media-btn {
-  padding: 4px 10px;
-  border: 1px solid $border-dim;
-  border-radius: 2px;
-}
-
-.media-btn:hover {
-  background: rgba(137, 180, 250, 0.08);
-  border-color: $border;
-}
-
-.media-btn-p {
-  background: rgba(137, 180, 250, 0.06);
-  padding: 6px 16px;
+.action-btn {
+  padding: 10px 0;
   border: 1px solid $border;
-  border-radius: 2px;
+  border-radius: 12px;
+  min-width: 60px;
 }
 
-.media-btn-p:hover {
-  background: rgba(137, 180, 250, 0.12);
+.action-btn:hover {
+  background: rgba(122, 162, 247, 0.08);
+  border-color: $blue;
 }
 
-// ── FILES ────────────────────────────────────────
-.folder-btn {
-  padding: 8px 12px;
-  border: 1px solid $border-dim;
-  border-radius: 2px;
+.action-btn.danger:hover {
+  background: rgba(247, 118, 142, 0.08);
+  border-color: $pink;
 }
 
-.folder-btn:hover {
-  background: rgba(137, 180, 250, 0.08);
-  border-color: $border;
-}
-
-.folder-label {
+.action-icon {
+  font-size: 16px;
   color: $text-dim;
-  font-size: 10px;
 }
 
-.disk-pie {
-  min-width: 80px;
-  min-height: 80px;
-  border-radius: 40px;
-  border: 2px solid $border;
-  background: transparent;
+.action-btn:hover .action-icon {
+  color: $blue;
 }
 
-// ── POWER ────────────────────────────────────────
-.power-label {
+.action-btn.danger:hover .action-icon {
+  color: $pink;
+}
+
+.action-label {
+  font-size: 9px;
   color: $text-muted;
-  font-size: 10px;
-}
-
-.power-value {
-  color: $text-dim;
-  font-size: 12px;
-}
-
-.power-btn {
-  padding: 8px 16px;
-  border: 1px solid $border-dim;
-  border-radius: 2px;
-  min-width: 80px;
-}
-
-.power-btn:hover {
-  background: rgba(137, 180, 250, 0.08);
-  border-color: $border;
-}
-
-.power-btn.danger:hover {
-  border-color: $red;
-  background: rgba(243, 139, 168, 0.06);
-}
-
-.power-btn-text {
-  color: $text-dim;
-  font-size: 12px;
   font-weight: 600;
 }
 
-.power-btn:hover .power-btn-text {
-  color: $accent;
-}
-
-.power-btn.danger:hover .power-btn-text {
-  color: $red;
-}
-
-// ── SEPARATORS ───────────────────────────────────
-.sep-v {
-  background: $border-dim;
-  min-width: 1px;
-  margin: 0 4px;
+.action-btn:hover .action-label {
+  color: $text;
 }
