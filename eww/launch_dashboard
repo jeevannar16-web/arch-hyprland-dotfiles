@@ -1,0 +1,23 @@
+#!/bin/bash
+CFG="$HOME/.config/eww"
+
+# kill existing main window
+eww close main 2>/dev/null
+
+# start daemon if not running
+if ! pgrep -f "eww daemon" >/dev/null 2>&1; then
+  eww daemon --config "$CFG"
+  sleep 1
+fi
+
+# re-check daemon
+if ! pgrep -f "eww daemon" >/dev/null 2>&1; then
+  notify-send -u critical "EWW" "Failed to start daemon"
+  exit 1
+fi
+
+# initialize mouse accel
+"$CFG/scripts/mouse_accel.sh" get > /dev/null 2>&1
+
+# open window
+eww open main --config "$CFG" 2>/dev/null || eww open main --config "$CFG"

@@ -1,16 +1,2 @@
 #!/bin/bash
-CFG="$HOME/.config/eww/dashboard"
-EWW=$(which eww 2>/dev/null)
-
-[[ -z "$EWW" ]] && { echo "eww not found"; exit 1; }
-
-${EWW} --config "$CFG" close main 2>/dev/null
-
-if ! pidof eww &>/dev/null; then
-  ${EWW} daemon --config "$CFG" 2>/dev/null
-  sleep 1
-fi
-
-INIT_ACCEL=$("$CFG/scripts/mouse_accel.sh" get 2>/dev/null)
-${EWW} --config "$CFG" update MOUSE_ACCEL="$INIT_ACCEL"
-${EWW} --config "$CFG" open main
+exec "$HOME/.config/eww/launch_dashboard" "$@"

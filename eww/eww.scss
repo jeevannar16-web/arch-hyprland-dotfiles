@@ -1,70 +1,251 @@
 * {
   all: unset;
-  font-family: "JetBrainsMono Nerd Font", monospace;
-  font-size: 14px;
+  font-family: "JetBrainsMono Nerd Font", "Material Icons", monospace;
 }
 
-.sysmon-window {
-  background-color: rgba(30, 30, 46, 0.95);
-  border: 1px solid rgba(137, 180, 250, 0.4);
-  border-radius: 12px;
-  padding: 16px;
-  min-width: 240px;
+// ── Tokyo Night ─────────────────────────────────────────
+$bg:       #1a1b26;
+$surface:  #24283b;
+$fg:       #c0caf5;
+$dim:      #565e75;
+$muted:    #8b92a8;
+$accent:   #f7768e;
+$cyan:     #7dcfff;
+$blue:     #7aa2f7;
+$green:    #9ece6a;
+$orange:   #ff9e64;
+$purple:   #bb9af7;
+$pink:     #f7768e;
+$teal:     #1abc9c;
+$red:      #db4b4b;
+
+// ── Window ──────────────────────────────────────────────
+glass-panel {
+  background-color: rgba(26,27,38,0.92);
+  border-radius: 0;
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
 }
 
-.header { margin-bottom: 4px; }
-
-.hostname {
-  color: #cdd6f4;
-  font-weight: bold;
-  font-size: 16px;
+// ── Top Bar ─────────────────────────────────────────────
+top-bar {
+  padding: 0 24px;
+  min-height: 44px;
+  background-color: rgba(26,27,38,0.98);
+  border-bottom: 1px solid rgba(124,134,240,0.12);
+  border-radius: 0;
 }
 
-.icon { color: #89b4fa; font-size: 16px; }
-
-.sep {
-  background-color: rgba(137, 180, 250, 0.2);
-  min-height: 1px;
-  margin: 6px 0;
+tb-section {
+  // left — flex-start, center — center, right — flex-end via GTK halign
+  // we set each section to 1/3 width via hexpand + homogeneous
 }
 
-.row { margin: 2px 0; }
-
-.label { color: #a6adc8; min-width: 40px; }
-.value { color: #cdd6f4; }
-.perc { color: #a6e3a1; min-width: 28px; }
-
-.bar-bg {
-  background-color: rgba(69, 71, 90, 0.6);
-  border-radius: 6px;
-  min-height: 10px;
+top-bar > box {
+  // three children: left (halign start), center (halign center), right (halign end)
 }
 
-.bar-fill {
-  border-radius: 6px;
-  min-height: 10px;
+tb-icon {
+  font-size: 12px;
+  color: $accent;
+  min-width: 20px;
 }
 
-.bar-fill.cpu { background: #89b4fa; }
-.bar-fill.mem { background: #a6e3a1; }
-.bar-fill.disk { background: #fab387; }
+tb-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: $fg;
+}
 
-.quit-btn {
-  color: #f38ba8;
+tb-sep {
+  font-size: 12px;
+  font-weight: 700;
+  color: $accent;
+}
+
+tb-space {
+  min-width: 4px;
+}
+
+tb-mer {
+  font-size: 10px;
+  color: $dim;
+}
+
+tb-muted {
+  font-size: 11px;
+  color: $muted;
+}
+
+// ── Main Content ────────────────────────────────────────
+main-content {
+  padding: 0;
+}
+
+content-panel {
+  padding: 20px 28px;
+  border-radius: 0;
+}
+
+section-header {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: $dim;
+  margin-bottom: 12px;
+}
+
+// ── Stat Rows ───────────────────────────────────────────
+stat-row {
+  padding: 4px 0;
+}
+
+stat-icon {
   font-size: 13px;
-  padding: 4px 8px;
-  background: transparent;
+  color: $accent;
+  min-width: 22px;
 }
 
-.quit-btn:hover {
-  background-color: rgba(243, 139, 168, 0.15);
+stat-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: $muted;
+  min-width: 40px;
+}
+
+stat-val {
+  font-size: 11px;
+  font-weight: 700;
+  color: $fg;
+  min-width: 36px;
+}
+
+stat-unit {
+  font-size: 10px;
+  color: $dim;
+}
+
+// ── Progress Bars ───────────────────────────────────────
+bar-bg {
+  min-height: 6px;
+  background-color: rgba(55,59,79,0.7);
+  border-radius: 3px;
+  padding: 0;
+}
+
+bar-fill {
+  min-height: 6px;
+  border-radius: 3px;
+  // Gradient overridden per first child of each row via inline style
+  background: linear-gradient(90deg, $pink, $orange);
+}
+
+stat-row:nth-child(1) bar-fill { background: linear-gradient(90deg, $pink, $orange); }   // CPU
+stat-row:nth-child(2) bar-fill { background: linear-gradient(90deg, $blue, $cyan); }      // RAM
+stat-row:nth-child(3) bar-fill { background: linear-gradient(90deg, $purple, $blue); }    // DISK
+stat-row:nth-child(4) bar-fill { background: linear-gradient(90deg, $cyan, $teal); }      // GPU
+stat-row:nth-child(5) bar-fill { background: linear-gradient(90deg, $orange, $pink); }    // TEMP
+
+// ── Section Icons ───────────────────────────────────────
+sec-icon {
+  font-size: 14px;
+  color: $accent;
+  min-width: 22px;
+}
+
+sec-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: $muted;
+  min-width: 36px;
+}
+
+// ── Mouse Accel ─────────────────────────────────────────
+mouse-accel {
+  padding: 8px 0;
+}
+
+accel-slider {
+  // GTK scale trough
+  trough {
+    min-height: 6px;
+    border-radius: 3px;
+    background-color: rgba(55,59,79,0.7);
+  }
+
+  // filled portion
+  highlight {
+    min-height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, $pink, $blue);
+  }
+
+  // slider thumb
+  slider {
+    min-height: 16px;
+    min-width: 16px;
+    border-radius: 8px;
+    background-color: $fg;
+    box-shadow: 0 0 4px rgba(0,0,0,0.3);
+  }
+}
+
+accel-btn {
+  min-width: 28px;
+  min-height: 26px;
   border-radius: 6px;
+  background-color: rgba(55,59,79,0.6);
+
+  &:hover {
+    background-color: rgba(124,134,240,0.2);
+  }
+
+  &:active {
+    background-color: rgba(124,134,240,0.35);
+  }
 }
 
-.bar-window {
-  background-color: rgba(30, 30, 46, 0.9);
-  border-bottom: 1px solid rgba(137, 180, 250, 0.3);
+accel-btn-icon {
+  font-size: 10px;
+  color: $fg;
 }
 
-.bar-icon { color: #89b4fa; font-size: 18px; margin: 0 8px; }
-.bar-date { color: #cdd6f4; font-size: 14px; margin: 0 12px; }
+accel-val {
+  min-width: 44px;
+  padding: 0 8px;
+}
+
+// ── Action Buttons ──────────────────────────────────────
+act-btn {
+  min-height: 56px;
+  min-width: 80px;
+  border-radius: 12px;
+  background-color: rgba(36,40,59,0.8);
+  box-shadow: 0 0 8px rgba(0,0,0,0.15);
+
+  &:hover {
+    background-color: rgba(55,59,79,0.8);
+    box-shadow: 0 0 12px rgba(124,134,240,0.15);
+  }
+
+  &:active {
+    background-color: rgba(124,134,240,0.2);
+  }
+}
+
+act-btn-inner {
+  padding: 10px 0;
+  orientation: vertical;
+  spacing: 4px;
+}
+
+act-icon {
+  font-size: 18px;
+  color: $accent;
+}
+
+act-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: $muted;
+}

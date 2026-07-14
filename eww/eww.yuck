@@ -1,65 +1,108 @@
-(defpoll cpu :interval "2s" "top -bn1 | grep 'Cpu(s)' | awk '{print $2}' | cut -d'%' -f1")
-(defpoll mem :interval "2s" "free -m | awk '/Mem:/ {printf \"%.0f\", $3/$2 * 100}'")
-(defpoll disk :interval "30s" "df -h / | awk 'NR==2 {print $5}'")
-(defpoll uptime :interval "60s" "uptime -p | sed 's/up //'")
-(defpoll date_str :interval "1s" "date '+%I:%M %p'")
-(defpoll hname :interval "3600s" "uname -n")
+(defvar MOUSE_ACCEL "1.0")
 
-(defwidget sysmon []
-  (box :class "sysmon-window"
-    :orientation "v"
-    :spacing 12
-    :space-evenly false
-    (box :class "header" :orientation "h" :spacing 6
-      (label :text "󰍹" :class "icon")
-      (label :text hname :class "hostname"))
-    (box :class "sep" :orientation "h")
-    (box :class "row" :orientation "h" :spacing 8
-      (label :text "CPU" :class "label")
-      (box :class "bar-bg" :vexpand false :hexpand true
-        (box :class "bar-fill cpu"))
-      (label :text cpu :class "perc"))
-    (box :class "row" :orientation "h" :spacing 8
-      (label :text "MEM" :class "label")
-      (box :class "bar-bg" :vexpand false :hexpand true
-        (box :class "bar-fill mem"))
-      (label :text mem :class "perc"))
-    (box :class "row" :orientation "h" :spacing 8
-      (label :text "DISK" :class "label")
-      (box :class "bar-bg" :vexpand false :hexpand true
-        (box :class "bar-fill disk"))
-      (label :text disk :class "perc"))
-    (box :class "sep" :orientation "h")
-    (box :class "row" :orientation "h" :spacing 6
-      (label :text "󰅐" :class "icon")
-      (label :text uptime :class "value"))
-    (box :class "row" :orientation "h" :spacing 6
-      (label :text "󰃰" :class "icon")
-      (label :text date_str :class "value"))
-    (box :class "sep" :orientation "h")
-    (button :onclick "eww close sysmon" :class "quit-btn"
-      (label :text "󰐥 Close"))))
+(defpoll CPU :interval "1s" `~/.config/eww/scripts/cpu.sh`)
+(defpoll RAM :interval "1s" `~/.config/eww/scripts/ram.sh`)
+(defpoll DISK :interval "2s" `~/.config/eww/scripts/disk.sh`)
+(defpoll GPU :interval "2s" `~/.config/eww/scripts/gpu.sh`)
+(defpoll TEMP :interval "2s" `~/.config/eww/scripts/temp.sh`)
+(defpoll HOUR :interval "1s" `date +"%I"`)
+(defpoll MIN :interval "1s" `date +"%M"`)
+(defpoll MER :interval "1s" `date +"%p"`)
+(defpoll DAY :interval "30s" `date +"%A"`)
+(defpoll DAYDATE :interval "30s" `date +"%b %d"`)
+(defpoll BAT :interval "10s" `cat /sys/class/power_supply/BAT*/capacity 2>/dev/null || echo "100"`)
+(defpoll WIFI :interval "10s" `iwgetid -r 2>/dev/null || echo "N/A"`)
+(defpoll VOLUME :interval "2s" `pactl get-sink-volume @DEFAULT_SINK@ 2>/dev/null | head -1 | awk '{print $5}' | sed 's/%//'`)
+(defpoll VOLMUTE :interval "2s" `pactl get-sink-mute @DEFAULT_SINK@ 2>/dev/null | awk '{print $2}'`)
 
-(defwindow sysmon
-  :monitor 0
+(defwidget bar-bg [pct]
+  (box :class "bar-bg" :hexpand true
+    (box :class "bar-fill" :style "min-width: {pct}%")))
+
+(defwidget stat-row [icon label val unit bar]
+  (box :class "stat-row" :orientation "h" :spacing 8
+    (label :text icon :class "stat-icon" :style "min-width: 20px")
+    (label :text label :class "stat-label" :style "min-width: 36px")
+    (bar-bg :pct bar)
+    (label :text val :class "stat-val" :style "min-width: 36px; text-align: right")
+    (label :text unit :class "stat-unit")))
+
+(defwindow main
   :stacking "fg"
-  :geometry (geometry :x "10px" :y "50%"
-    :width "260px" :height "320px" :anchor "top left")
-  :reserve (struts :distance "0px")
-  :windowtype "normal"
-  (sysmon))
-
-(defwindow bar
+  :focusable false
+  :exclusive false
   :monitor 0
-  :stacking "fg"
-  :geometry (geometry :x "50%" :y "0%"
-    :width "100%" :height "36px" :anchor "top center")
-  :reserve (struts :side "top" :distance "36px")
-  :windowtype "dock"
-  (box :class "bar-window"
-    :orientation "h"
-    :spacing 0
-    (label :text "    " :class "bar-icon")
-    (box :hexpand true)
-    (label :text date_str :class "bar-date")
-    (label :text "  ")))
+  :geometry (geometry :x "0" :y "0" :width "100%" :height 600 :anchor "top left")
+
+  (box :class "glass-panel" :orientation "v" :spacing 0 :hexpand true
+
+    ;; ── TOP BAR ──────────────────────────────────────────────
+    (box :class "top-bar" :orientation "h" :hexpand true :spacing 0
+      ;; left — time
+      (box :class "tb-section" :orientation "h" :spacing 2
+        (label :text "" :class "tb-icon")
+        (label :text HOUR :class "tb-num")
+        (label :text ":" :class "tb-sep")
+        (label :text MIN :class "tb-num")
+        (label :class "tb-space")
+        (label :text MER :class "tb-mer"))
+      ;; center — date
+      (box :class "tb-section" :orientation "h" :spacing 2
+        (label :text "" :class "tb-icon")
+        (label :text "${DAY}," :class "tb-muted")
+        (label :text DAYDATE :class "tb-muted"))
+      ;; right — bat / wifi / vol
+      (box :class "tb-section" :orientation "h" :spacing 6
+        (label :text "" :class "tb-icon" :visible {BAT != ""})
+        (label :text "${BAT}%" :class "tb-muted" :visible {BAT != ""})
+        (label :text "" :class "tb-icon")
+        (label :text WIFI :class "tb-muted")
+        (label :text "" :class "tb-icon")
+        (label :text "${VOLUME}%" :class "tb-muted")))
+
+    ;; ── MAIN CONTENT ─────────────────────────────────────────
+    (box :class "main-content" :orientation "v" :spacing 0 :hexpand true :vexpand true
+      (box :class "content-panel" :orientation "v" :spacing 6 :vexpand true
+
+        ;; header
+        (label :text "system monitor" :class "section-header")
+
+        ;; system stats
+        (stat-row :icon "" :label "CPU"   :val CPU  :unit "%"  :bar CPU)
+        (stat-row :icon ""  :label "RAM"   :val RAM  :unit "%"  :bar RAM)
+        (stat-row :icon ""  :label "DISK"  :val DISK :unit "%"  :bar DISK)
+        (stat-row :icon ""  :label "GPU"   :val GPU  :unit "%"  :bar GPU)
+        (stat-row :icon ""  :label "TEMP"  :val TEMP :unit "°C" :bar TEMP)
+
+        (box :style "margin: 2px 0")  ;; spacer
+
+        ;; mouse acceleration
+        (box :class "mouse-accel" :orientation "h" :spacing 8
+          (label :text "" :class "sec-icon")
+          (label :text "Accel" :class "sec-label")
+          (button :onclick `~/.config/eww/scripts/mouse_accel.sh -0.1` :class "accel-btn"
+            (label :text "" :class "accel-btn-icon"))
+          (scale :value MOUSE_ACCEL :min 0.1 :max 2.0 :step 0.05 :hexpand true
+                 :class "accel-slider" :onchange `~/.config/eww/scripts/mouse_accel.sh {value}`)
+          (button :onclick `~/.config/eww/scripts/mouse_accel.sh +0.1` :class "accel-btn"
+            (label :text "" :class "accel-btn-icon"))
+          (box :class "accel-val"
+            (label :text "${MOUSE_ACCEL}" :style "font-size: 10px; color: #c0caf5; font-weight: 700")))
+
+        (box :style "margin: 4px 0")  ;; spacer
+
+        ;; action buttons
+        (box :orientation "h" :spacing 8 :hexpand true
+          (button :onclick `foot` :class "act-btn"
+            (box :class "act-btn-inner"
+              (label :text "" :class "act-icon")
+              (label :text "Terminal" :class "act-label")))
+          (button :onclick `thunar` :class "act-btn"
+            (box :class "act-btn-inner"
+              (label :text "" :class "act-icon")
+              (label :text "Files" :class "act-label")))
+          (button :onclick `~/.config/eww/scripts/powermenu.sh` :class "act-btn"
+            (box :class "act-btn-inner"
+              (label :text "" :class "act-icon")
+               (label :text "Power" :class "act-label"))))))))
+
