@@ -1,21 +1,46 @@
 (defvar ACTIVE_SHELL "home")
 (defvar NAME "Jeevan")
 
-(defpoll CPU :interval "3s" `scripts/sys_info --cpu`)
-(defpoll MEM :interval "3s" `scripts/sys_info --mem`)
-(defpoll DISK :interval "30s" `scripts/sys_info --disk`)
+(defpoll CPU :interval "1s" `scripts/sys_info --cpu`)
+(defpoll MEM :interval "2s" `scripts/sys_info --mem`)
+(defpoll MEM_INFO :interval "2s" `scripts/sys_info --mem-info`)
+(defpoll DISK :interval "5s" `scripts/sys_info --disk`)
+(defpoll DISK_INFO :interval "30s" `scripts/sys_info --disk-info`)
 (defpoll TEMP :interval "5s" `scripts/sys_info --temp`)
 (defpoll BAT :interval "10s" `scripts/sys_info --bat`)
 (defpoll BAT_ST :interval "30s" `scripts/sys_info --bat-status`)
 (defpoll UPTIME :interval "30s" `scripts/sys_info --uptime`)
 (defpoll NET :interval "5s" `scripts/sys_info --network`)
-
+(defpoll GPU :interval "2s" `scripts/sys_info --gpu`)
+(defpoll GPU_INFO :interval "5s" `scripts/sys_info --gpu-info`)
+(defpoll NETRX :interval "2s" `scripts/sys_info --net-rx-rate`)
+(defpoll NETTX :interval "2s" `scripts/sys_info --net-tx-rate`)
+(defpoll NET_SPEED :interval "2s" `scripts/sys_info --net-speed`)
+(defpoll SYS_OS :interval "3600s" `scripts/sys_info --os`)
+(defpoll SYS_HOST :interval "3600s" `scripts/sys_info --host`)
+(defpoll SYS_KERNEL :interval "3600s" `scripts/sys_info --kernel`)
+(defpoll SYS_PKGS :interval "3600s" `scripts/sys_info --pkgs`)
+(defpoll SYS_SHELL :interval "3600s" `scripts/sys_info --shell`)
+(defpoll SYS_DE :interval "3600s" `scripts/sys_info --de`)
+(defpoll PROC_LIST :interval "3s" `scripts/sys_info --processes`)
 (defpoll HOUR :interval "1s" `date +"%I"`)
 (defpoll MIN :interval "1s" `date +"%M"`)
 (defpoll MER :interval "1s" `date +"%p"`)
 (defpoll DAY :interval "30s" `date +"%A"`)
 (defpoll DATE :interval "30s" `date +"%b %d"`)
-
+(defpoll W_FETCH :interval "1800s" `scripts/weather_info --getdata`)
+(defpoll WTEMP :interval "60s" `scripts/weather_info --temp`)
+(defpoll WDESC :interval "60s" `scripts/weather_info --stat`)
+(defpoll WICON :interval "60s" `scripts/weather_info --icon`)
+(defpoll WFC1 :interval "300s" `scripts/weather_info --fc 0`)
+(defpoll WFC2 :interval "300s" `scripts/weather_info --fc 1`)
+(defpoll WFC3 :interval "300s" `scripts/weather_info --fc 2`)
+(defpoll WFC1D :interval "3600s" `scripts/weather_info --fc-day 0`)
+(defpoll WFC2D :interval "3600s" `scripts/weather_info --fc-day 1`)
+(defpoll WFC3D :interval "3600s" `scripts/weather_info --fc-day 2`)
+(defpoll WFC1I :interval "3600s" `scripts/weather_info --fc-icon 0`)
+(defpoll WFC2I :interval "3600s" `scripts/weather_info --fc-icon 1`)
+(defpoll WFC3I :interval "3600s" `scripts/weather_info --fc-icon 2`)
 (defpoll SONG :interval "1s" `scripts/music_info --song`)
 (defpoll ARTIST :interval "1s" `scripts/music_info --artist`)
 (defpoll MSTATUS :interval "1s" `scripts/music_info --status`)
@@ -23,326 +48,395 @@
 (defpoll MLEN :interval "1s" `scripts/music_info --length`)
 (defpoll MCOVER :interval "5s" `scripts/music_info --cover`)
 (defpoll OLLAMA :interval "10s" `scripts/ollama_status`)
+(defpoll MOUSE_ACCEL :interval "2s" `scripts/mouse --get`)
+(defpoll VOLUME :interval "2s" `scripts/volume --get`)
+(defpoll WIFI_STATE :interval "10s" `scripts/toggles --wifi-status`)
+(defpoll WIFI_SSID :interval "30s" `scripts/toggles --wifi-ssid`)
 
-;; ── NAV ────────────────────────────────────────────
-(defwidget nav_w []
-  (box :class "nav-outer" :halign "center"
-    (box :class "nav-inner" :orientation "h" :spacing 4
-      (button :class "nav-btn" :onclick "eww update ACTIVE_SHELL=home"
-        (overlay
-          (box :class "nav-pill" :visible {ACTIVE_SHELL == "home"})
-          (box :class "nav-item" :orientation "h" :spacing 6
-            (label :text "☰" :class "nav-icon")
-            (label :text "Home" :class "nav-label"))))
-      (button :class "nav-btn" :onclick "eww update ACTIVE_SHELL=launcher"
-        (overlay
-          (box :class "nav-pill" :visible {ACTIVE_SHELL == "launcher"})
-          (box :class "nav-item" :orientation "h" :spacing 6
-            (label :text "▦" :class "nav-icon")
-            (label :text "Apps" :class "nav-label"))))
-      (button :class "nav-btn" :onclick "eww update ACTIVE_SHELL=system"
-        (overlay
-          (box :class "nav-pill" :visible {ACTIVE_SHELL == "system"})
-          (box :class "nav-item" :orientation "h" :spacing 6
-            (label :text "⚙" :class "nav-icon")
-            (label :text "Sys" :class "nav-label"))))
-      (button :class "nav-btn" :onclick "eww update ACTIVE_SHELL=media"
-        (overlay
-          (box :class "nav-pill" :visible {ACTIVE_SHELL == "media"})
-          (box :class "nav-item" :orientation "h" :spacing 6
-            (label :text "▶" :class "nav-icon")
-            (label :text "Media" :class "nav-label"))))
-      (button :class "nav-btn" :onclick "eww update ACTIVE_SHELL=files"
-        (overlay
-          (box :class "nav-pill" :visible {ACTIVE_SHELL == "files"})
-          (box :class "nav-item" :orientation "h" :spacing 6
-            (label :text "◇" :class "nav-icon")
-            (label :text "Files" :class "nav-label"))))
-      (button :class "nav-btn" :onclick "eww update ACTIVE_SHELL=power"
-        (overlay
-          (box :class "nav-pill" :visible {ACTIVE_SHELL == "power"})
-          (box :class "nav-item" :orientation "h" :spacing 6
-            (label :text "⏻" :class "nav-icon")
-            (label :text "Power" :class "nav-label")))))))
+;; ── TOP BAR ────────────────────────────────────────
+(defwidget top_bar []
+  (box :class "top-bar" :hexpand true
+    (box :class "tb-left" :orientation "h" :spacing 6
+      (box :class "tb-time" :orientation "h" :spacing 0
+        (label :text HOUR :class "tb-hour")
+        (label :text ":" :class "tb-colon")
+        (label :text MIN :class "tb-min")
+        (label :text " " :class "tb-sep")
+        (label :text MER :class "tb-mer"))
+      (box :class "tb-sep-v")
+      (label :text "${DAY}, ${DATE}" :class "tb-date"))
+    (box :hexpand true)
+    (box :class "tb-right" :orientation "h" :spacing 8
+      (box :class "tb-item" :orientation "h" :spacing 4
+        (label :text "" :class "tb-icon")
+        (label :text NET_SPEED :class "tb-val"))
+      (button :class "tb-btn" :onclick "scripts/volume --toggle"
+        (box :orientation "h" :spacing 4
+          (label :text "" :class "tb-icon")
+          (label :text "${VOLUME}%" :class "tb-val")))
+      (box :class "tb-item" :orientation "h" :spacing 4
+        (label :text "" :class "tb-icon")
+        (label :text "${BAT}%" :class "tb-val")
+        (label :text BAT_ST :class "tb-sub")))))
 
-;; ── HOME ───────────────────────────────────────────
+;; ── SIDE PANEL ─────────────────────────────────────
+(defwidget side_panel []
+  (box :class "side-panel" :orientation "v" :spacing 4
+    (label :text "SYSTEM" :class "sp-header")
+    (box :class "sp-row"
+      (label :text "CPU" :class "sp-label")
+      (box :hexpand true)
+      (label :text "${CPU}%" :class "sp-val"))
+    (box :class "sp-bar"
+      (box :class "sp-bar-fill sp-bar-cpu" :style "min-width: {CPU}%"))
+    (box :class "sp-row"
+      (label :text "MEM" :class "sp-label")
+      (box :hexpand true)
+      (label :text "${MEM}%" :class "sp-val"))
+    (box :class "sp-bar"
+      (box :class "sp-bar-fill sp-bar-mem" :style "min-width: {MEM}%"))
+    (box :class "sp-row"
+      (label :text "DSK" :class "sp-label")
+      (box :hexpand true)
+      (label :text "${DISK}%" :class "sp-val"))
+    (box :class "sp-bar"
+      (box :class "sp-bar-fill sp-bar-dsk" :style "min-width: {DISK}%"))
+    (box :class "sp-row"
+      (label :text "GPU" :class "sp-label")
+      (box :hexpand true)
+      (label :text "${GPU}%" :class "sp-val"))
+    (box :class "sp-row"
+      (label :text "TEMP" :class "sp-label")
+      (box :hexpand true)
+      (label :text "${TEMP}°C" :class "sp-val"))
+    (box :class "sp-divider")
+    (label :text "MOUSE ACCEL" :class "sp-header")
+    (box :orientation "h" :spacing 4 :halign "center"
+      (button :class "sp-btn-sm" :onclick "scripts/mouse --dec; eww update MOUSE_ACCEL=$(scripts/mouse --get)"
+        (label :text "−" :class "sp-btn-text"))
+      (box :class "sp-mouse-bar"
+        (box :class "sp-mouse-fill" :style "min-width: {MOUSE_ACCEL * 100}px;"))
+      (button :class "sp-btn-sm" :onclick "scripts/mouse --inc; eww update MOUSE_ACCEL=$(scripts/mouse --get)"
+        (label :text "+" :class "sp-btn-text")))
+    (label :text "${MOUSE_ACCEL}x" :class "sp-mouse-val")
+    (box :class "sp-divider")
+    (label :text "ACTIONS" :class "sp-header")
+    (box :orientation "h" :spacing 4 :space-evenly true
+      (button :class "sp-toggle ${WIFI_STATE == 'on' ? 'sp-toggle-on' : ''}"
+        :onclick "scripts/toggles --wifi-toggle; eww update WIFI_STATE=$(scripts/toggles --wifi-status)"
+        (label :text "" :class "sp-toggle-icon"))
+      (button :class "sp-toggle" :onclick "scripts/volume --toggle"
+        (label :text "" :class "sp-toggle-icon"))
+      (button :class "sp-toggle" :onclick "scripts/toggles --theme; eww reload"
+        (label :text "" :class "sp-toggle-icon"))
+      (button :class "sp-toggle" :onclick "pkill eww"
+        (label :text "" :class "sp-toggle-icon")))))
+
+;; ── HOME ──────────────────────────────────────────
 (defwidget shell_home []
-  (box :class "shell" :visible {ACTIVE_SHELL == "home"}
-    (box :class "shell-inner" :orientation "h" :spacing 6 :halign "center" :valign "center"
-      (box :class "card" :orientation "h" :spacing 6
-        (box :orientation "v" :spacing 6 :hexpand true
+  (box :class "shell" :visible {ACTIVE_SHELL == "home"} :hexpand true :vexpand true
+    (box :class "shell-inner" :orientation "v" :spacing 6 :hexpand true :vexpand true
+
+      ;; Row 1: Clock + Weather
+      (box :orientation "h" :spacing 6 :hexpand true
+        (box :class "stat-panel" :orientation "v" :spacing 4
           (box :orientation "h" :spacing 0
-            (label :text HOUR :class "clock-time")
-            (label :text MIN :class "clock-time")
-            (label :text MER :class "clock-mer"))
-          (label :text DAY :class "clock-day")
-          (label :text "Hey, Jeevan" :class "greeting")
-          (label :text "CPU ${CPU}%" :class "vital-value")
-          (box :class "vital-track" :hexpand true
-            (box :class "vital-fill fill-cpu"))
-          (label :text "RAM ${MEM}%" :class "vital-value")
-          (box :class "vital-track" :hexpand true
-            (box :class "vital-fill fill-ram"))
-          (label :text "DSK ${DISK}%" :class "vital-value")
-          (box :class "vital-track" :hexpand true
-            (box :class "vital-fill fill-dsk")))
-        (box :orientation "v" :spacing 6 :hexpand true
-          (label :text "APPS" :class "section-title")
-          (box :orientation "h" :spacing 4 :space-evenly true
-            (app_btn :icon "Ollama" :label "Chat"     :cmd "scripts/open_apps --ai")
-            (app_btn :icon "Voice"  :label "Cmd"      :cmd "scripts/open_apps --vo")
-            (app_btn :icon "Trae"   :label "Code"     :cmd "scripts/open_apps --cd")
-            (app_btn :icon "Notes"  :label "Notes"    :cmd "scripts/open_apps --ob")
-            (app_btn :icon "Term"   :label "Terminal" :cmd "scripts/open_apps --tr"))
-          (box :orientation "h" :spacing 4 :space-evenly true
-            (app_btn :icon "Files"  :label "Files"    :cmd "scripts/open_apps --fm")
-            (app_btn :icon "Web"    :label "Browser"  :cmd "scripts/open_apps --ff")
-            (app_btn :icon "Gear"   :label "Settings" :cmd "scripts/open_apps --set")
-            (app_btn :icon "GH"     :label "GitHub"   :cmd "scripts/open_links --gh")
-            (app_btn :icon "YT"     :label "YouTube"  :cmd "scripts/open_links --yt"))
-          (label :text "MUSIC" :class "section-title")
+            (label :text HOUR :class "stat-value-lg")
+            (label :text ":" :class "stat-value-lg")
+            (label :text MIN :class "stat-value-lg")
+            (label :text " " :class "stat-value-lg")
+            (label :text MER :class "stat-mer"))
+          (label :text "${DAY}, ${DATE}" :class "stat-sub")
+          (label :text "Hey, Jeevan" :class "stat-greeting"))
+        (box :class "stat-panel" :orientation "h" :spacing 6 :hexpand true
+          (label :text WICON :class "stat-icon")
+          (box :orientation "v" :spacing 0
+            (label :text "${WTEMP}°C" :class "stat-value")
+            (label :text WDESC :class "stat-sub"))
+          (box :class "stat-divider")
           (box :orientation "h" :spacing 6
-            (box :class "album-art-sm")
-            (box :orientation "v" :spacing 2 :valign "center"
-              (label :text SONG :class "media-title-sm" :limit-width 25)
-              (label :text ARTIST :class "media-artist-sm" :limit-width 25)))
-          (box :class "media-progress"
-            (box :class "media-progress-fill"))
-          (box :orientation "h" :spacing 6 :halign "center"
-            (button :class "media-btn-sm" :onclick "scripts/music_info --prev"
-              (label :text "⏮" :class "media-btn-icon"))
-            (button :class "media-btn-play-sm" :onclick "scripts/music_info --toggle"
-              (label :text "⏯" :class "media-btn-icon"))
-            (button :class "media-btn-sm" :onclick "scripts/music_info --next"
-              (label :text "⏭" :class "media-btn-icon"))))
-        (box :orientation "v" :spacing 6 :hexpand true
-          (label :text "FOLDERS" :class "section-title")
-          (box :orientation "h" :spacing 4 :space-evenly true
-            (folder_btn :icon "Docs"   :label "Documents" :cmd "scripts/open_folders --docs")
-            (folder_btn :icon "DL"     :label "Downloads" :cmd "scripts/open_folders --dl")
-            (folder_btn :icon "Pics"   :label "Pictures"  :cmd "scripts/open_folders --pics")
-            (folder_btn :icon "Music"  :label "Music"    :cmd "scripts/open_folders --music")
-            (folder_btn :icon "Config" :label "Config"   :cmd "scripts/open_folders --cfg"))
-          (label :text "POWER" :class "section-title")
-          (box :orientation "h" :spacing 6 :space-evenly true
-            (button :class "power-btn-sm" :onclick "hyprlock"
-              (box :orientation "v" :spacing 2 :halign "center"
-                (label :text "🔒" :class "power-icon-sm")
-                (label :text "Lock" :class "power-label")))
-            (button :class "power-btn-sm" :onclick "systemctl suspend"
-              (box :orientation "v" :spacing 2 :halign "center"
-                (label :text "💤" :class "power-icon-sm")
-                (label :text "Sleep" :class "power-label")))
-            (button :class "power-btn-sm danger" :onclick "systemctl reboot"
-              (box :orientation "v" :spacing 2 :halign "center"
-                (label :text "🔄" :class "power-icon-sm")
-                (label :text "Reboot" :class "power-label")))
-            (button :class "power-btn-sm danger" :onclick "systemctl poweroff"
-              (box :orientation "v" :spacing 2 :halign "center"
-                (label :text "⏻" :class "power-icon-sm")
-                (label :text "Off" :class "power-label")))))))))
+            (box :orientation "v" :spacing 2
+              (label :text WFC1D :class "stat-fc-day")
+              (box :orientation "h" :spacing 2
+                (label :text WFC1I :class "stat-fc-icon")
+                (label :text "${WFC1}°C" :class "stat-fc-val")))
+            (box :orientation "v" :spacing 2
+              (label :text WFC2D :class "stat-fc-day")
+              (box :orientation "h" :spacing 2
+                (label :text WFC2I :class "stat-fc-icon")
+                (label :text "${WFC2}°C" :class "stat-fc-val")))
+            (box :orientation "v" :spacing 2
+              (label :text WFC3D :class "stat-fc-day")
+              (box :orientation "h" :spacing 2
+                (label :text WFC3I :class "stat-fc-icon")
+                (label :text "${WFC3}°C" :class "stat-fc-val"))))
+          (box :hexpand true)))
 
-;; ── SYSTEM ─────────────────────────────────────────
-(defwidget sys_bars_w []
-  (box :orientation "v" :spacing 8
-    (box :class "sys-bar-row" :orientation "h" :spacing 12
-      (label :text "CPU" :class "sys-bar-label")
-      (box :class "sys-track" :vexpand false
-        (box :class "sys-fill fill-cpu"))
-      (label :text "${CPU}%" :class "sys-bar-value"))
-    (box :class "sys-bar-row" :orientation "h" :spacing 12
-      (label :text "RAM" :class "sys-bar-label")
-      (box :class "sys-track" :vexpand false
-        (box :class "sys-fill fill-ram"))
-      (label :text "${MEM}%" :class "sys-bar-value"))
-    (box :class "sys-bar-row" :orientation "h" :spacing 12
-      (label :text "DISK" :class "sys-bar-label")
-      (box :class "sys-track" :vexpand false
-        (box :class "sys-fill fill-dsk"))
-      (label :text "${DISK}%" :class "sys-bar-value"))
-    (box :class "sys-bar-row" :orientation "h" :spacing 12
-      (label :text "TEMP" :class "sys-bar-label")
-      (box :class "sys-track" :vexpand false
-        (box :class "sys-fill fill-tmp"))
-      (label :text "${TEMP}°C" :class "sys-bar-value"))))
+      ;; Row 2: 3x2 Stats Grid
+      (box :orientation "v" :spacing 6 :vexpand true :hexpand true
+        (box :orientation "h" :spacing 6 :vexpand true :hexpand true
+          (box :class "stat-panel" :orientation "v" :spacing 4 :vexpand true :hexpand true
+            (box :orientation "h" :spacing 4
+              (label :text "CPU" :class "stat-title")
+              (box :hexpand true)
+              (label :text "${CPU}%" :class "stat-value"))
+            (box :class "graph-wrap" :vexpand true :hexpand true
+              (graph :value CPU :time-range "30s" :min 0 :max 100 :thickness 2 :width 180 :height 48 :vexpand true :hexpand true)))
+          (box :class "stat-panel" :orientation "v" :spacing 4 :vexpand true :hexpand true
+            (box :orientation "h" :spacing 4
+              (label :text "MEM" :class "stat-title")
+              (box :hexpand true)
+              (label :text "${MEM}%" :class "stat-value"))
+            (box :class "graph-wrap" :vexpand true :hexpand true
+              (graph :value MEM :time-range "30s" :min 0 :max 100 :thickness 2 :width 180 :height 48 :vexpand true :hexpand true))
+            (label :text MEM_INFO :class "stat-sub"))
+          (box :class "stat-panel" :orientation "v" :spacing 4 :vexpand true :hexpand true
+            (box :orientation "h" :spacing 4
+              (label :text "DISK" :class "stat-title")
+              (box :hexpand true)
+              (box :orientation "h" :spacing 2
+                (label :text "${DISK}%" :class "stat-value")
+                (label :text "used" :class "stat-sub")))
+            (box :class "graph-wrap" :vexpand true :hexpand true
+              (graph :value DISK :time-range "30s" :min 0 :max 100 :thickness 2 :width 180 :height 48 :vexpand true :hexpand true))
+            (label :text DISK_INFO :class "stat-sub")))
+        (box :orientation "h" :spacing 6 :vexpand true :hexpand true
+          (box :class "stat-panel" :orientation "v" :spacing 4 :vexpand true :hexpand true
+            (box :orientation "h" :spacing 4
+              (label :text "GPU" :class "stat-title")
+              (box :hexpand true)
+              (label :text "${GPU}%" :class "stat-value"))
+            (box :class "graph-wrap" :vexpand true :hexpand true
+              (graph :value GPU :time-range "30s" :min 0 :max 100 :thickness 2 :width 180 :height 48 :vexpand true :hexpand true)))
+          (box :class "stat-panel" :orientation "v" :spacing 4 :vexpand true :hexpand true
+            (box :orientation "h" :spacing 4
+              (label :text "TEMP" :class "stat-title")
+              (box :hexpand true)
+              (label :text "${TEMP}°C" :class "stat-value"))
+            (box :class "graph-wrap" :vexpand true :hexpand true
+              (graph :value TEMP :time-range "30s" :min 0 :max 100 :thickness 2 :width 180 :height 48 :vexpand true :hexpand true)))
+          (box :class "stat-panel" :orientation "v" :spacing 4 :vexpand true :hexpand true
+            (box :orientation "h" :spacing 4
+              (label :text "NET" :class "stat-title")
+              (box :hexpand true)
+              (label :text NET_SPEED :class "stat-value-sm"))
+            (box :orientation "v" :spacing 2 :vexpand true :hexpand true
+              (box :class "graph-wrap" :vexpand true :hexpand true
+                (graph :value NETRX :time-range "30s" :min 0 :max 10240 :thickness 2 :width 180 :height 48 :vexpand true :hexpand true))
+              (box :class "graph-wrap" :vexpand true :hexpand true
+                (graph :value NETTX :time-range "30s" :min 0 :max 10240 :thickness 2 :width 180 :height 48 :vexpand true :hexpand true)))
+            (label :text NET :class "stat-sub"))))
 
-(defwidget shell_system []
-  (box :class "shell" :visible {ACTIVE_SHELL == "system"}
-    (box :class "shell-inner" :orientation "v" :spacing 12
-      (box :class "card" :orientation "v" :spacing 8 :vexpand true
-        (label :text "RESOURCE MONITOR" :class "section-title")
-        (sys_bars_w))
-      (box :orientation "h" :spacing 12
-        (box :class "card" :hexpand true :orientation "v" :spacing 8
-          (label :text "OVERVIEW" :class "section-title")
-          (box :class "grid-2x3" :orientation "h" :spacing 8 :space-evenly true
-            (box :class "grid-cell" :orientation "v" :spacing 4 :halign "center"
-              (label :text "UPTIME" :class "grid-head")
-              (label :text UPTIME :class "grid-val"))
-            (box :class "grid-cell" :orientation "v" :spacing 4 :halign "center"
-              (label :text "TEMP" :class "grid-head")
-              (label :text "${TEMP}°C" :class "grid-val"))
-            (box :class "grid-cell" :orientation "v" :spacing 4 :halign "center"
-              (label :text "NET" :class "grid-head")
-              (label :text NET :class "grid-val"))
-            (box :class "grid-cell" :orientation "v" :spacing 4 :halign "center"
-              (label :text "BAT" :class "grid-head")
-              (label :text "${BAT}%" :class "grid-val"))))
-        (box :class "card" :hexpand true :orientation "v" :spacing 8
-          (label :text "SERVICES" :class "section-title")
-          (box :class "service-card" :orientation "h" :spacing 8
-            (label :text "🧠" :class "service-icon")
-            (box :orientation "v" :spacing 1
-              (label :text "Ollama" :class "service-name")
-              (label :text "Local AI" :class "service-desc"))
-            (box :hexpand true)
-            (box :class "status-dot status-dot-on" :visible {OLLAMA == "running"})
-            (box :class "status-dot status-dot-off" :visible {OLLAMA != "running"})
-            (label :text OLLAMA :class "service-status"))
-          (box :class "service-card" :orientation "h" :spacing 8
-            (label :text "⚡" :class "service-icon")
-            (box :orientation "v" :spacing 1
-              (label :text "Battery" :class "service-name")
-              (label :text BAT_ST :class "service-desc"))
-            (box :hexpand true)
-            (label :text "${BAT}%" :class "service-status")))))))
+      ;; Row 3: Processes
+      (box :class "stat-panel" :orientation "v" :spacing 4 :hexpand true
+        (label :text "PROCESSES" :class "stat-title")
+        (label :text "PID    COMMAND             CPU%    MEM%" :class "proc-header")
+        (label :text PROC_LIST :class "proc-text" :wrap false))
 
-;; ── LAUNCHER ───────────────────────────────────────
-(defwidget app_btn [icon label cmd]
+      ;; Row 4: Launcher + Services
+      (box :class "stat-panel" :orientation "v" :spacing 4 :hexpand true
+        (box :orientation "h" :spacing 4 :hexpand true
+          (label :text "AI:" :class "launcher-cat")
+          (app_btn :label "Chat" :cmd "scripts/open_apps --ai")
+          (app_btn :label "Voice" :cmd "scripts/open_apps --vo")
+          (app_btn :label "Code" :cmd "scripts/open_apps --cd")
+          (app_btn :label "Notes" :cmd "scripts/open_apps --ob"))
+        (box :orientation "h" :spacing 4 :hexpand true
+          (label :text "SYS:" :class "launcher-cat")
+          (app_btn :label "Term" :cmd "scripts/open_apps --tr")
+          (app_btn :label "Files" :cmd "scripts/open_apps --fm")
+          (app_btn :label "Settings" :cmd "scripts/open_apps --set"))
+        (box :orientation "h" :spacing 4 :hexpand true
+          (label :text "WEB:" :class "launcher-cat")
+          (app_btn :label "Browser" :cmd "scripts/open_apps --ff")
+          (app_btn :label "GitHub" :cmd "scripts/open_links --gh")
+          (app_btn :label "YouTube" :cmd "scripts/open_links --yt")
+          (app_btn :label "Mail" :cmd "scripts/open_links --mail"))
+        (box :orientation "h" :spacing 4 :hexpand true
+          (label :text "SRV:" :class "launcher-cat")
+          (box :class "srv-badge" :orientation "h" :spacing 2
+            (box :class "dot-on" :visible {OLLAMA == "running"})
+            (box :class "dot-off" :visible {OLLAMA != "running"})
+            (label :text "Ollama" :class "srv-label"))
+          (label :text OLLAMA :class "srv-status")
+          (box :class "srv-badge" :orientation "h" :spacing 2
+            (label :text "Bat:" :class "srv-label"))
+          (label :text "${BAT}%" :class "srv-status")
+          (label :text BAT_ST :class "srv-sub"))))))
+
+;; ── APP BUTTON ────────────────────────────────────
+(defwidget app_btn [label cmd]
   (button :class "app-btn" :onclick cmd
-    (box :orientation "v" :spacing 4 :halign "center"
-      (label :text icon :class "app-btn-icon")
-      (label :text label :class "app-btn-label"))))
+    (label :text label :class "app-btn-text")))
 
-(defwidget shell_launcher []
-  (box :class "shell" :visible {ACTIVE_SHELL == "launcher"}
-    (box :class "shell-inner" :orientation "v" :spacing 12
-      (box :class "card" :orientation "v" :spacing 8 :vexpand true
-        (label :text "AI TOOLS" :class "section-title")
-        (box :orientation "h" :spacing 8 :space-evenly true
-          (app_btn :icon "Ollama" :label "Chat" :cmd "scripts/open_apps --ai")
-          (app_btn :icon "Voice" :label "Cmd" :cmd "scripts/open_apps --vo")
-          (app_btn :icon "Trae" :label "Code" :cmd "scripts/open_apps --cd")
-          (app_btn :icon "Notes" :label "Notes" :cmd "scripts/open_apps --ob")))
-      (box :class "card" :orientation "v" :spacing 8 :vexpand true
-        (label :text "SYSTEM" :class "section-title")
-        (box :orientation "h" :spacing 8 :space-evenly true
-          (app_btn :icon "Term" :label "Kitty" :cmd "scripts/open_apps --tr")
-          (app_btn :icon "Files" :label "Files" :cmd "scripts/open_apps --fm")
-          (app_btn :icon "Gear" :label "Settings" :cmd "scripts/open_apps --set")))
-      (box :class "card" :orientation "v" :spacing 8 :vexpand true
-        (label :text "BROWSING" :class "section-title")
-        (box :orientation "h" :spacing 8 :space-evenly true
-          (app_btn :icon "Web" :label "Browser" :cmd "scripts/open_apps --ff")
-          (app_btn :icon "GH" :label "GitHub" :cmd "scripts/open_links --gh")
-          (app_btn :icon "YT" :label "YouTube" :cmd "scripts/open_links --yt")
-          (app_btn :icon "Mail" :label "Gmail" :cmd "scripts/open_links --mail"))))))
+;; ── SYSTEM PAGE ───────────────────────────────────
+(defwidget shell_system []
+  (box :class "shell" :visible {ACTIVE_SHELL == "system"} :hexpand true :vexpand true
+    (box :class "shell-inner" :orientation "v" :spacing 12 :hexpand true :vexpand true
+      (box :orientation "h" :spacing 12 :vexpand true :halign "center"
+        (box :class "tui-panel sys-card" :orientation "v" :spacing 4 :vexpand true
+          (label :text "── CPU ──" :class "section-title")
+          (box :class "graph-wrap" :vexpand true :hexpand true
+            (graph :value CPU :time-range "30s" :min 0 :max 100 :thickness 2 :width 140 :height 48 :vexpand true :hexpand true))
+          (label :text "${CPU}%" :class "res-value-lg"))
+        (box :class "tui-panel sys-card" :orientation "v" :spacing 4 :vexpand true
+          (label :text "── MEM ──" :class "section-title")
+          (box :class "graph-wrap" :vexpand true :hexpand true
+            (graph :value MEM :time-range "30s" :min 0 :max 100 :thickness 2 :width 140 :height 48 :vexpand true :hexpand true))
+          (label :text "${MEM}%" :class "res-value-lg")
+          (label :text MEM_INFO :class "res-sub"))
+        (box :class "tui-panel sys-card" :orientation "v" :spacing 4 :vexpand true
+          (label :text "── GPU ──" :class "section-title")
+          (box :class "graph-wrap" :vexpand true :hexpand true
+            (graph :value GPU :time-range "30s" :min 0 :max 100 :thickness 2 :width 140 :height 48 :vexpand true :hexpand true))
+          (label :text "${GPU}%" :class "res-value-lg")))
+      (box :orientation "h" :spacing 12 :vexpand true :halign "center"
+        (box :class "tui-panel sys-card" :orientation "v" :spacing 4 :vexpand true
+          (label :text "── TEMP ──" :class "section-title")
+          (box :class "graph-wrap" :vexpand true :hexpand true
+            (graph :value TEMP :time-range "30s" :min 0 :max 100 :thickness 2 :width 140 :height 48 :vexpand true :hexpand true))
+          (label :text "${TEMP}°C" :class "res-value-lg"))
+        (box :class "tui-panel sys-card" :orientation "v" :spacing 4 :vexpand true
+          (label :text "── DISK ──" :class "section-title")
+          (label :text DISK_INFO :class "res-value-lg")
+          (box :class "graph-wrap" :vexpand true :hexpand true
+            (graph :value DISK :time-range "30s" :min 0 :max 100 :thickness 2 :width 140 :height 48 :vexpand true :hexpand true))
+          (label :text "${DISK}% Used" :class "res-sub"))
+        (box :class "tui-panel sys-card" :orientation "v" :spacing 4 :vexpand true
+          (label :text "── NET ──" :class "section-title")
+          (label :text NET_SPEED :class "res-value-sm")
+          (box :orientation "v" :spacing 2 :vexpand true :hexpand true
+            (box :class "graph-wrap" :vexpand true :hexpand true
+              (graph :value NETRX :time-range "30s" :min 0 :max 10240 :thickness 2 :width 140 :height 48 :vexpand true :hexpand true))
+            (box :class "graph-wrap" :vexpand true :hexpand true
+              (graph :value NETTX :time-range "30s" :min 0 :max 10240 :thickness 2 :width 140 :height 48 :vexpand true :hexpand true))))))))
 
-;; ── MEDIA ──────────────────────────────────────────
+;; ── APPS PAGE ─────────────────────────────────────
+(defwidget shell_apps []
+  (box :class "shell" :visible {ACTIVE_SHELL == "apps"} :hexpand true :vexpand true
+    (box :class "shell-inner" :orientation "v" :spacing 6 :hexpand true :vexpand true
+      (box :class "tui-panel" :orientation "v" :spacing 4 :vexpand true
+        (label :text "── AI TOOLS ──" :class "section-title")
+        (box :orientation "h" :spacing 4 :space-evenly true
+          (app_btn :label "Chat" :cmd "scripts/open_apps --ai")
+          (app_btn :label "Voice" :cmd "scripts/open_apps --vo")
+          (app_btn :label "Code" :cmd "scripts/open_apps --cd")
+          (app_btn :label "Notes" :cmd "scripts/open_apps --ob")))
+      (box :class "tui-panel" :orientation "v" :spacing 4 :vexpand true
+        (label :text "── SYSTEM ──" :class "section-title")
+        (box :orientation "h" :spacing 4 :space-evenly true
+          (app_btn :label "Terminal" :cmd "scripts/open_apps --tr")
+          (app_btn :label "Files" :cmd "scripts/open_apps --fm")
+          (app_btn :label "Settings" :cmd "scripts/open_apps --set")))
+      (box :class "tui-panel" :orientation "v" :spacing 4 :vexpand true
+        (label :text "── BROWSING ──" :class "section-title")
+        (box :orientation "h" :spacing 4 :space-evenly true
+          (app_btn :label "Browser" :cmd "scripts/open_apps --ff")
+          (app_btn :label "GitHub" :cmd "scripts/open_links --gh")
+          (app_btn :label "YouTube" :cmd "scripts/open_links --yt")
+          (app_btn :label "Mail" :cmd "scripts/open_links --mail"))))))
+
+;; ── MEDIA ─────────────────────────────────────────
 (defwidget shell_media []
-  (box :class "shell" :visible {ACTIVE_SHELL == "media"}
-    (box :class "shell-inner" :orientation "h" :spacing 16 :halign "center" :valign "center"
-      (box :class "album-art")
-      (box :class "card" :orientation "v" :spacing 10
+  (box :class "shell" :visible {ACTIVE_SHELL == "media"} :hexpand true :vexpand true
+    (box :class "shell-inner" :orientation "h" :spacing 8 :halign "center" :valign "center"
+      (box :class "tui-panel" :orientation "v" :spacing 6
+        (box :orientation "v" :spacing 1
+          (label :text SONG :class "media-title")
+          (label :text ARTIST :class "media-artist"))
         (box :orientation "v" :spacing 2
-          (label :text SONG :class "media-title" :limit-width 30)
-          (label :text ARTIST :class "media-artist" :limit-width 30))
-        (box :orientation "v" :spacing 4
-          (box :class "media-progress"
-            (box :class "media-progress-fill"))
+          (box :class "media-bar"
+            (box :class "media-bar-fill"))
           (box :orientation "h" :spacing 4
             (label :text "${MPOS}s" :class "media-time")
             (box :hexpand true)
             (label :text "${MLEN}s" :class "media-time")))
-        (box :class "media-controls" :orientation "h" :spacing 10 :halign "center"
+        (box :class "media-ctl" :orientation "h" :spacing 6 :halign "center"
           (button :class "media-btn" :onclick "scripts/music_info --prev"
-            (label :text "⏮"))
-          (button :class "media-btn-play" :onclick "scripts/music_info --toggle"
+            (label :text "⏮" :class "media-icon"))
+          (button :class "media-btn-p" :onclick "scripts/music_info --toggle"
             (box :orientation "h" :spacing 0
-              (label :text "▶" :visible {MSTATUS != "Playing"})
-              (label :text "⏸" :visible {MSTATUS == "Playing"})))
+              (label :text "▶" :visible {MSTATUS != "Playing"} :class "media-icon")
+              (label :text "⏸" :visible {MSTATUS == "Playing"} :class "media-icon")))
           (button :class "media-btn" :onclick "scripts/music_info --next"
-            (label :text "⏭")))))))
+            (label :text "⏭" :class "media-icon")))))))
 
-;; ── FILES ──────────────────────────────────────────
-(defwidget folder_btn [icon label cmd]
-  (button :class "folder-btn" :onclick cmd
-    (box :orientation "v" :spacing 4 :halign "center"
-      (label :text icon :class "folder-icon")
-      (label :text label :class "folder-label"))))
-
+;; ── FILES ─────────────────────────────────────────
 (defwidget shell_files []
-  (box :class "shell" :visible {ACTIVE_SHELL == "files"}
-    (box :class "shell-inner" :orientation "h" :spacing 24
-      (box :class "col" :orientation "v" :spacing 16 :hexpand true
-        (box :class "card" :orientation "v" :spacing 8
-          (label :text "QUICK FOLDERS" :class "section-title")
-          (box :orientation "h" :spacing 8 :space-evenly true
-            (folder_btn :icon "Docs" :label "Documents" :cmd "scripts/open_folders --docs")
-            (folder_btn :icon "DL" :label "Downloads" :cmd "scripts/open_folders --dl")
-            (folder_btn :icon "Pics" :label "Pictures" :cmd "scripts/open_folders --pics"))
-          (box :orientation "h" :spacing 8 :space-evenly true
-            (folder_btn :icon "Music" :label "Music" :cmd "scripts/open_folders --music")
-            (folder_btn :icon "Config" :label "Config" :cmd "scripts/open_folders --cfg")
-            (folder_btn :icon "Local" :label "Local" :cmd "scripts/open_folders --local"))))
-      (box :class "col" :orientation "v" :spacing 16
-        (box :class "card" :orientation "v" :spacing 8 :halign "center"
-          (label :text "DISK" :class "section-title")
-          (box :class "disk-pie")
-          (label :text "${DISK}% Used" :class "disk-total")
-          (label :text "200GB / 500GB" :class "disk-used"))))))
+  (box :class "shell" :visible {ACTIVE_SHELL == "files"} :hexpand true :vexpand true
+    (box :class "shell-inner" :orientation "h" :spacing 8 :hexpand true :vexpand true
+      (box :class "tui-panel" :orientation "v" :spacing 4 :hexpand true :vexpand true
+        (label :text "── QUICK FOLDERS ──" :class "section-title")
+        (box :orientation "v" :spacing 4 :vexpand true
+          (box :orientation "h" :spacing 4 :space-evenly true
+            (folder_btn :label "Documents" :cmd "scripts/open_folders --docs")
+            (folder_btn :label "Downloads" :cmd "scripts/open_folders --dl")
+            (folder_btn :label "Pictures" :cmd "scripts/open_folders --pics"))
+          (box :orientation "h" :spacing 4 :space-evenly true
+            (folder_btn :label "Music" :cmd "scripts/open_folders --music")
+            (folder_btn :label "Config" :cmd "scripts/open_folders --cfg")
+            (folder_btn :label "Local" :cmd "scripts/open_folders --local"))))
+      (box :class "tui-panel" :orientation "v" :spacing 4 :hexpand true :vexpand true
+        (label :text "── DISK ──" :class "section-title")
+        (label :text "${DISK}% Used" :class "res-value-lg")
+        (label :text DISK_INFO :class "res-sub")
+        (box :vexpand true)
+        (box :class "disk-pie")))))
 
-;; ── POWER ──────────────────────────────────────────
-(defwidget power_btn [icon label cls oncmd]
-  (button :class "power-btn ${cls}" :onclick oncmd
-    (box :orientation "v" :spacing 4 :halign "center"
-      (label :text icon :class "power-icon")
-      (label :text label :class "power-label"))))
+;; ── POWER ─────────────────────────────────────────
+(defwidget power_btn [label cmd cls]
+  (button :class "power-btn ${cls}" :onclick cmd
+    (box :orientation "v" :spacing 2 :halign "center"
+      (label :text label :class "power-btn-text"))))
 
 (defwidget shell_power []
-  (box :class "shell" :visible {ACTIVE_SHELL == "power"}
-    (box :class "shell-inner" :orientation "v" :spacing 12 :halign "center" :valign "center"
-      (box :class "card" :orientation "h" :spacing 16
-        (box :orientation "v" :spacing 2
-          (label :text "USER" :class "session-info-label")
-          (label :text NAME :class "session-info-value"))
+  (box :class "shell" :visible {ACTIVE_SHELL == "power"} :hexpand true :vexpand true
+    (box :class "shell-inner" :orientation "v" :spacing 8 :halign "center" :valign "center"
+      (box :class "tui-panel" :orientation "h" :spacing 12
+        (box :orientation "v" :spacing 1
+          (label :text "USER" :class "power-label")
+          (label :text NAME :class "power-value"))
         (box :class "sep-v")
-        (box :orientation "v" :spacing 2
-          (label :text "UPTIME" :class "session-info-label")
-          (label :text UPTIME :class "session-info-value"))
+        (box :orientation "v" :spacing 1
+          (label :text "UPTIME" :class "power-label")
+          (label :text UPTIME :class "power-value"))
         (box :class "sep-v")
-        (box :orientation "v" :spacing 2
-          (label :text "SHELL" :class "session-info-label")
-          (label :text "II" :class "session-info-value"))
+        (box :orientation "v" :spacing 1
+          (label :text "SHELL" :class "power-label")
+          (label :text SYS_SHELL :class "power-value"))
         (box :class "sep-v")
-        (box :orientation "v" :spacing 2
-          (label :text "OLLAMA" :class "session-info-label")
-          (box :orientation "h" :spacing 6
-            (box :class "status-dot status-dot-on" :visible {OLLAMA == "running"})
-            (box :class "status-dot status-dot-off" :visible {OLLAMA != "running"})
-            (label :text OLLAMA :class "session-info-value"))))
-      (box :class "card" :orientation "v" :spacing 16
-        (label :text "SESSION" :class "section-title")
-        (box :orientation "h" :spacing 12 :space-evenly true
-          (power_btn :icon "Lock" :label "Lock" :cls "" :oncmd "hyprlock")
-          (power_btn :icon "X" :label "Logout" :cls "danger" :oncmd "hyprctl dispatch exit")
-          (power_btn :icon "Zzz" :label "Sleep" :cls "" :oncmd "systemctl suspend")
-          (power_btn :icon "R" :label "Reboot" :cls "danger" :oncmd "systemctl reboot")
-          (power_btn :icon "O" :label "Shutdown" :cls "danger" :oncmd "systemctl poweroff"))))))
+        (box :orientation "v" :spacing 1
+          (label :text "OLLAMA" :class "power-label")
+          (label :text OLLAMA :class "power-value")))
+      (box :class "tui-panel" :orientation "v" :spacing 8
+        (label :text "── SESSION ──" :class "section-title")
+        (box :orientation "h" :spacing 6 :space-evenly true
+          (power_btn :label "Lock" :cmd "hyprlock" :cls "")
+          (power_btn :label "Logout" :cmd "hyprctl dispatch exit" :cls "danger")
+          (power_btn :label "Sleep" :cmd "systemctl suspend" :cls "")
+          (power_btn :label "Reboot" :cmd "systemctl reboot" :cls "danger")
+          (power_btn :label "Shutdown" :cmd "systemctl poweroff" :cls "danger"))))))
 
-;; ── WINDOW ─────────────────────────────────────────
+(defwidget folder_btn [label cmd]
+  (button :class "folder-btn" :onclick cmd
+    (box :orientation "v" :spacing 2 :halign "center"
+      (label :text label :class "folder-label"))))
+
+;; ── WINDOW ────────────────────────────────────────
 (defwindow dashboard
   :stacking "fg"
   :focusable false
   :exclusive false
   :monitor 0
-  :geometry (geometry :x 0 :y 0 :width 1600 :height 920 :anchor "top center")
-  (box :class "shell" :orientation "v"
-    (nav_w)
-    (box :orientation "h" :hexpand true :vexpand true
-      (shell_home)
-      (shell_system)
-      (shell_launcher)
-      (shell_media)
-      (shell_files)
-      (shell_power))))
+  :geometry (geometry :x "0%" :y "0%" :width "100%" :height "100%" :anchor "top left")
+  (box :class "root-box" :orientation "v" :hexpand true :vexpand true
+    (top_bar)
+    (box :class "body" :orientation "h" :hexpand true :vexpand true
+      (side_panel)
+      (box :class "content-area" :orientation "v" :hexpand true :vexpand true
+        (shell_home)
+        (shell_apps)
+        (shell_system)
+        (shell_media)
+        (shell_files)
+        (shell_power)))))
