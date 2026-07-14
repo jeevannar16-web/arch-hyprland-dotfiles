@@ -17,10 +17,10 @@
   :focusable false
   :exclusive false
   :monitor 0
-  :geometry (geometry :x "-24" :y "24" :width 320 :height 600 :anchor "top right")
-  (box :class "glass-panel" :orientation "v" :spacing 0
+  :geometry (geometry :x "0" :y "0" :width "100%" :height 600 :anchor "top left")
+  (box :class "glass-panel" :orientation "v" :spacing 0 :hexpand true
 
-    (box :class "top-bar" :orientation "h" :spacing 0
+    (box :class "top-bar" :orientation "h" :hexpand true
       (box :orientation "h" :spacing 0
         (label :text HOUR :class "tb-time")
         (label :text ":" :class "tb-colon")
@@ -28,7 +28,7 @@
         (label :text " " :class "tb-sep")
         (label :text MER :class "tb-mer"))
       (box :hexpand true)
-      (box :orientation "h" :spacing 6
+      (box :orientation "h" :spacing 8
         (label :text "" :class "tb-icon")
         (label :text "${BAT}%" :class "tb-val")
         (label :text "" :class "tb-icon")
@@ -38,82 +38,84 @@
 
     (box :class "divider")
 
-    (box :class "section" :orientation "v" :spacing 0
-      (label :text "SYSTEM STATS" :class "section-title")
-      (box :class "stat-row"
-        (label :text "" :class "stat-icon")
-        (box :orientation "v" :spacing 3 :hexpand true
-          (box :orientation "h" :spacing 0
-            (label :text "CPU" :class "stat-label")
-            (box :hexpand true)
-            (label :text "${CPU}%" :class "stat-val"))
-          (box :class "bar-bg" :style "min-width: 100px"
-            (box :class "bar-fill bar-cpu" :style "min-width: {CPU}px"))))
-      (box :class "stat-row"
-        (label :text "" :class "stat-icon")
-        (box :orientation "v" :spacing 3 :hexpand true
-          (box :orientation "h" :spacing 0
-            (label :text "RAM" :class "stat-label")
-            (box :hexpand true)
-            (label :text "${RAM}%" :class "stat-val"))
-          (box :class "bar-bg" :style "min-width: 100px"
-            (box :class "bar-fill bar-ram" :style "min-width: {RAM}px"))))
-      (box :class "stat-row"
-        (label :text "" :class "stat-icon")
-        (box :orientation "v" :spacing 3 :hexpand true
-          (box :orientation "h" :spacing 0
-            (label :text "DSK" :class "stat-label")
-            (box :hexpand true)
-            (label :text "${DISK}%" :class "stat-val"))
-          (box :class "bar-bg" :style "min-width: 100px"
-            (box :class "bar-fill bar-dsk" :style "min-width: {DISK}px"))))
-      (box :class "stat-row"
-        (label :text "" :class "stat-icon")
-        (box :orientation "v" :spacing 3 :hexpand true
-          (box :orientation "h" :spacing 0
-            (label :text "GPU" :class "stat-label")
-            (box :hexpand true)
-            (label :text "${GPU}%" :class "stat-val"))
-          (box :class "bar-bg" :style "min-width: 100px"
-            (box :class "bar-fill bar-gpu" :style "min-width: {GPU}px"))))
-      (box :class "stat-row"
-        (label :text "" :class "stat-icon")
-        (box :orientation "v" :spacing 3 :hexpand true
-          (box :orientation "h" :spacing 0
-            (label :text "TEMP" :class "stat-label")
-            (box :hexpand true)
-            (label :text "${TEMP}°C" :class "stat-val"))
-          (box :class "bar-bg" :style "min-width: 100px"
-            (box :class "bar-fill bar-tmp" :style "min-width: {TEMP}px")))))
+    (box :class "main-panel" :orientation "v" :hexpand true :vexpand true
+      (box :class "main-content" :orientation "v" :spacing 0 :halign "center"
+        (box :class "section" :orientation "v" :spacing 0
+          (label :text "SYSTEM STATS" :class "section-title")
+          (box :class "stat-row"
+            (label :text "" :class "stat-icon")
+            (box :orientation "v" :spacing 3 :hexpand true
+              (box :orientation "h" :spacing 0
+                (label :text "CPU" :class "stat-label")
+                (box :hexpand true)
+                (label :text "${CPU}%" :class "stat-val"))
+              (box :class "bar-bg" :hexpand true
+                (box :class "bar-fill bar-cpu" :style "min-width: {CPU}%"))))
+          (box :class "stat-row"
+            (label :text "" :class "stat-icon")
+            (box :orientation "v" :spacing 3 :hexpand true
+              (box :orientation "h" :spacing 0
+                (label :text "RAM" :class "stat-label")
+                (box :hexpand true)
+                (label :text "${RAM}%" :class "stat-val"))
+              (box :class "bar-bg" :hexpand true
+                (box :class "bar-fill bar-ram" :style "min-width: {RAM}%"))))
+          (box :class "stat-row"
+            (label :text "" :class "stat-icon")
+            (box :orientation "v" :spacing 3 :hexpand true
+              (box :orientation "h" :spacing 0
+                (label :text "DSK" :class "stat-label")
+                (box :hexpand true)
+                (label :text "${DISK}%" :class "stat-val"))
+              (box :class "bar-bg" :hexpand true
+                (box :class "bar-fill bar-dsk" :style "min-width: {DISK}%"))))
+          (box :class "stat-row"
+            (label :text "" :class "stat-icon")
+            (box :orientation "v" :spacing 3 :hexpand true
+              (box :orientation "h" :spacing 0
+                (label :text "GPU" :class "stat-label")
+                (box :hexpand true)
+                (label :text "${GPU}%" :class "stat-val"))
+              (box :class "bar-bg" :hexpand true
+                (box :class "bar-fill bar-gpu" :style "min-width: {GPU}%"))))
+          (box :class "stat-row"
+            (label :text "" :class "stat-icon")
+            (box :orientation "v" :spacing 3 :hexpand true
+              (box :orientation "h" :spacing 0
+                (label :text "TEMP" :class "stat-label")
+                (box :hexpand true)
+                (label :text "${TEMP}°C" :class "stat-val"))
+              (box :class "bar-bg" :hexpand true
+                (box :class "bar-fill bar-tmp" :style "min-width: {TEMP}%")))))
 
-    (box :class "divider")
+        (box :class "divider")
 
-    (box :class "section" :orientation "v" :spacing 8
-      (label :text " MOUSE ACCELERATION" :class "section-title")
-      (box :orientation "h" :spacing 6 :halign "center"
-        (button :class "accel-btn" :onclick "scripts/mouse_accel.sh -0.1; eww update MOUSE_ACCEL=$(scripts/mouse_accel.sh get)"
-          (label :text "" :class "accel-icon"))
-        (scale :value MOUSE_ACCEL :min 0.1 :max 2.0 :step 0.1
-          :onchange "scripts/mouse_accel.sh set {}; eww update MOUSE_ACCEL={}"
-          :class "accel-slider")
-        (button :class "accel-btn" :onclick "scripts/mouse_accel.sh +0.1; eww update MOUSE_ACCEL=$(scripts/mouse_accel.sh get)"
-          (label :text "" :class "accel-icon")))
-      (label :text "${MOUSE_ACCEL}x" :class "accel-val"))
+        (box :class "section" :orientation "v" :spacing 8
+          (label :text " MOUSE ACCELERATION" :class "section-title")
+          (box :class "accel-row" :orientation "h" :spacing 8 :halign "center"
+            (button :class "accel-btn" :onclick "scripts/mouse_accel.sh -0.1; eww update MOUSE_ACCEL=$(scripts/mouse_accel.sh get)"
+              (label :text "" :class "accel-icon"))
+            (scale :value MOUSE_ACCEL :min 0.1 :max 2.0 :step 0.1
+              :onchange "scripts/mouse_accel.sh set {}; eww update MOUSE_ACCEL={}"
+              :class "accel-slider" :hexpand true)
+            (button :class "accel-btn" :onclick "scripts/mouse_accel.sh +0.1; eww update MOUSE_ACCEL=$(scripts/mouse_accel.sh get)"
+              (label :text "" :class "accel-icon")))
+          (label :text "${MOUSE_ACCEL}x" :class "accel-val"))
 
-    (box :class "divider")
+        (box :class "divider")
 
-    (box :class "section" :orientation "v" :spacing 8
-      (label :text "ACTIONS" :class "section-title")
-      (box :orientation "h" :spacing 8 :space-evenly true
-        (button :class "action-btn" :onclick "kitty"
-          (box :orientation "v" :spacing 4 :halign "center"
-            (label :text "" :class "action-icon")
-            (label :text "Terminal" :class "action-label")))
-        (button :class "action-btn" :onclick "thunar"
-          (box :orientation "v" :spacing 4 :halign "center"
-            (label :text "" :class "action-icon")
-            (label :text "Files" :class "action-label")))
-        (button :class "action-btn danger" :onclick "rofi -show power-menu"
-          (box :orientation "v" :spacing 4 :halign "center"
-            (label :text "" :class "action-icon")
-            (label :text "Power" :class "action-label")))))))
+        (box :class "section" :orientation "v" :spacing 8
+          (label :text "ACTIONS" :class "section-title")
+          (box :orientation "h" :spacing 12 :space-evenly true
+            (button :class "action-btn" :onclick "kitty"
+              (box :orientation "v" :spacing 4 :halign "center"
+                (label :text "" :class "action-icon")
+                (label :text "Terminal" :class "action-label")))
+            (button :class "action-btn" :onclick "thunar"
+              (box :orientation "v" :spacing 4 :halign "center"
+                (label :text "" :class "action-icon")
+                (label :text "Files" :class "action-label")))
+            (button :class "action-btn danger" :onclick "rofi -show power-menu"
+              (box :orientation "v" :spacing 4 :halign "center"
+                (label :text "" :class "action-icon")
+                (label :text "Power" :class "action-label")))))))))
