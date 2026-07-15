@@ -1,2 +1,2 @@
 #!/bin/bash
-df / | awk 'NR==2 {gsub(/%/,""); print $5}'
+echo $(df --output=pcent / | tail -1 | tr -d ' %')

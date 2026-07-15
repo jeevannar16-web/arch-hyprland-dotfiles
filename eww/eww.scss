@@ -1,154 +1,89 @@
 * { all: unset; font-family: "JetBrainsMono Nerd Font", "Material Icons", sans-serif; }
 
-// ─── Tokyo Night ─────────────────────────────
 $bg:       #1a1b26;
-$surface:  rgba(26,27,38,0.85);
-$border:   #24273a;
+$sf:       rgba(26,27,38,0.85);
+$bd:       #24273a;
 $fg:       #c0caf5;
-$muted:    #565f89;
-
+$mu:       #565f89;
 $cpu:      #f7768e;
 $ram:      #7aa2f7;
-$disk:     #bb9af7;
-$gpu:      #78a8ff;
-$temp:     #ff9e64;
+$dk:       #bb9af7;
+$gp:       #78a8ff;
+$tp:       #ff9e64;
 
-$radius:   10px;
-$ease:     0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+@keyframes fi { from { opacity: 0; } to { opacity: 1; } }
 
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.db { background-color: $bg; border-radius: 0; animation: fi 0.25s ease; }
+.dy { padding: 10px 16px 16px; }
 
-// ─── Shell ───────────────────────────────────
-.dash {
-  background-color: $bg;
-  border-radius: 0;
-  animation: fadeIn 0.25s ease;
-}
-.body { padding: 10px 16px 16px; }
-
-// ─── Section Title ───────────────────────────
-.sec-ttl {
-  font-size: 9px;
-  font-weight: 700;
-  color: $muted;
-  padding: 0 2px 4px;
-}
+.sttl { font-size: 9px; font-weight: 700; color: $mu; padding: 0 2px 4px; }
 
 // ─── Top Bar ─────────────────────────────────
-.tb {
-  padding: 0 18px;
-  min-height: 48px;
-  background-color: $surface;
-  border-bottom: 1px solid rgba(36,39,58,0.5);
-}
-.tb-left   { min-width: 200px; }
-.tb-center { min-width: 280px; }
-.tb-right  { min-width: 300px; }
+.tb { padding: 0 18px; min-height: 48px; background-color: $sf; border-bottom: 1px solid rgba(36,39,58,0.5); }
+.tb-l { min-width: 200px; }
+.tb-c { min-width: 280px; }
+.tb-r { min-width: 300px; }
 
-.tb-ico  { font-size: 13px; color: $ram; min-width: 22px; }
-.tb-num  { font-size: 14px; font-weight: 700; color: $fg; }
-.tb-sep  { font-size: 14px; font-weight: 700; color: $ram; }
-.tb-mer  { font-size: 10px; color: $muted; font-weight: 600; margin-left: 4px; }
-.tb-txt  { font-size: 12px; color: $muted; }
+.ti  { font-size: 13px; color: $ram; min-width: 22px; }
+.tn  { font-size: 14px; font-weight: 700; color: $fg; }
+.ts  { font-size: 14px; font-weight: 700; color: $ram; }
+.tm  { font-size: 10px; color: $mu; font-weight: 600; margin-left: 4px; }
+.tt  { font-size: 12px; color: $mu; }
 
-.tb-btn {
-  transition: 0.15s ease;
-  border-radius: 8px;
-  padding: 4px 8px;
-  min-height: 28px;
-}
-.tb-btn:hover { background-color: rgba(122,162,247,0.08); }
+.tbn { transition: 0.15s ease; border-radius: 8px; padding: 4px 8px; min-height: 28px; }
+.tbn:hover { background-color: rgba(122,162,247,0.08); }
 
 // ─── Left Panel ──────────────────────────────
-.left { min-width: 300px; }
+.lp { min-width: 300px; }
 
-.st-btn {
-  border-radius: 8px;
-  transition: 0.15s ease;
-  padding: 6px 8px;
-}
-.st-btn:hover { background-color: rgba(255,255,255,0.02); }
+.sn { border-radius: 8px; transition: 0.15s ease; padding: 6px 8px; }
+.sn:hover { background-color: rgba(255,255,255,0.02); }
 
-.st-ico  { font-size: 14px; min-width: 24px; }
-.st-lbl  { font-size: 11px; font-weight: 600; color: $muted; min-width: 36px; }
-.st-val  { font-size: 12px; font-weight: 700; color: $fg; }
+.si  { font-size: 14px; min-width: 24px; }
+.sl  { font-size: 11px; font-weight: 600; color: $mu; min-width: 36px; }
+.sv  { font-size: 12px; font-weight: 700; color: $fg; }
+.su  { font-size: 10px; font-weight: 600; color: $mu; }
 
-// ─── Progress Bars ───────────────────────────
-.pb {
-  min-height: 8px;
-  background-color: rgba(36,39,58,0.6);
-  border-radius: 4px;
-}
-.pf {
-  min-height: 8px;
-  border-radius: 4px;
-  transition: $ease;
-}
+.pb { min-height: 8px; background-color: rgba(36,39,58,0.6); border-radius: 4px; }
+.pf { min-height: 8px; border-radius: 4px; transition: 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .cp { background: linear-gradient(90deg, #f7768e, #ff9e64); }
-.rm { background: linear-gradient(90deg, #7aa2f7, #89b4fa); }
-.dk { background: linear-gradient(90deg, #bb9af7, #cba6f7); }
-.gp { background: linear-gradient(90deg, #78a8ff, #89b4fa); }
+.rm { background: linear-gradient(90deg, #7aa2f7, #a4b8f8); }
+.dk { background: linear-gradient(90deg, #bb9af7, #d0bcf7); }
+.gp { background: linear-gradient(90deg, #78a8ff, #a4c0f8); }
 .tp { background: linear-gradient(90deg, #ff9e64, #f7768e); }
 
-// ─── Cards ───────────────────────────────────
-.mid { min-width: 400px; }
+// ─── Center Cards ────────────────────────────
+.mp { min-width: 400px; }
 
-.cd {
-  background-color: $surface;
-  border: 1px solid rgba(36,39,58,0.3);
-  border-radius: $radius;
-  padding: 12px 14px;
-  min-height: 230px;
-  transition: 0.2s ease;
-}
+.cd { background-color: $sf; border: 1px solid rgba(36,39,58,0.3); border-radius: 10px; padding: 12px 14px; min-height: 230px; transition: 0.2s ease; }
 .cd:hover { border-color: rgba(122,162,247,0.12); }
-.cd-ttl { font-size: 11px; font-weight: 700; color: $muted; }
+.cd-ttl { margin-bottom: 6px; }
+.cd-ic { font-size: 11px; color: $mu; margin-right: 4px; }
+.cd-tx { font-size: 11px; font-weight: 700; color: $mu; }
 
 // ─── CPU Ring ────────────────────────────────
-.ring-wp { min-height: 150px; }
-.ring {
-  min-width: 120px;
-  min-height: 120px;
-  border-radius: 50%;
-  border: 5px solid $cpu;
-  transition: $ease;
-}
-.ring-v { font-size: 28px; font-weight: 800; color: $fg; }
-.ring-u { font-size: 10px; font-weight: 700; color: $cpu; }
+.rw { min-height: 150px; }
+.rg { min-width: 120px; min-height: 120px; border-radius: 50%; border: 5px solid $cpu; transition: 0.3s ease; }
+.rv { font-size: 28px; font-weight: 800; color: $fg; }
+.ru { font-size: 10px; font-weight: 700; color: $cpu; }
 
 // ─── RAM Bars ────────────────────────────────
-.ram-bx { min-height: 160px; }
-.vb {
-  min-width: 20px;
-  min-height: 100px;
-  background-color: rgba(36,39,58,0.5);
-  border-radius: 3px;
-}
-.vf {
-  min-width: 20px;
-  border-radius: 3px;
-  transition: $ease;
-}
-.r1 { background: linear-gradient(to top, #7aa2f7, #89b4fa); }
+.rb { min-height: 160px; }
+.vb { min-width: 20px; min-height: 100px; background-color: rgba(36,39,58,0.5); border-radius: 3px; }
+.vf { min-width: 20px; border-radius: 3px; transition: 0.3s ease; }
+.r1 { background: linear-gradient(to top, #7aa2f7, #a4b8f8); }
 .r2 { background: linear-gradient(to top, #6a96f0, #7aa2f7); }
 .r3 { background: linear-gradient(to top, #5a8ae0, #6a96f0); }
 .r4 { background: linear-gradient(to top, #4a7ad0, #5a8ae0); }
 .r5 { background: linear-gradient(to top, #3a6ac0, #4a7ad0); }
-.ram-pct { font-size: 12px; font-weight: 800; color: $ram; }
+.rbl { margin-left: 6px; }
+.rbl-v { font-size: 14px; font-weight: 800; color: $ram; }
+.rbl-u { font-size: 10px; font-weight: 600; color: $mu; }
 
 // ─── GPU Graph ───────────────────────────────
-.gpu-bx { min-height: 160px; }
-.gb {
-  min-width: 14px;
-  min-height: 100px;
-  background-color: rgba(36,39,58,0.5);
-  border-radius: 2px;
-}
-.gf {
-  min-width: 14px;
-  border-radius: 2px;
-  transition: 0.15s ease;
-}
+.gbx { min-height: 160px; }
+.gb { min-width: 14px; min-height: 100px; background-color: rgba(36,39,58,0.5); border-radius: 2px; }
+.gf { min-width: 14px; border-radius: 2px; transition: 0.15s ease; }
 .g01 { background: rgba(120,168,255,0.20); }
 .g02 { background: rgba(120,168,255,0.22); }
 .g03 { background: rgba(120,168,255,0.26); }
@@ -161,86 +96,42 @@ $ease:     0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 .g10 { background: rgba(120,168,255,0.78); }
 .g11 { background: rgba(120,168,255,0.88); }
 .g12 { background: #78a8ff; }
-.gpu-pct { font-size: 12px; font-weight: 800; color: $gpu; }
+.gbl { margin-left: 4px; }
+.gbl-v { font-size: 14px; font-weight: 800; color: $gp; }
+.gbl-u { font-size: 10px; font-weight: 600; color: $mu; }
 
 // ─── Temp Gauge ──────────────────────────────
-.tg-wp { min-height: 160px; }
-.tg-tr {
-  min-width: 22px;
-  min-height: 100px;
-  background-color: rgba(36,39,58,0.5);
-  border-radius: 11px;
-}
-.tg-fl {
-  min-width: 22px;
-  border-radius: 11px;
-  background: $temp;
-  transition: $ease;
-}
-.tg-v { font-size: 12px; font-weight: 800; color: $temp; }
+.tw { min-height: 160px; }
+.tt { min-width: 22px; min-height: 100px; background-color: rgba(36,39,58,0.5); border-radius: 11px; }
+.tf { min-width: 22px; border-radius: 11px; background: $tp; transition: 0.3s ease; }
+.tvl { margin-top: 8px; }
+.tvl-v { font-size: 14px; font-weight: 800; color: $tp; }
+.tvl-u { font-size: 10px; font-weight: 600; color: $mu; }
 
 // ─── Right Panel ─────────────────────────────
-.right { min-width: 300px; }
+.rp { min-width: 300px; }
 
-.rp-cd {
-  background-color: $surface;
-  border: 1px solid rgba(36,39,58,0.3);
-  border-radius: $radius;
-  padding: 14px;
-}
-.rp-hd { margin-bottom: 10px; }
-.rp-ico { font-size: 14px; color: $ram; }
-.rp-lbl { font-size: 12px; font-weight: 700; color: $muted; }
+.rc { background-color: $sf; border: 1px solid rgba(36,39,58,0.3); border-radius: 10px; padding: 14px; }
+.rh { margin-bottom: 10px; }
+.ri { font-size: 14px; color: $ram; }
+.rl { font-size: 12px; font-weight: 700; color: $mu; }
 
-.rp-sb {
-  min-width: 28px;
-  min-height: 26px;
-  border-radius: 7px;
-  background-color: rgba(36,39,58,0.5);
-  transition: 0.15s ease;
-}
-.rp-sb:hover { background-color: rgba(122,162,247,0.12); }
-.rp-si { font-size: 13px; color: $fg; font-weight: 700; }
+.rsb { min-width: 28px; min-height: 26px; border-radius: 7px; background-color: rgba(36,39,58,0.5); transition: 0.15s ease; }
+.rsb:hover { background-color: rgba(122,162,247,0.12); }
+.rsi { font-size: 13px; color: $fg; font-weight: 700; }
 
-.rp-sc trough {
-  min-height: 6px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, #3b4261, $ram);
-}
-.rp-sc highlight {
-  min-height: 6px;
-  border-radius: 3px;
-  background: $ram;
-}
-.rp-sc slider {
-  min-height: 16px;
-  min-width: 16px;
-  border-radius: 8px;
-  background-color: $ram;
-  transition: 0.15s ease;
-}
-.rp-sc slider:hover { background-color: #89b4fa; }
+.rsc trough { min-height: 6px; border-radius: 3px; background: linear-gradient(90deg, #3b4261, $ram); }
+.rsc highlight { min-height: 6px; border-radius: 3px; background: $ram; }
+.rsc slider { min-height: 16px; min-width: 16px; border-radius: 8px; background-color: $ram; transition: 0.15s ease; }
+.rsc slider:hover { background-color: #89b4fa; }
 
-.rp-vt {
-  font-size: 14px;
-  font-weight: 800;
-  color: $ram;
-  margin-top: 6px;
-}
+.rvt { margin-top: 6px; }
+.rvt-v { font-size: 14px; font-weight: 800; color: $ram; }
+.rvt-u { font-size: 10px; font-weight: 600; color: $mu; }
 
 // ─── Action Buttons ──────────────────────────
-.ac-bx { margin-top: 4px; }
-
-.ac-btn {
-  min-height: 54px;
-  border-radius: 8px;
-  background-color: $surface;
-  border: 1px solid rgba(36,39,58,0.3);
-  transition: 0.15s ease;
-}
-.ac-btn:hover {
-  background-color: rgba(26,27,38,0.9);
-  border-color: rgba(122,162,247,0.15);
-}
-.ac-ico { font-size: 17px; color: $ram; }
-.ac-lbl { font-size: 9px; font-weight: 600; color: $muted; }
+.abx { margin-top: 4px; }
+.abn { min-height: 54px; border-radius: 8px; background-color: $sf; border: 1px solid rgba(36,39,58,0.3); transition: 0.15s ease; }
+.abn:hover { background-color: rgba(26,27,38,0.9); border-color: rgba(122,162,247,0.15); }
+.ai { font-size: 17px; color: $ram; }
+.al { font-size: 9px; font-weight: 600; color: $mu; }

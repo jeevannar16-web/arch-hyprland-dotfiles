@@ -1,10 +1,9 @@
 #!/bin/bash
 GPU=0
 if command -v nvidia-smi &>/dev/null; then
-  GPU=$(nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits 2>/dev/null | head -1)
+  GPU=$(nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader | awk '{print $1}' | cut -d'%' -f1)
 fi
 GPU="${GPU:-0}"
-
 HISTFILE="/tmp/eww_gpu_hist"
 if [ -f "$HISTFILE" ]; then
   mapfile -t lines < "$HISTFILE"
