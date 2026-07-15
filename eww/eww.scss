@@ -1,61 +1,60 @@
-* { all: unset; font-family: "Segoe UI", "JetBrainsMono Nerd Font", "Material Icons", sans-serif; }
+* { all: unset; font-family: "JetBrainsMono Nerd Font", "Segoe UI", "Material Icons", sans-serif; }
 
-// ─── Electric Blue Theme ─────────────────────
-$bg:        #12121a;
-$surface:   rgba(26, 26, 46, 0.72);
-$surface2:  rgba(42, 42, 72, 0.35);
-$border:    rgba(0, 212, 255, 0.07);
-$blue:      #00d4ff;
-$blue2:     #00b8e6;
-$blue3:     #0099cc;
-$glow:      rgba(0, 212, 255, 0.25);
-$fg:        #e8eaf0;
-$dim:       #6a6a8a;
-$muted:     #8888aa;
-$green:     #00e676;
-$yellow:    #ffd740;
-$red:       #ff1744;
-$radius:    12px;
-$transition: 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+// ─── Theme ───────────────────────────────────
+$bg:       #0f0f1a;
+$surface:  rgba(20, 20, 35, 0.85);
+$surface2: rgba(30, 30, 50, 0.5);
+$border:   rgba(255, 255, 255, 0.04);
+$fg:       #e0e0e0;
+$dim:      #6a6a7a;
+$muted:    #8888aa;
+$blue:     #00d4ff;
+$green:    #33cc33;
+$red:      #ff6b6b;
+$orange:   #f7931e;
+$radius:   14px;
+$ease:     0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 
 @keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
-@keyframes slideIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
 
-// ─── Dashboard Shell ─────────────────────────
+
+// ─── Shell ───────────────────────────────────
 .dash {
   background-color: $bg;
-  border-radius: 16px;
-  border: 1px solid rgba(0, 212, 255, 0.06);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 212, 255, 0.03);
-  animation: fadeIn 0.35s ease;
+  border-radius: 0;
+  animation: fadeIn 0.3s ease;
 }
 
 .dash-body {
-  padding: 8px 12px;
+  padding: 10px 14px 14px;
 }
 
-.dash-footer {
-  padding: 6px 12px 10px;
+.section-title {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  
+  color: $muted;
+  padding: 0 2px 4px;
 }
 
 // ─── Top Bar ─────────────────────────────────
 .top-bar {
-  padding: 0 14px;
-  min-height: 44px;
-  border-bottom: 1px solid rgba(0, 212, 255, 0.06);
-  background-color: rgba(26, 26, 46, 0.45);
-  border-radius: 16px 16px 0 0;
+  padding: 0 18px;
+  min-height: 48px;
+  background-color: $surface;
+  border-bottom: 1px solid rgba(36, 39, 58, 0.6);
 }
 
-.tb-left   { min-width: 120px; }
-.tb-center { min-width: 160px; }
-.tb-right  { min-width: 200px; }
+.tb-left   { min-width: 200px; }
+.tb-center { min-width: 280px; }
+.tb-right  { min-width: 300px; }
 
-.tb-icon { font-size: 12px; color: $blue; min-width: 20px; }
-.tb-num  { font-size: 13px; font-weight: 700; color: $fg; letter-spacing: 0.5px; }
-.tb-sep  { font-size: 13px; font-weight: 700; color: $blue; }
-.tb-mer  { font-size: 9px; color: $muted; font-weight: 600; text-transform: uppercase; }
-.tb-muted { font-size: 11px; color: $muted; }
+.tb-icon  { font-size: 13px; color: $blue; min-width: 22px; }
+.tb-num   { font-size: 14px; font-weight: 700; color: $fg; letter-spacing: 0.5px; }
+.tb-sep   { font-size: 14px; font-weight: 700; color: $blue; }
+.tb-mer   { font-size: 10px; color: $muted; font-weight: 600;  margin-left: 4px; }
+.tb-muted { font-size: 12px; color: $muted; }
 
 .tb-btn {
   transition: 0.15s ease;
@@ -63,241 +62,241 @@ $transition: 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
   padding: 4px 8px;
   min-height: 28px;
 }
-.tb-btn:hover {
-  background-color: rgba(0, 212, 255, 0.08);
+.tb-btn:hover { background-color: rgba(0, 212, 255, 0.08); }
+.tb-settings { min-width: 32px; padding: 4px; }
+
+// ─── Left Panel — Stat Rows ──────────────────
+.left-panel {
+  min-width: 300px;
 }
 
-// ─── Grid Widget Cards ───────────────────────
-.gw-card {
+.sr-btn {
+  border-radius: 10px;
+  transition: 0.15s ease;
+  padding: 6px 8px;
+}
+.sr-btn:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.sr-icon { font-size: 15px; min-width: 24px; }
+.sr-label { font-size: 11px; font-weight: 600; color: $muted; min-width: 40px; }
+.sr-val   { font-size: 12px; font-weight: 700; color: $fg; min-width: 30px; }
+.sr-unit  { font-size: 10px; color: $dim; }
+
+.bar-h {
+  min-height: 8px;
+  background-color: rgba(30,30,50,0.45);
+  border-radius: 4px;
+}
+.bar-h-fill {
+  min-height: 8px;
+  border-radius: 4px;
+  transition: $ease;
+}
+.fill-cpu  { background: $blue; }
+.fill-ram  { background: #0099cc; }
+.fill-disk { background: $green; }
+.fill-gpu  { background: $red; }
+.fill-temp { background: $orange; }
+
+// ─── Center Panel — Cards ────────────────────
+.cp-card {
   background-color: $surface;
   border-radius: $radius;
   border: 1px solid $border;
-  padding: 10px;
+  padding: 14px 16px;
   transition: 0.2s ease;
+  min-height: 240px;
 }
-.gw-card:hover {
-  border-color: rgba(0, 212, 255, 0.15);
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.05);
+.cp-card:hover { border-color: rgba(0, 212, 255, 0.08); }
+
+.cp-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: $muted;
+  letter-spacing: 0.4px;
 }
 
-.gw-icon  { font-size: 13px; color: $blue; min-width: 20px; }
-.gw-label { font-size: 10px; font-weight: 700; color: $muted; text-transform: uppercase; letter-spacing: 0.8px; }
-.gw-val   { font-size: 12px; font-weight: 700; color: $fg; }
-
-// ─── CPU — Circular Ring Gauge ───────────────
-.gw-cpu {
-  min-width: 160px;
-  min-height: 100px;
-  padding: 12px;
+.cp-val {
+  font-size: 13px;
+  font-weight: 800;
+  color: $fg;
 }
-.gw-cpu-ring {
-  min-width: 82px;
-  min-height: 82px;
+
+// ─── CPU Ring ────────────────────────────────
+.cp-ring-wrap {
+  min-height: 150px;
+}
+
+.cp-ring {
+  min-width: 130px;
+  min-height: 130px;
   border-radius: 50%;
-  border: 5px solid $blue;
-  transition: $transition;
-  animation: fadeIn 0.4s ease;
+  border: 6px solid $blue;
+  transition: $ease;
 }
-.gw-cpu-val {
-  font-size: 24px;
+
+.cp-ring-val {
+  font-size: 32px;
   font-weight: 800;
   color: $fg;
   letter-spacing: -0.5px;
 }
-.gw-cpu-lbl {
-  font-size: 8px;
+
+.cp-ring-unit {
+  font-size: 10px;
   font-weight: 700;
   color: $blue;
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
 }
 
-// ─── RAM — Vertical Bars ─────────────────────
-.gw-ram {
-  min-width: 180px;
+// ─── RAM Bars ────────────────────────────────
+.cp-ram-box {
+  min-height: 150px;
+}
+
+.bar-v {
+  min-width: 26px;
+  min-height: 120px;
+  background-color: rgba(30,30,50,0.45);
+  border-radius: 4px;
+}
+.bar-v-fill {
+  min-width: 26px;
+  border-radius: 4px;
+  transition: $ease;
+}
+.fill-rb1 { background: #00d4ff; }
+.fill-rb2 { background: #00c8f0; }
+.fill-rb3 { background: #00bce0; }
+.fill-rb4 { background: #0099cc; }
+.fill-rb5 { background: #0077b3; }
+
+.fill-g1  { background: rgba(255,107,107,0.30); }
+.fill-g2  { background: rgba(255,107,107,0.30); }
+.fill-g3  { background: rgba(255,107,107,0.35); }
+.fill-g4  { background: rgba(255,107,107,0.40); }
+.fill-g5  { background: rgba(255,107,107,0.45); }
+.fill-g6  { background: rgba(255,107,107,0.50); }
+.fill-g7  { background: rgba(255,107,107,0.55); }
+.fill-g8  { background: rgba(255,107,107,0.60); }
+.fill-g9  { background: rgba(255,107,107,0.70); }
+.fill-g10 { background: rgba(255,107,107,0.80); }
+.fill-g11 { background: rgba(255,107,107,0.90); }
+.fill-g12 { background: #ff6b6b; }
+
+// ─── GPU Line Graph ──────────────────────────
+.cp-gpu-box {
+  min-height: 150px;
+}
+
+.cp-gpu-box .bar-v {
+  min-width: 18px;
   min-height: 100px;
-  padding: 10px 12px;
-  orientation: vertical;
-  spacing: 6;
-}
-.gw-ram-bars {
-  min-height: 52px;
-}
-.gw-bar-v {
-  min-width: 10px;
-  max-width: 10px;
-  border-radius: 3px;
-  transition: $transition;
-}
-.gw-bar-v:hover {
-  box-shadow: 0 0 8px rgba(0, 212, 255, 0.3);
-}
-
-// ─── DISK — Horizontal Bar ───────────────────
-.gw-disk {
-  min-height: 56px;
-  orientation: vertical;
-  spacing: 6;
-}
-.gw-bar-h {
-  min-height: 8px;
-  background-color: $surface2;
-  border-radius: 4px;
-}
-.gw-bar-h-fill {
-  min-height: 8px;
-  border-radius: 4px;
-  transition: $transition;
-}
-.gw-bar-h-fill:hover {
-  box-shadow: 0 0 10px rgba(0, 212, 255, 0.25);
-}
-
-// ─── GPU — 8-Bar Line Graph ──────────────────
-.gw-gpu {
-  min-height: 56px;
-  orientation: vertical;
-  spacing: 4;
-}
-.gw-gpu-bars {
-  min-height: 32px;
-  valign: end;
-}
-.gw-gpu .gw-bar-v {
-  min-width: 8px;
-  max-width: 8px;
   border-radius: 2px;
 }
 
-// ─── TEMP ────────────────────────────────────
-.gw-temp {
-  min-height: 56px;
-  orientation: vertical;
-  spacing: 6;
+// ─── Temp Gauge ──────────────────────────────
+.cp-temp-wrap {
+  min-height: 150px;
 }
 
-// ─── Mouse Speed ─────────────────────────────
-.gw-mouse {
-  min-height: 56px;
-  orientation: vertical;
-  spacing: 6;
-}
-.gw-mouse-row { spacing: 6; }
-.gw-mouse-slider { spacing: 4; }
-
-.ms-btn {
+.cp-temp-track {
   min-width: 24px;
-  min-height: 22px;
-  border-radius: 6px;
+  min-height: 120px;
+  background-color: rgba(30,30,50,0.45);
+  border-radius: 12px;
+}
+.cp-temp-fill {
+  min-width: 24px;
+  min-height: 0px;
+  border-radius: 12px;
+  background: $orange;
+  transition: $ease;
+}
+
+// ─── Right Panel ─────────────────────────────
+.right-panel {
+  min-width: 300px;
+}
+
+.rp-section {
+  background-color: $surface;
+  border-radius: $radius;
+  border: 1px solid $border;
+  padding: 14px;
+}
+.rp-icon  { font-size: 15px; color: $blue; }
+.rp-label { font-size: 12px; font-weight: 700; color: $muted; }
+
+
+.rp-btn {
+  min-width: 28px;
+  min-height: 26px;
+  border-radius: 7px;
   background-color: $surface2;
   transition: 0.15s ease;
 }
-.ms-btn:hover {
+.rp-btn:hover {
   background-color: rgba(0, 212, 255, 0.12);
+  box-shadow: 0 0 8px rgba(0, 212, 255, 0.08);
 }
-.ms-btn-icon { font-size: 9px; color: $fg; }
+.rp-btn-icon { font-size: 10px; color: $fg; }
 
-.ms-scale trough {
-  min-height: 6px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, $blue3, $blue);
-}
-.ms-scale highlight {
+.rp-scale trough {
   min-height: 6px;
   border-radius: 3px;
   background: linear-gradient(90deg, #0077b3, $blue);
 }
-.ms-scale slider {
-  min-height: 16px;
-  min-width: 16px;
-  border-radius: 8px;
+.rp-scale highlight {
+  min-height: 6px;
+  border-radius: 3px;
+  background: $blue;
+}
+.rp-scale slider {
+  min-height: 18px;
+  min-width: 18px;
+  border-radius: 9px;
   background-color: $blue;
-  box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 8px rgba(0, 212, 255, 0.3);
   transition: 0.15s ease;
 }
-.ms-scale slider:hover {
+.rp-scale slider:hover {
   background-color: lighten($blue, 8%);
-  box-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
+  box-shadow: 0 0 16px rgba(0, 212, 255, 0.5);
+}
+
+.rp-val-text {
+  font-size: 14px;
+  font-weight: 800;
+  color: $blue;
 }
 
 // ─── Action Buttons ──────────────────────────
-.gw-actions { spacing: 6; }
-
 .act-btn {
-  min-height: 36px;
-  min-width: 72px;
+  min-height: 56px;
   border-radius: 10px;
   background-color: $surface;
   border: 1px solid $border;
   transition: 0.15s ease;
 }
 .act-btn:hover {
-  background-color: rgba(42, 42, 72, 0.6);
-  border-color: rgba(0, 212, 255, 0.15);
-  box-shadow: 0 0 16px rgba(0, 212, 255, 0.06);
+  background-color: rgba(30, 30, 55, 0.8);
+  border-color: rgba(0, 212, 255, 0.12);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.04);
 }
 .act-btn:active {
-  background-color: rgba(0, 212, 255, 0.08);
+  background-color: rgba(0, 212, 255, 0.06);
 }
-.act-icon { font-size: 15px; color: $blue; }
-.act-lbl  { font-size: 8px; font-weight: 600; color: $muted; text-transform: uppercase; letter-spacing: 0.6px; }
 
-// ─── Stat Popup ──────────────────────────────
-.popup-glass {
-  background-color: rgba(18, 18, 26, 0.94);
-  border-radius: 14px;
-  border: 1px solid rgba(0, 212, 255, 0.08);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-  animation: fadeIn 0.2s ease;
+.act-icon {
+  font-size: 18px;
+  color: $blue;
 }
-.popup-header  { padding: 12px 16px 4px; }
-.popup-icon    { font-size: 18px; color: $blue; }
-.popup-title   { font-size: 13px; font-weight: 700; color: $fg; }
-.popup-content { padding: 0 16px; }
-
-.popup-stat-row {
-  padding: 4px 0;
-  orientation: h;
-  spacing: 8;
-}
-.popup-stat-icon  { font-size: 12px; color: $muted; min-width: 18px; }
-.popup-stat-label { font-size: 11px; color: $muted; min-width: 40px; }
-.popup-stat-val   { font-size: 11px; font-weight: 700; color: $fg; }
-.popup-actions    { padding: 6px 16px 12px; orientation: h; spacing: 6; }
-
-.popup-btn {
-  min-height: 28px;
-  min-width: 56px;
-  border-radius: 7px;
-  background-color: $surface2;
-  transition: 0.15s ease;
-}
-.popup-btn:hover  { background-color: rgba(0, 212, 255, 0.12); }
-.popup-btn:active { background-color: rgba(0, 212, 255, 0.18); }
-.popup-btn-text   { font-size: 10px; font-weight: 600; color: $fg; }
-
-// ─── Legacy stat-row (for popup) ─────────────
-.stat-btn {
-  background-color: transparent;
-  border-radius: 8px;
-  padding: 2px 4px;
-  border: none;
-  transition: 0.15s ease;
-}
-.stat-btn:hover { background-color: rgba(0, 212, 255, 0.06); }
-.stat-icon  { font-size: 14px; color: $blue; min-width: 24px; }
-.stat-label { font-size: 11px; font-weight: 700; color: $muted; min-width: 42px; }
-.stat-val   { font-size: 11px; font-weight: 700; color: $fg; min-width: 36px; }
-.stat-unit  { font-size: 10px; color: $dim; }
-
-.bar-bg {
-  min-height: 8px;
-  background-color: $surface2;
-  border-radius: 4px;
-}
-.bar-fill {
-  min-height: 8px;
-  border-radius: 4px;
-  transition: $transition;
-  background: linear-gradient(90deg, $blue, $blue3);
+.act-lbl {
+  font-size: 9px;
+  font-weight: 600;
+  color: $muted;
+  
+  letter-spacing: 0.8px;
 }
