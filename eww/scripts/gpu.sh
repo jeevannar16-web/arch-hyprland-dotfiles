@@ -1,6 +1,6 @@
 #!/bin/bash
+GPU=0
 if command -v nvidia-smi &>/dev/null; then
-  nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits | head -1
-else
-  echo 0
+  GPU=$(nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits 2>/dev/null | head -1)
 fi
+echo "${GPU:-0}"

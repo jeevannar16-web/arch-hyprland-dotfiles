@@ -1,22 +1,18 @@
 #!/bin/bash
-CFG="$HOME/.config/eww"
-ACCEL_FILE="$CFG/scripts/.mouse_accel"
-
-get() {
-  cat "$ACCEL_FILE" 2>/dev/null || echo "1.0"
+STEMP="$HOME/.config/eww/scripts/.mouse_accel"
+get(){ cat "$STEMP" 2>/dev/null || echo "1.0"; }
+to_lin(){ echo "scale=2; ($1-1)/1" | bc -l; }
+set(){
+  v=$(printf "%.2f" "$1")
+  echo "$v" > "$STEMP"
+  eww update MOUSE_ACCEL="$v"
+  D=$(xinput list --id-only "Virtual core pointer" 2>/dev/null)
+  [ -z "$D" ] && D=$(xinput list | grep -i "mouse" | head -1 | sed 's/.*id=\([0-9]*\).*/\1/')
+  [ -n "$D" ] && xinput set-prop "$D" "libinput Accel Speed" "$(to_lin "$v")" 2>/dev/null
 }
-
-set() {
-  val=$(printf "%.2f" "$1")
-  echo "$val" > "$ACCEL_FILE"
-  eww update MOUSE_ACCEL="$val"
-  mouseid=$(xinput list --id-only "pointer" 2>/dev/null || xinput list | grep -i "mouse\|touchpad" | head -1 | sed 's/.*id=\([0-9]*\).*/\1/')
-  [ -n "$mouseid" ] && xinput set-prop "$mouseid" "libinput Accel Speed" "$(echo "scale=2; ($val-1)/1" | bc -l)" 2>/dev/null
-}
-
 case "${1:-get}" in
   get) get ;;
-  +*) current=$(get); val=$(echo "$current ${1}" | bc -l); val=$(echo "if ($val > 2.0) 2.0 else if ($val < 0.1) 0.1 else $val" | bc -l); set "$val" ;;
-  -*) current=$(get); val=$(echo "$current ${1}" | bc -l); val=$(echo "if ($val > 2.0) 2.0 else if ($val < 0.1) 0.1 else $val" | bc -l); set "$val" ;;
+  +*) c=$(get); set "$(echo "scale=2; $c ${1}" | bc -l)" ;;
+  -*) c=$(get); set "$(echo "scale=2; $c ${1}" | bc -l)" ;;
   *)  set "$1" ;;
 esac

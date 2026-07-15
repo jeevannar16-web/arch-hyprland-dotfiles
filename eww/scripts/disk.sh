@@ -1,2 +1,2 @@
 #!/bin/bash
-df / | awk 'NR==2 {gsub(/%/, ""); print $5}'
+df / | awk 'NR==2 {gsub(/%/,""); print $5}'

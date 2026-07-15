@@ -1,4 +1,7 @@
 (defvar MOUSE_ACCEL "1.0")
+(defvar POPUP_STAT "")
+(defvar POPUP_VAL "")
+(defvar POPUP_ICON "")
 
 (defpoll CPU :interval "1s" `~/.config/eww/scripts/cpu.sh`)
 (defpoll RAM :interval "1s" `~/.config/eww/scripts/ram.sh`)
@@ -20,12 +23,71 @@
     (box :class "bar-fill" :style "min-width: {pct}%")))
 
 (defwidget stat-row [icon label val unit bar]
-  (box :class "stat-row" :orientation "h" :spacing 8
-    (label :text icon :class "stat-icon" :style "min-width: 20px")
-    (label :text label :class "stat-label" :style "min-width: 36px")
-    (bar-bg :pct bar)
-    (label :text val :class "stat-val" :style "min-width: 36px; text-align: right")
-    (label :text unit :class "stat-unit")))
+  (button :class "stat-btn" :onclick `eww update POPUP_ICON="{icon}" POPUP_STAT="{label}" POPUP_VAL="{val}{unit}" && eww open stat-popup`
+    (box :class "stat-row" :orientation "h" :spacing 8
+      (label :text icon :class "stat-icon")
+      (label :text label :class "stat-label")
+      (bar-bg :pct bar)
+      (label :text val :class "stat-val")
+      (label :text unit :class "stat-unit"))))
+
+(defwindow stat-popup
+  :stacking "fg"
+  :focusable true
+  :monitor 0
+  :geometry (geometry :x "50%" :y "360px" :width "300px" :height "auto" :anchor "top center")
+  (box :class "popup-glass" :orientation "v"
+    (box :class "popup-header" :orientation "h" :spacing 8
+      (label :text "${POPUP_ICON}" :class "popup-icon")
+      (label :text "${POPUP_STAT}" :class "popup-title"))
+    (box :visible {POPUP_STAT == "CPU"} :class "popup-content" :orientation "v" :spacing 4
+      (box :class "popup-stat-row" :orientation "h" :spacing 8
+        (label :text "" :class "popup-stat-icon")
+        (label :text "CPU Load" :class "popup-stat-label")
+        (label :text "{CPU}%" :class "popup-stat-val"))
+      (box :class "bar-bg" :hexpand true
+        (box :class "bar-fill" :style "min-width: {CPU}%; background: linear-gradient(90deg, #f7768e, #ff9e64)"))
+      (button :class "popup-btn" :halign "center" :onclick `kitty -e htop`
+        (label :text "open htop" :class "popup-btn-text")))
+    (box :visible {POPUP_STAT == "RAM"} :class "popup-content" :orientation "v" :spacing 4
+      (box :class "popup-stat-row" :orientation "h" :spacing 8
+        (label :text "" :class "popup-stat-icon")
+        (label :text "Memory" :class "popup-stat-label")
+        (label :text "{RAM}%" :class "popup-stat-val"))
+      (box :class "bar-bg" :hexpand true
+        (box :class "bar-fill" :style "min-width: {RAM}%; background: linear-gradient(90deg, #7aa2f7, #78a8ff)"))
+      (button :class "popup-btn" :halign "center" :onclick `kitty -e htop`
+        (label :text "open htop" :class "popup-btn-text")))
+    (box :visible {POPUP_STAT == "DISK"} :class "popup-content" :orientation "v" :spacing 4
+      (box :class "popup-stat-row" :orientation "h" :spacing 8
+        (label :text "" :class "popup-stat-icon")
+        (label :text "Disk Usage" :class "popup-stat-label")
+        (label :text "{DISK}%" :class "popup-stat-val"))
+      (box :class "bar-bg" :hexpand true
+        (box :class "bar-fill" :style "min-width: {DISK}%; background: linear-gradient(90deg, #bb9af7, #7aa2f7)"))
+      (button :class "popup-btn" :halign "center" :onclick `kitty -e ncdu`
+        (label :text "open ncdu" :class "popup-btn-text")))
+    (box :visible {POPUP_STAT == "GPU"} :class "popup-content" :orientation "v" :spacing 4
+      (box :class "popup-stat-row" :orientation "h" :spacing 8
+        (label :text "" :class "popup-stat-icon")
+        (label :text "GPU Load" :class "popup-stat-label")
+        (label :text "{GPU}%" :class "popup-stat-val"))
+      (box :class "bar-bg" :hexpand true
+        (box :class "bar-fill" :style "min-width: {GPU}%; background: linear-gradient(90deg, #78a8ff, #1abc9c)"))
+      (button :class "popup-btn" :halign "center" :onclick `kitty -e nvidia-smi`
+        (label :text "nvidia-smi" :class "popup-btn-text")))
+    (box :visible {POPUP_STAT == "TEMP"} :class "popup-content" :orientation "v" :spacing 4
+      (box :class "popup-stat-row" :orientation "h" :spacing 8
+        (label :text "" :class "popup-stat-icon")
+        (label :text "Temperature" :class "popup-stat-label")
+        (label :text "{TEMP}°C" :class "popup-stat-val"))
+      (box :class "bar-bg" :hexpand true
+        (box :class "bar-fill" :style "min-width: {TEMP}%; background: linear-gradient(90deg, #ff9e64, #f7768e)"))
+      (button :class "popup-btn" :halign "center" :onclick `kitty -e sensors`
+        (label :text "open sensors" :class "popup-btn-text")))
+    (box :class "popup-actions" :orientation "h" :spacing 6
+      (button :class "popup-btn" :halign "center" :onclick `eww close stat-popup && eww update POPUP_STAT="" POPUP_VAL="" POPUP_ICON=""`
+        (label :text "Close" :class "popup-btn-text")))))
 
 (defwindow main
   :stacking "fg"
@@ -33,50 +95,41 @@
   :exclusive false
   :monitor 0
   :geometry (geometry :x "0" :y "0" :width "100%" :height 600 :anchor "top left")
-
   (box :class "glass-panel" :orientation "v" :spacing 0 :hexpand true
-
-    ;; ── TOP BAR ──────────────────────────────────────────────
     (box :class "top-bar" :orientation "h" :hexpand true :spacing 0
-      ;; left — time
-      (box :class "tb-section" :orientation "h" :spacing 2
+      (box :class "tb-left" :halign "start" :hexpand true :orientation "h" :spacing 2
         (label :text "" :class "tb-icon")
         (label :text HOUR :class "tb-num")
         (label :text ":" :class "tb-sep")
         (label :text MIN :class "tb-num")
         (label :class "tb-space")
         (label :text MER :class "tb-mer"))
-      ;; center — date
-      (box :class "tb-section" :orientation "h" :spacing 2
+      (box :class "tb-center" :halign "center" :hexpand true :orientation "h" :spacing 2
         (label :text "" :class "tb-icon")
         (label :text "${DAY}," :class "tb-muted")
         (label :text DAYDATE :class "tb-muted"))
-      ;; right — bat / wifi / vol
-      (box :class "tb-section" :orientation "h" :spacing 6
-        (label :text "" :class "tb-icon" :visible {BAT != ""})
-        (label :text "${BAT}%" :class "tb-muted" :visible {BAT != ""})
-        (label :text "" :class "tb-icon")
-        (label :text WIFI :class "tb-muted")
-        (label :text "" :class "tb-icon")
-        (label :text "${VOLUME}%" :class "tb-muted")))
-
-    ;; ── MAIN CONTENT ─────────────────────────────────────────
+      (box :class "tb-right" :halign "end" :hexpand true :orientation "h" :spacing 6
+        (box :class "tb-clickable" :onclick `gnome-power-statistics 2>/dev/null || powerprofilesctl 2>/dev/null`
+          :orientation "h" :spacing 2
+          (label :text "" :class "tb-icon" :visible {BAT != ""})
+          (label :text "${BAT}%" :class "tb-muted" :visible {BAT != ""}))
+        (box :class "tb-clickable" :onclick `nm-connection-editor 2>/dev/null`
+          :orientation "h" :spacing 2
+          (label :text "" :class "tb-icon")
+          (label :text WIFI :class "tb-muted"))
+        (box :class "tb-clickable" :onclick `pavucontrol 2>/dev/null`
+          :orientation "h" :spacing 2
+          (label :text "" :class "tb-icon")
+          (label :text "${VOLUME}%" :class "tb-muted"))))
     (box :class "main-content" :orientation "v" :spacing 0 :hexpand true :vexpand true
       (box :class "content-panel" :orientation "v" :spacing 6 :vexpand true
-
-        ;; header
         (label :text "system monitor" :class "section-header")
-
-        ;; system stats
-        (stat-row :icon "" :label "CPU"   :val CPU  :unit "%"  :bar CPU)
-        (stat-row :icon ""  :label "RAM"   :val RAM  :unit "%"  :bar RAM)
-        (stat-row :icon ""  :label "DISK"  :val DISK :unit "%"  :bar DISK)
-        (stat-row :icon ""  :label "GPU"   :val GPU  :unit "%"  :bar GPU)
-        (stat-row :icon ""  :label "TEMP"  :val TEMP :unit "°C" :bar TEMP)
-
-        (box :style "margin: 2px 0")  ;; spacer
-
-        ;; mouse acceleration
+        (stat-row :icon "" :label "CPU" :val CPU :unit "%" :bar CPU)
+        (stat-row :icon "" :label "RAM" :val RAM :unit "%" :bar RAM)
+        (stat-row :icon "" :label "DISK" :val DISK :unit "%" :bar DISK)
+        (stat-row :icon "" :label "GPU" :val GPU :unit "%" :bar GPU)
+        (stat-row :icon "" :label "TEMP" :val TEMP :unit "°C" :bar TEMP)
+        (box :style "margin: 2px 0")
         (box :class "mouse-accel" :orientation "h" :spacing 8
           (label :text "" :class "sec-icon")
           (label :text "Accel" :class "sec-label")
@@ -87,13 +140,10 @@
           (button :onclick `~/.config/eww/scripts/mouse_accel.sh +0.1` :class "accel-btn"
             (label :text "" :class "accel-btn-icon"))
           (box :class "accel-val"
-            (label :text "${MOUSE_ACCEL}" :style "font-size: 10px; color: #c0caf5; font-weight: 700")))
-
-        (box :style "margin: 4px 0")  ;; spacer
-
-        ;; action buttons
-        (box :orientation "h" :spacing 8 :hexpand true
-          (button :onclick `foot` :class "act-btn"
+            (label :text "${MOUSE_ACCEL}x" :class "accel-val-text")))
+        (box :style "margin: 4px 0")
+        (box :class "action-row" :orientation "h" :spacing 8 :hexpand true
+          (button :onclick `kitty` :class "act-btn"
             (box :class "act-btn-inner"
               (label :text "" :class "act-icon")
               (label :text "Terminal" :class "act-label")))
@@ -105,4 +155,3 @@
             (box :class "act-btn-inner"
               (label :text "" :class "act-icon")
                (label :text "Power" :class "act-label"))))))))
-
