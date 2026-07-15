@@ -3,4 +3,18 @@ GPU=0
 if command -v nvidia-smi &>/dev/null; then
   GPU=$(nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits 2>/dev/null | head -1)
 fi
-echo "${GPU:-0}"
+GPU="${GPU:-0}"
+
+HISTFILE="/tmp/eww_gpu_hist"
+if [ -f "$HISTFILE" ]; then
+  mapfile -t lines < "$HISTFILE"
+  if [ ${#lines[@]} -gt 7 ]; then
+    lines=("${lines[@]: -7}")
+  fi
+else
+  lines=()
+fi
+lines+=("$GPU")
+printf "%s\n" "${lines[@]}" > "$HISTFILE"
+
+echo "$GPU"

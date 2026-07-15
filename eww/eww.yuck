@@ -8,15 +8,193 @@
 (defpoll DISK :interval "2s" `~/.config/eww/scripts/disk.sh`)
 (defpoll GPU :interval "2s" `~/.config/eww/scripts/gpu.sh`)
 (defpoll TEMP :interval "2s" `~/.config/eww/scripts/temp.sh`)
+
 (defpoll HOUR :interval "1s" `date +"%I"`)
 (defpoll MIN :interval "1s" `date +"%M"`)
 (defpoll MER :interval "1s" `date +"%p"`)
 (defpoll DAY :interval "30s" `date +"%A"`)
 (defpoll DAYDATE :interval "30s" `date +"%b %d"`)
+
 (defpoll BAT :interval "10s" `cat /sys/class/power_supply/BAT*/capacity 2>/dev/null || echo "100"`)
 (defpoll WIFI :interval "10s" `iwgetid -r 2>/dev/null || echo "N/A"`)
 (defpoll VOLUME :interval "2s" `pactl get-sink-volume @DEFAULT_SINK@ 2>/dev/null | head -1 | awk '{print $5}' | sed 's/%//'`)
 (defpoll LOAD :interval "5s" `cat /proc/loadavg | awk '{print $1, $2, $3}'`)
+
+(defpoll RAM_B1 :interval "1s" `~/.config/eww/scripts/ram_bar.sh 1`)
+(defpoll RAM_B2 :interval "1s" `~/.config/eww/scripts/ram_bar.sh 2`)
+(defpoll RAM_B3 :interval "1s" `~/.config/eww/scripts/ram_bar.sh 3`)
+(defpoll RAM_B4 :interval "1s" `~/.config/eww/scripts/ram_bar.sh 4`)
+(defpoll RAM_B5 :interval "1s" `~/.config/eww/scripts/ram_bar.sh 5`)
+
+(defpoll GPU_H1 :interval "2s" `~/.config/eww/scripts/read_line.sh /tmp/eww_gpu_hist 1`)
+(defpoll GPU_H2 :interval "2s" `~/.config/eww/scripts/read_line.sh /tmp/eww_gpu_hist 2`)
+(defpoll GPU_H3 :interval "2s" `~/.config/eww/scripts/read_line.sh /tmp/eww_gpu_hist 3`)
+(defpoll GPU_H4 :interval "2s" `~/.config/eww/scripts/read_line.sh /tmp/eww_gpu_hist 4`)
+(defpoll GPU_H5 :interval "2s" `~/.config/eww/scripts/read_line.sh /tmp/eww_gpu_hist 5`)
+(defpoll GPU_H6 :interval "2s" `~/.config/eww/scripts/read_line.sh /tmp/eww_gpu_hist 6`)
+(defpoll GPU_H7 :interval "2s" `~/.config/eww/scripts/read_line.sh /tmp/eww_gpu_hist 7`)
+(defpoll GPU_H8 :interval "2s" `~/.config/eww/scripts/read_line.sh /tmp/eww_gpu_hist 8`)
+
+; ────────────────────────────────────────────
+; Utility widgets
+; ────────────────────────────────────────────
+
+(defwidget bar-h [pct color]
+  (box :class "gw-bar-h"
+    (box :class "gw-bar-h-fill"
+      :style "min-width: {pct}%; background: {color}")))
+
+(defwidget bar-v [pct color]
+  (box :class "gw-bar-v"
+    :style "min-height: {pct}%; background: {color}"))
+
+; ────────────────────────────────────────────
+; CPU — circular gauge with donut
+; ────────────────────────────────────────────
+
+(defwidget gw-cpu []
+  (box :class "gw-card" :orientation "v" :valign "center" :halign "center"
+    (box :class "gw-cpu-ring"
+      :style "border-color: {CPU > 80 ? '#ff1744' : CPU > 60 ? '#ffd740' : '#00d4ff'}"
+      (box :orientation "v" :valign "center" :halign "center"
+        (label :text "{CPU}" :class "gw-cpu-val")
+        (label :text "CPU" :class "gw-cpu-lbl")))))
+
+; ────────────────────────────────────────────
+; RAM — 5 vertical stacked bars
+; ────────────────────────────────────────────
+
+(defwidget gw-ram []
+  (box :class "gw-card gw-ram"
+    (box :class "gw-ram-bars" :orientation "h" :spacing 3
+      (bar-v :pct RAM_B1 :color "#00d4ff")
+      (bar-v :pct RAM_B2 :color "#00c8f0")
+      (bar-v :pct RAM_B3 :color "#00bce0")
+      (bar-v :pct RAM_B4 :color "#00a8cc")
+      (bar-v :pct RAM_B5 :color "#0099cc"))
+    (box :orientation "h" :spacing 4
+      (label :text "RAM" :class "gw-label")
+      (label :text "{RAM}%" :class "gw-val"))))
+
+; ────────────────────────────────────────────
+; DISK — horizontal bar
+; ────────────────────────────────────────────
+
+(defwidget gw-disk []
+  (box :class "gw-card gw-disk"
+    (box :orientation "h" :spacing 6
+      (label :text "" :class "gw-icon")
+      (label :text "DISK" :class "gw-label")
+      (label :text "{DISK}%" :class "gw-val" :hexpand true :halign "end"))
+    (bar-h :pct DISK :color "#0099cc")))
+
+; ────────────────────────────────────────────
+; GPU — 8-bar line graph + current
+; ────────────────────────────────────────────
+
+(defwidget gw-gpu []
+  (box :class "gw-card gw-gpu"
+    (box :class "gw-gpu-bars" :orientation "h" :spacing 2
+      (bar-v :pct GPU_H1 :color "rgba(0,212,255,0.55)")
+      (bar-v :pct GPU_H2 :color "rgba(0,212,255,0.55)")
+      (bar-v :pct GPU_H3 :color "rgba(0,212,255,0.55)")
+      (bar-v :pct GPU_H4 :color "rgba(0,212,255,0.55)")
+      (bar-v :pct GPU_H5 :color "rgba(0,212,255,0.55)")
+      (bar-v :pct GPU_H6 :color "rgba(0,212,255,0.55)")
+      (bar-v :pct GPU_H7 :color "rgba(0,212,255,0.55)")
+      (bar-v :pct GPU_H8 :color "#00d4ff"))
+    (box :orientation "h" :spacing 4
+      (label :text "GPU" :class "gw-label")
+      (label :text "{GPU}%" :class "gw-val"))))
+
+; ────────────────────────────────────────────
+; TEMP — horizontal bar with icon
+; ────────────────────────────────────────────
+
+(defwidget gw-temp []
+  (box :class "gw-card gw-temp"
+    (box :orientation "h" :spacing 6
+      (label :text "" :class "gw-icon")
+      (label :text "TEMP" :class "gw-label")
+      (label :text "{TEMP}°C" :class "gw-val" :hexpand true :halign "end"))
+    (bar-h :pct TEMP :color "#0099cc")))
+
+; ────────────────────────────────────────────
+; MOUSE — speed slider
+; ────────────────────────────────────────────
+
+(defwidget gw-mouse []
+  (box :class "gw-card gw-mouse"
+    (box :class "gw-mouse-row" :orientation "h" :spacing 6
+      (label :text "" :class "gw-icon")
+      (label :text "Mouse" :class "gw-label")
+      (label :text "{MOUSE_ACCEL}x" :class "gw-val" :hexpand true :halign "end"))
+    (box :class "gw-mouse-slider" :orientation "h" :spacing 4
+      (button :onclick `~/.config/eww/scripts/mouse_accel.sh -0.1` :class "ms-btn"
+        (label :text "" :class "ms-btn-icon"))
+      (scale :value MOUSE_ACCEL :min 0.1 :max 2.0 :step 0.05 :hexpand true
+             :class "ms-scale" :onchange `~/.config/eww/scripts/mouse_accel.sh {value}`)
+      (button :onclick `~/.config/eww/scripts/mouse_accel.sh +0.1` :class "ms-btn"
+        (label :text "" :class "ms-btn-icon")))))
+
+; ────────────────────────────────────────────
+; Action buttons
+; ────────────────────────────────────────────
+
+(defwidget gw-actions []
+  (box :class "gw-actions" :orientation "h" :spacing 6
+    (button :onclick `kitty` :class "act-btn"
+      (box :orientation "v" :spacing 2
+        (label :text "" :class "act-icon")
+        (label :text "Terminal" :class "act-lbl")))
+    (button :onclick `thunar` :class "act-btn"
+      (box :orientation "v" :spacing 2
+        (label :text "" :class "act-icon")
+        (label :text "Files" :class "act-lbl")))
+    (button :onclick `gnome-control-center 2>/dev/null` :class "act-btn"
+      (box :orientation "v" :spacing 2
+        (label :text "⚙" :class "act-icon")
+        (label :text "Settings" :class "act-lbl")))
+    (button :onclick `~/.config/eww/scripts/powermenu.sh` :class "act-btn"
+      (box :orientation "v" :spacing 2
+        (label :text "" :class "act-icon")
+        (label :text "Power" :class "act-lbl")))))
+
+; ────────────────────────────────────────────
+; Top bar — system info
+; ────────────────────────────────────────────
+
+(defwidget gw-topbar []
+  (box :class "top-bar" :orientation "h" :spacing 0
+    (box :class "tb-left" :orientation "h" :spacing 2 :halign "start" :hexpand true
+      (button :class "tb-btn" :onclick `rofi -show calc 2>/dev/null`
+        (box :orientation "h" :spacing 3
+          (label :text "" :class "tb-icon")
+          (label :text HOUR :class "tb-num")
+          (label :text ":" :class "tb-sep")
+          (label :text MIN :class "tb-num")
+          (label :text MER :class "tb-mer" :style "margin-left: 4px"))))
+    (box :class "tb-center" :orientation "h" :spacing 4 :halign "center" :hexpand true
+      (label :text "" :class "tb-icon")
+      (label :text "${DAY}," :class "tb-muted")
+      (label :text DAYDATE :class "tb-muted"))
+    (box :class "tb-right" :orientation "h" :spacing 6 :halign "end" :hexpand true
+      (button :class "tb-btn" :onclick `powerprofilesctl 2>/dev/null`
+        (box :orientation "h" :spacing 3
+          (label :text "" :class "tb-icon")
+          (label :text "{BAT}%" :class "tb-muted")))
+      (button :class "tb-btn" :onclick `nm-connection-editor 2>/dev/null`
+        (box :orientation "h" :spacing 3
+          (label :text "" :class "tb-icon")
+          (label :text WIFI :class "tb-muted")))
+      (button :class "tb-btn" :onclick `pavucontrol 2>/dev/null`
+        (box :orientation "h" :spacing 3
+          (label :text "" :class "tb-icon")
+          (label :text "{VOLUME}%" :class "tb-muted"))))))
+
+; ────────────────────────────────────────────
+; Stat popup (preserved from earlier version)
+; ────────────────────────────────────────────
 
 (defwidget bar-bg [pct]
   (box :class "bar-bg" :hexpand true
@@ -42,124 +220,79 @@
       (label :text "${POPUP_ICON}" :class "popup-icon")
       (label :text "${POPUP_STAT}" :class "popup-title"))
     (box :visible {POPUP_STAT == "CPU"} :class "popup-content" :orientation "v" :spacing 4
-      (box :class "popup-stat-row" :orientation "h" :spacing 8
+      (box :class "popup-stat-row"
         (label :text "" :class "popup-stat-icon")
         (label :text "CPU" :class "popup-stat-label")
         (label :text "{CPU}%" :class "popup-stat-val"))
       (box :class "bar-bg" :hexpand true
-        (box :class "bar-fill" :style "min-width: {CPU}%; background: linear-gradient(90deg, #ff9eb5, #ffb6c1)"))
+        (box :class "bar-fill" :style "min-width: {CPU}%; background: linear-gradient(90deg, #00d4ff, #0099cc)"))
       (button :class "popup-btn" :halign "center" :onclick `kitty -e htop`
         (label :text "open htop" :class "popup-btn-text")))
     (box :visible {POPUP_STAT == "RAM"} :class "popup-content" :orientation "v" :spacing 4
-      (box :class "popup-stat-row" :orientation "h" :spacing 8
+      (box :class "popup-stat-row"
         (label :text "" :class "popup-stat-icon")
         (label :text "RAM" :class "popup-stat-label")
         (label :text "{RAM}%" :class "popup-stat-val"))
       (box :class "bar-bg" :hexpand true
-        (box :class "bar-fill" :style "min-width: {RAM}%; background: linear-gradient(90deg, #90e1b6, #a8e6cf)"))
+        (box :class "bar-fill" :style "min-width: {RAM}%; background: linear-gradient(90deg, #00d4ff, #0099cc)"))
       (button :class "popup-btn" :halign "center" :onclick `kitty -e btop`
         (label :text "open btop" :class "popup-btn-text")))
     (box :visible {POPUP_STAT == "DISK"} :class "popup-content" :orientation "v" :spacing 4
-      (box :class "popup-stat-row" :orientation "h" :spacing 8
+      (box :class "popup-stat-row"
         (label :text "" :class "popup-stat-icon")
         (label :text "Disk" :class "popup-stat-label")
         (label :text "{DISK}%" :class "popup-stat-val"))
       (box :class "bar-bg" :hexpand true
-        (box :class "bar-fill" :style "min-width: {DISK}%; background: linear-gradient(90deg, #c7a0e2, #d4a5d4)"))
+        (box :class "bar-fill" :style "min-width: {DISK}%; background: linear-gradient(90deg, #00d4ff, #0099cc)"))
       (button :class "popup-btn" :halign "center" :onclick `kitty -e ncdu`
         (label :text "open ncdu" :class "popup-btn-text")))
     (box :visible {POPUP_STAT == "GPU"} :class "popup-content" :orientation "v" :spacing 4
-      (box :class "popup-stat-row" :orientation "h" :spacing 8
+      (box :class "popup-stat-row"
         (label :text "" :class "popup-stat-icon")
         (label :text "GPU" :class "popup-stat-label")
         (label :text "{GPU}%" :class "popup-stat-val"))
       (box :class "bar-bg" :hexpand true
-        (box :class "bar-fill" :style "min-width: {GPU}%; background: linear-gradient(90deg, #87cefa, #b0e0e6)"))
+        (box :class "bar-fill" :style "min-width: {GPU}%; background: linear-gradient(90deg, #00d4ff, #0099cc)"))
       (button :class "popup-btn" :halign "center" :onclick `kitty -e nvidia-smi`
         (label :text "nvidia-smi" :class "popup-btn-text")))
     (box :visible {POPUP_STAT == "TEMP"} :class "popup-content" :orientation "v" :spacing 4
-      (box :class "popup-stat-row" :orientation "h" :spacing 8
+      (box :class "popup-stat-row"
         (label :text "" :class "popup-stat-icon")
         (label :text "Temp" :class "popup-stat-label")
         (label :text "{TEMP}°C" :class "popup-stat-val"))
       (box :class "bar-bg" :hexpand true
-        (box :class "bar-fill" :style "min-width: {TEMP}%; background: linear-gradient(90deg, #ffb6c1, #ffd1dc)"))
+        (box :class "bar-fill" :style "min-width: {TEMP}%; background: linear-gradient(90deg, #00d4ff, #0099cc)"))
       (button :class "popup-btn" :halign "center" :onclick `kitty -e sensors`
         (label :text "sensors" :class "popup-btn-text")))
-    (box :class "popup-actions" :orientation "h" :spacing 6
+    (box :class "popup-actions"
       (button :class "popup-btn" :halign "center"
         :onclick `eww close stat-popup`
         (label :text "Close" :class "popup-btn-text")))))
+
+; ────────────────────────────────────────────
+; Main dashboard window
+; ────────────────────────────────────────────
 
 (defwindow main
   :stacking "fg"
   :focusable false
   :exclusive false
   :monitor 0
-  :geometry (geometry :x "0" :y "0" :width "100%" :height 600 :anchor "top left")
-  (box :class "glass-panel" :orientation "v" :spacing 0 :hexpand true
-    (box :class "top-bar" :orientation "h" :hexpand true :spacing 0
-      (button :class "tb-clickable" :halign "start" :hexpand true
-        :onclick `rofi -show calc 2>/dev/null`
-        (box :orientation "h" :spacing 2
-          (label :text "" :class "tb-icon")
-          (label :text HOUR :class "tb-num")
-          (label :text ":" :class "tb-sep")
-          (label :text MIN :class "tb-num")
-          (label :class "tb-space")
-          (label :text MER :class "tb-mer")))
-      (box :class "tb-center" :halign "center" :hexpand true :orientation "h" :spacing 2
-        (label :text "" :class "tb-icon")
-        (label :text "${DAY}," :class "tb-muted")
-        (label :text DAYDATE :class "tb-muted"))
-      (box :class "tb-right" :halign "end" :hexpand true :orientation "h" :spacing 6
-        (button :class "tb-clickable" :onclick `powerprofilesctl 2>/dev/null`
-          (box :orientation "h" :spacing 2
-            (label :text "" :class "tb-icon" :visible {BAT != ""})
-            (label :text "${BAT}%" :class "tb-muted" :visible {BAT != ""})))
-        (button :class "tb-clickable" :onclick `nm-connection-editor 2>/dev/null`
-          (box :orientation "h" :spacing 2
-            (label :text "" :class "tb-icon")
-            (label :text WIFI :class "tb-muted")))
-        (button :class "tb-clickable" :onclick `pavucontrol 2>/dev/null`
-          (box :orientation "h" :spacing 2
-            (label :text "" :class "tb-icon")
-            (label :text "${VOLUME}%" :class "tb-muted")))))
-    (box :class "main-content" :orientation "v" :spacing 0 :hexpand true :vexpand true
-      (box :class "content-panel" :orientation "v" :spacing 6 :vexpand true
-        (label :text "🐱 system monitor" :class "section-header")
-        (stat-row :icon "" :label "CPU" :val CPU :unit "%" :bar CPU)
-        (stat-row :icon "" :label "RAM" :val RAM :unit "%" :bar RAM)
-        (stat-row :icon "" :label "DISK" :val DISK :unit "%" :bar DISK)
-        (stat-row :icon "" :label "GPU" :val GPU :unit "%" :bar GPU)
-        (stat-row :icon "" :label "TEMP" :val TEMP :unit "°C" :bar TEMP)
-        (box :style "margin: 2px 0")
-        (box :class "mouse-accel" :orientation "h" :spacing 8
-          (label :text "" :class "sec-icon")
-          (label :text "Mouse Speed" :class "sec-label")
-          (button :onclick `~/.config/eww/scripts/mouse_accel.sh -0.1` :class "accel-btn"
-            (label :text "" :class "accel-btn-icon"))
-          (scale :value MOUSE_ACCEL :min 0.1 :max 2.0 :step 0.05 :hexpand true
-                 :class "accel-slider" :onchange `~/.config/eww/scripts/mouse_accel.sh {value}`)
-          (button :onclick `~/.config/eww/scripts/mouse_accel.sh +0.1` :class "accel-btn"
-            (label :text "" :class "accel-btn-icon"))
-          (box :class "accel-val"
-            (label :text "${MOUSE_ACCEL}x" :class "accel-val-text")))
-        (box :style "margin: 4px 0")
-        (box :class "action-row" :orientation "h" :spacing 8 :hexpand true
-          (button :onclick `kitty` :class "act-btn"
-            (box :class "act-btn-inner"
-              (label :text "" :class "act-icon")
-              (label :text "Terminal" :class "act-label")))
-          (button :onclick `thunar` :class "act-btn"
-            (box :class "act-btn-inner"
-              (label :text "" :class "act-icon")
-              (label :text "Files" :class "act-label")))
-          (button :onclick `gnome-control-center 2>/dev/null` :class "act-btn"
-            (box :class "act-btn-inner"
-              (label :text "⚙️" :class "act-icon")
-              (label :text "Settings" :class "act-label")))
-          (button :onclick `~/.config/eww/scripts/powermenu.sh` :class "act-btn"
-            (box :class "act-btn-inner"
-              (label :text "" :class "act-icon")
-              (label :text "Power" :class "act-label"))))))))
+  :geometry (geometry :x "-20px" :y "16px" :width 400 :height 360 :anchor "top right")
+  (box :class "dash" :orientation "v" :spacing 0
+    (gw-topbar)
+    (box :class "dash-body" :orientation "v" :spacing 6
+      ; Row 1 — CPU + RAM
+      (box :class "grid-row" :orientation "h" :spacing 6
+        (gw-cpu)
+        (gw-ram))
+      ; Row 2 — DISK + GPU
+      (box :class "grid-row" :orientation "h" :spacing 6
+        (gw-disk)
+        (gw-gpu))
+      ; Row 3 — TEMP + Mouse
+      (box :class "grid-row" :orientation "h" :spacing 6
+        (gw-temp)
+        (gw-mouse)))
+    (box :class "dash-footer"
+      (gw-actions))))
