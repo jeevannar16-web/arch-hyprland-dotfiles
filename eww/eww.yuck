@@ -1,4 +1,4 @@
-; ─── Tokyo Night Dashboard ────────────────────
+; ─── Variables ───────────────────────────────
 (defvar MOUSE_ACCEL "1.0")
 
 ; ─── Data Polls ──────────────────────────────
@@ -18,7 +18,6 @@
 (defpoll WIFI :interval "10s" `iwgetid -r 2>/dev/null || echo "N/A"`)
 (defpoll VOLUME :interval "2s" `pamixer --get-volume 2>/dev/null || echo 0`)
 
-; GPU history (12 rolling values)
 (defpoll G1  :interval "1s" `~/.config/eww/scripts/read_line.sh /tmp/eww_gpu_hist 1`)
 (defpoll G2  :interval "1s" `~/.config/eww/scripts/read_line.sh /tmp/eww_gpu_hist 2`)
 (defpoll G3  :interval "1s" `~/.config/eww/scripts/read_line.sh /tmp/eww_gpu_hist 3`)
@@ -32,7 +31,6 @@
 (defpoll G11 :interval "1s" `~/.config/eww/scripts/read_line.sh /tmp/eww_gpu_hist 11`)
 (defpoll G12 :interval "1s" `~/.config/eww/scripts/read_line.sh /tmp/eww_gpu_hist 12`)
 
-; RAM buckets (5 vertical segments)
 (defpoll RAM_B1 :interval "1s" `~/.config/eww/scripts/ram_bar.sh 1`)
 (defpoll RAM_B2 :interval "1s" `~/.config/eww/scripts/ram_bar.sh 2`)
 (defpoll RAM_B3 :interval "1s" `~/.config/eww/scripts/ram_bar.sh 3`)
@@ -43,126 +41,170 @@
 (defwidget tb []
   (box :class "tb"
     (box :class "tb-left"
-      (label :text "" :class "tb-icon")
+      (label :text "" :class "tb-ico")
       (label :text HOUR :class "tb-num")
       (label :text ":" :class "tb-sep")
       (label :text MIN :class "tb-num")
       (label :text MER :class "tb-mer"))
     (box :class "tb-center"
       (box :orientation "h" :spacing 8
-        (label :text "" :class "tb-icon")
-        (label :text "${DAY}," :class "tb-muted")
-        (label :text DAYDATE :class "tb-muted")))
+        (label :text "" :class "tb-ico")
+        (label :text "${DAY}," :class "tb-txt")
+        (label :text DAYDATE :class "tb-txt")))
     (box :class "tb-right"
       (button :class "tb-btn" :onclick `powerprofilesctl 2>/dev/null`
         (box :orientation "h" :spacing 4
-          (label :text "" :class "tb-icon")
-          (label :text "{BAT}%" :class "tb-muted")))
+          (label :text "" :class "tb-ico")
+          (label :text "{BAT}%" :class "tb-txt")))
       (button :class "tb-btn" :onclick `nm-connection-editor 2>/dev/null`
         (box :orientation "h" :spacing 4
-          (label :text "" :class "tb-icon")
-          (label :text WIFI :class "tb-muted")))
+          (label :text "" :class "tb-ico")
+          (label :text WIFI :class "tb-txt")))
       (button :class "tb-btn" :onclick `pavucontrol 2>/dev/null`
         (box :orientation "h" :spacing 4
-          (label :text "" :class "tb-icon")
-          (label :text "{VOLUME}%" :class "tb-muted"))))))
+          (label :text "" :class "tb-ico")
+          (label :text "{VOLUME}%" :class "tb-txt"))))))
 
-; ─── Left Panel — Stat Row ───────────────────
-(defwidget stat-row [icon label val unit bar fill-class tool]
-  (button :class "sr-btn" :onclick `kitty -e {tool}`
-    (box :class "sr" :orientation "h" :spacing 8
-      (label :text icon :class "sr-icon")
+; ─── Stats ──────────────────────────────────
+(defwidget stat-cpu []
+  (button :class "st-btn" :onclick `kitty -e htop`
+    (box :orientation "h" :spacing 8
+      (label :text "" :class "st-ico")
       (box :orientation "v" :spacing 4
         (box :orientation "h" :spacing 6
-          (label :text label :class "sr-label")
-          (label :text "{val}{unit}" :class "sr-val"))
-        (box :class "pbar-track"
-          (box :class "pbar-fill {fill-class}" :style "min-width: {bar}%"))))))
+          (label :text "CPU" :class "st-lbl")
+          (label :text "{CPU}%" :class "st-val"))
+        (box :class "pb"
+          (box :class "pf cp" :style "min-width: {CPU}%"))))))
 
-; ─── Center — CPU Ring ───────────────────────
+(defwidget stat-ram []
+  (button :class "st-btn" :onclick `kitty -e btop`
+    (box :orientation "h" :spacing 8
+      (label :text "" :class "st-ico")
+      (box :orientation "v" :spacing 4
+        (box :orientation "h" :spacing 6
+          (label :text "RAM" :class "st-lbl")
+          (label :text "{RAM}%" :class "st-val"))
+        (box :class "pb"
+          (box :class "pf rm" :style "min-width: {RAM}%"))))))
+
+(defwidget stat-disk []
+  (button :class "st-btn" :onclick `kitty -e ncdu`
+    (box :orientation "h" :spacing 8
+      (label :text "" :class "st-ico")
+      (box :orientation "v" :spacing 4
+        (box :orientation "h" :spacing 6
+          (label :text "DISK" :class "st-lbl")
+          (label :text "{DISK}%" :class "st-val"))
+        (box :class "pb"
+          (box :class "pf dk" :style "min-width: {DISK}%"))))))
+
+(defwidget stat-gpu []
+  (button :class "st-btn" :onclick `kitty -e nvidia-smi`
+    (box :orientation "h" :spacing 8
+      (label :text "" :class "st-ico")
+      (box :orientation "v" :spacing 4
+        (box :orientation "h" :spacing 6
+          (label :text "GPU" :class "st-lbl")
+          (label :text "{GPU}%" :class "st-val"))
+        (box :class "pb"
+          (box :class "pf gp" :style "min-width: {GPU}%"))))))
+
+(defwidget stat-temp []
+  (button :class "st-btn" :onclick `kitty -e sensors`
+    (box :orientation "h" :spacing 8
+      (label :text "" :class "st-ico")
+      (box :orientation "v" :spacing 4
+        (box :orientation "h" :spacing 6
+          (label :text "TEMP" :class "st-lbl")
+          (label :text "{TEMP}°C" :class "st-val"))
+        (box :class "pb"
+          (box :class "pf tp" :style "min-width: {TEMP}%"))))))
+
+; ─── CPU Ring ────────────────────────────────
 (defwidget cp-cpu []
-  (box :class "cp-card"
-    (label :text "  CPU" :class "cp-title")
-    (box :class "ring-wrap"
+  (box :class "cd"
+    (label :text "  CPU" :class "cd-ttl")
+    (box :class "ring-wp"
       (box :class "ring"
         (box :orientation "v"
-          (label :text "{CPU}" :class "ring-val")
-          (label :text "%" :class "ring-unit"))))))
+          (label :text "{CPU}%" :class "ring-v")
+          (label :text "load" :class "ring-u"))))))
 
-; ─── Center — RAM Bars ───────────────────────
+; ─── RAM Bars ────────────────────────────────
 (defwidget cp-ram []
-  (box :class "cp-card"
-    (label :text "  RAM" :class "cp-title")
-    (box :class "cp-ram-box" :orientation "h" :spacing 4
-      (box :class "vbar" (box :class "vbar-fill fill-rb1" :valign "end" :style "min-height: {RAM_B1}%"))
-      (box :class "vbar" (box :class "vbar-fill fill-rb2" :valign "end" :style "min-height: {RAM_B2}%"))
-      (box :class "vbar" (box :class "vbar-fill fill-rb3" :valign "end" :style "min-height: {RAM_B3}%"))
-      (box :class "vbar" (box :class "vbar-fill fill-rb4" :valign "end" :style "min-height: {RAM_B4}%"))
-      (box :class "vbar" (box :class "vbar-fill fill-rb5" :valign "end" :style "min-height: {RAM_B5}%"))
+  (box :class "cd"
+    (label :text "  RAM" :class "cd-ttl")
+    (box :class "ram-bx" :orientation "h" :spacing 4
+      (box :class "vb" (box :class "vf r1" :valign "end" :style "min-height: {RAM_B1}%"))
+      (box :class "vb" (box :class "vf r2" :valign "end" :style "min-height: {RAM_B2}%"))
+      (box :class "vb" (box :class "vf r3" :valign "end" :style "min-height: {RAM_B3}%"))
+      (box :class "vb" (box :class "vf r4" :valign "end" :style "min-height: {RAM_B4}%"))
+      (box :class "vb" (box :class "vf r5" :valign "end" :style "min-height: {RAM_B5}%"))
       (label :text "{RAM}%" :class "ram-pct"))))
 
-; ─── Center — GPU Graph ──────────────────────
+; ─── GPU Graph ───────────────────────────────
 (defwidget cp-gpu []
-  (box :class "cp-card"
-    (label :text "  GPU" :class "cp-title")
-    (box :class "cp-gpu-box" :orientation "h" :spacing 2
-      (box :class "gbar" (box :class "gbar-fill fill-g1"  :valign "end" :style "min-height: {G1}%"))
-      (box :class "gbar" (box :class "gbar-fill fill-g2"  :valign "end" :style "min-height: {G2}%"))
-      (box :class "gbar" (box :class "gbar-fill fill-g3"  :valign "end" :style "min-height: {G3}%"))
-      (box :class "gbar" (box :class "gbar-fill fill-g4"  :valign "end" :style "min-height: {G4}%"))
-      (box :class "gbar" (box :class "gbar-fill fill-g5"  :valign "end" :style "min-height: {G5}%"))
-      (box :class "gbar" (box :class "gbar-fill fill-g6"  :valign "end" :style "min-height: {G6}%"))
-      (box :class "gbar" (box :class "gbar-fill fill-g7"  :valign "end" :style "min-height: {G7}%"))
-      (box :class "gbar" (box :class "gbar-fill fill-g8"  :valign "end" :style "min-height: {G8}%"))
-      (box :class "gbar" (box :class "gbar-fill fill-g9"  :valign "end" :style "min-height: {G9}%"))
-      (box :class "gbar" (box :class "gbar-fill fill-g10" :valign "end" :style "min-height: {G10}%"))
-      (box :class "gbar" (box :class "gbar-fill fill-g11" :valign "end" :style "min-height: {G11}%"))
-      (box :class "gbar" (box :class "gbar-fill fill-g12" :valign "end" :style "min-height: {G12}%"))
+  (box :class "cd"
+    (label :text "  GPU" :class "cd-ttl")
+    (box :class "gpu-bx" :orientation "h" :spacing 2
+      (box :class "gb" (box :class "gf g01" :valign "end" :style "min-height: {G1}%"))
+      (box :class "gb" (box :class "gf g02" :valign "end" :style "min-height: {G2}%"))
+      (box :class "gb" (box :class "gf g03" :valign "end" :style "min-height: {G3}%"))
+      (box :class "gb" (box :class "gf g04" :valign "end" :style "min-height: {G4}%"))
+      (box :class "gb" (box :class "gf g05" :valign "end" :style "min-height: {G5}%"))
+      (box :class "gb" (box :class "gf g06" :valign "end" :style "min-height: {G6}%"))
+      (box :class "gb" (box :class "gf g07" :valign "end" :style "min-height: {G7}%"))
+      (box :class "gb" (box :class "gf g08" :valign "end" :style "min-height: {G8}%"))
+      (box :class "gb" (box :class "gf g09" :valign "end" :style "min-height: {G9}%"))
+      (box :class "gb" (box :class "gf g10" :valign "end" :style "min-height: {G10}%"))
+      (box :class "gb" (box :class "gf g11" :valign "end" :style "min-height: {G11}%"))
+      (box :class "gb" (box :class "gf g12" :valign "end" :style "min-height: {G12}%"))
       (label :text "{GPU}%" :class "gpu-pct"))))
 
-; ─── Center — Temp Gauge ─────────────────────
+; ─── Temp Gauge ──────────────────────────────
 (defwidget cp-temp []
-  (box :class "cp-card"
-    (label :text "  TEMP" :class "cp-title")
-    (box :class "tgauge-wrap"
-      (box :class "tgauge-track"
-        (box :class "tgauge-fill" :valign "end" :style "min-height: {TEMP}%"))
-      (label :text "{TEMP}°C" :class "tgauge-val"))))
+  (box :class "cd"
+    (label :text "  TEMP" :class "cd-ttl")
+    (box :class "tg-wp"
+      (box :class "tg-tr"
+        (box :class "tg-fl" :valign "end" :style "min-height: {TEMP}%"))
+      (label :text "{TEMP}°C" :class "tg-v"))))
 
-; ─── Right — Mouse Section ───────────────────
+; ─── Mouse Section ───────────────────────────
 (defwidget rp-mouse []
-  (box :class "rp-card"
-    (box :class "rp-head"
-      (label :text "" :class "rp-icon")
-      (label :text "Mouse Speed" :class "rp-label"))
-    (box :class "rp-slider-row" :orientation "h" :spacing 4
-      (button :onclick `~/.config/eww/scripts/mouse_accel.sh -0.1` :class "rp-sbtn"
-        (label :text "−" :class "rp-sicon"))
+  (box :class "rp-cd"
+    (box :class "rp-hd"
+      (label :text "" :class "rp-ico")
+      (label :text "Mouse Speed" :class "rp-lbl"))
+    (box :class "rp-sr" :orientation "h" :spacing 4
+      (button :onclick `~/.config/eww/scripts/mouse_accel.sh -0.1` :class "rp-sb"
+        (label :text "−" :class "rp-si"))
       (scale :value MOUSE_ACCEL :min 1.0 :max 20.0 :hexpand true
-             :class "rp-scale" :onchange `~/.config/eww/scripts/mouse_accel.sh {}`)
-      (button :onclick `~/.config/eww/scripts/mouse_accel.sh +0.1` :class "rp-sbtn"
-        (label :text "+" :class "rp-sicon")))
-    (label :text "{MOUSE_ACCEL}x" :class "rp-valtxt")))
+             :class "rp-sc" :onchange `~/.config/eww/scripts/mouse_accel.sh {}`)
+      (button :onclick `~/.config/eww/scripts/mouse_accel.sh +0.1` :class "rp-sb"
+        (label :text "+" :class "rp-si")))
+    (label :text "{MOUSE_ACCEL}x" :class "rp-vt")))
 
-; ─── Right — Action Buttons ──────────────────
+; ─── Action Buttons ──────────────────────────
 (defwidget rp-actions []
-  (box :class "rp-actions"
-    (button :class "act-btn" :onclick `kitty`
+  (box :class "ac-bx"
+    (button :class "ac-btn" :onclick `kitty`
       (box :orientation "v" :spacing 2
-        (label :text "" :class "act-icon")
-        (label :text "Terminal" :class "act-lbl")))
-    (button :class "act-btn" :onclick `thunar`
+        (label :text "" :class "ac-ico")
+        (label :text "Terminal" :class "ac-lbl")))
+    (button :class "ac-btn" :onclick `thunar`
       (box :orientation "v" :spacing 2
-        (label :text "" :class "act-icon")
-        (label :text "Files" :class "act-lbl")))
-    (button :class "act-btn" :onclick `gnome-control-center 2>/dev/null`
+        (label :text "" :class "ac-ico")
+        (label :text "Files" :class "ac-lbl")))
+    (button :class "ac-btn" :onclick `gnome-control-center 2>/dev/null`
       (box :orientation "v" :spacing 2
-        (label :text "⚙" :class "act-icon")
-        (label :text "Settings" :class "act-lbl")))
-    (button :class "act-btn" :onclick `~/.config/eww/scripts/powermenu.sh`
+        (label :text "⚙" :class "ac-ico")
+        (label :text "Settings" :class "ac-lbl")))
+    (button :class "ac-btn" :onclick `~/.config/eww/scripts/powermenu.sh`
       (box :orientation "v" :spacing 2
-        (label :text "" :class "act-icon")
-        (label :text "Power" :class "act-lbl")))))
+        (label :text "" :class "ac-ico")
+        (label :text "Power" :class "ac-lbl")))))
 
 ; ─── Main Window ─────────────────────────────
 (defwindow main
@@ -173,21 +215,21 @@
   :geometry (geometry :x "0" :y "0" :width "100%" :height 600 :anchor "top left")
   (box :class "dash" :orientation "v"
     (tb)
-    (box :class "dash-body" :orientation "h" :spacing 14
-      (box :class "left-panel" :orientation "v" :spacing 6
-        (label :text "SYSTEM" :class "section-title")
-        (stat-row :icon "" :label "CPU" :val CPU :unit "%" :bar CPU :fill-class "fill-cpu" :tool "htop")
-        (stat-row :icon "" :label "RAM" :val RAM :unit "%" :bar RAM :fill-class "fill-ram" :tool "btop")
-        (stat-row :icon "" :label "DISK" :val DISK :unit "%" :bar DISK :fill-class "fill-disk" :tool "ncdu")
-        (stat-row :icon "" :label "GPU" :val GPU :unit "%" :bar GPU :fill-class "fill-gpu" :tool "nvidia-smi")
-        (stat-row :icon "" :label "TEMP" :val TEMP :unit "°C" :bar TEMP :fill-class "fill-temp" :tool "sensors"))
-      (box :class "center-panel" :orientation "v" :spacing 8
+    (box :class "body" :orientation "h" :spacing 14
+      (box :class "left" :orientation "v" :spacing 6
+        (label :text "SYSTEM" :class "sec-ttl")
+        (stat-cpu)
+        (stat-ram)
+        (stat-disk)
+        (stat-gpu)
+        (stat-temp))
+      (box :class "mid" :orientation "v" :spacing 8
         (box :orientation "h" :spacing 8
           (cp-cpu)
           (cp-ram))
         (box :orientation "h" :spacing 8
           (cp-gpu)
           (cp-temp)))
-      (box :class "right-panel" :orientation "v" :spacing 10
+      (box :class "right" :orientation "v" :spacing 10
         (rp-mouse)
         (rp-actions)))))
