@@ -1,0 +1,41 @@
+#!/bin/bash
+MAIN="eDP-1"
+EXT=$(hyprctl monitors -j 2>/dev/null | python3 -c "
+import json, sys
+mons = json.load(sys.stdin)
+for m in mons:
+    if m['name'] != '$MAIN' and not m.get('disabled', False):
+        print(m['name'])
+        break
+")
+
+if [ -z "$EXT" ]; then
+  notify-send "Mirror" "No external display found"
+  exit 1
+fi
+
+MIRROR=$(hyprctl monitors -j 2>/dev/null | python3 -c "
+import json, sys
+mons = json.load(sys.stdin)
+for m in mons:
+    if m['name'] == '$EXT':
+        print(m.get('mirrorOf', 'none'))
+        break
+")
+
+MAIN_RES=$(hyprctl monitors -j 2>/dev/null | python3 -c "
+import json, sys
+mons = json.load(sys.stdin)
+for m in mons:
+    if m['name'] == '$MAIN':
+        print(f'{m[\"width\"]}x{m[\"height\"]}')
+        break
+")
+
+if [ "$MIRROR" = "$MAIN" ]; then
+  hyprctl eval "hl.monitor({output = \"$EXT\", mode = \"preferred\", position = \"auto\", scale = 1, disabled = false})"
+  notify-send "Mirror" "$EXT: extend mode"
+else
+  hyprctl eval "hl.monitor({output = \"$EXT\", mode = \"${MAIN_RES}\", position = \"auto\", scale = 1, disabled = false, mirror = \"$MAIN\"})"
+  notify-send "Mirror" "$EXT: mirror mode (${MAIN_RES})"
+fi

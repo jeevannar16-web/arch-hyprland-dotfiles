@@ -4,7 +4,10 @@ hl.bind("ALT+E", hl.dsp.exec_cmd("qs -c ii ipc call dateTime setEnglish"), {desc
 
 hl.bind("SUPER + SHIFT + Z", hl.dsp.exec_cmd("$HOME/.config/hypr/hyprland/scripts/swap_workspaces.sh 1 10"), { description = "Workspace: Swap 1 and 10" })
 
-hl.bind("SUPER + W", hl.dsp.exec_cmd("$HOME/.local/bin/random_wallpaper.sh"), { description = "Change wallpaper" })
+hl.bind("SUPER + W", hl.dsp.exec_cmd("$HOME/.local/bin/wallpaper.sh next"), { description = "Wallpaper: Next" })
+hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd("$HOME/.local/bin/wallpaper.sh prev"), { description = "Wallpaper: Previous" })
+hl.bind("SUPER + ALT + W", hl.dsp.exec_cmd("$HOME/.local/bin/wallpaper.sh stick"), { description = "Wallpaper: Toggle stick" })
+hl.bind("SUPER + SHIFT + O", hl.dsp.exec_cmd("$HOME/.local/bin/toggle-mirror"), { description = "Display: Toggle HDMI mirror" })
 
 hl.bind("CTRL + SHIFT + P", hl.dsp.exec_cmd("playerctl play-pause"), { description = "Media: Play/Pause" })
 hl.bind("CTRL + SHIFT + B", hl.dsp.exec_cmd("playerctl position 0"), { description = "Media: Restart current song" })
@@ -25,9 +28,15 @@ hl.bind("SUPER + SHIFT + T", hl.dsp.exec_cmd("killall quickshell qs 2>/dev/null;
 hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("killall quickshell qs 2>/dev/null; sleep 0.4; nohup $HOME/.local/bin/rumda >/dev/null 2>&1 &"), { description = "Rumda: Launch shell" })
 hl.bind("SUPER + SHIFT + U", hl.dsp.exec_cmd("killall quickshell qs 2>/dev/null; sleep 0.4; nohup quickshell -p $HOME/.config/quickshell/hyprui/shell.qml >/dev/null 2>&1 &"), { description = "HyprUI: Launch shell" })
 
+hl.bind("SUPER + code:35", hl.dsp.exec_cmd("$HOME/.local/bin/cycle-shell next"), { description = "Shell: Cycle next" })
+hl.bind("SUPER + code:34", hl.dsp.exec_cmd("$HOME/.local/bin/cycle-shell prev"), { description = "Shell: Cycle previous" })
+hl.bind("SUPER + ALT + code:35", hl.dsp.exec_cmd("$HOME/.local/bin/cycle-ambxst next"), { description = "Ambxst: Cycle preset next" })
+hl.bind("SUPER + ALT + code:34", hl.dsp.exec_cmd("$HOME/.local/bin/cycle-ambxst prev"), { description = "Ambxst: Cycle preset previous" })
+hl.bind("SUPER + SHIFT + D", hl.dsp.exec_cmd("qs -c ii ipc call dock toggle"), { description = "II: Toggle dock" })
+
+hl.bind("SUPER + O", hl.dsp.exec_cmd("$HOME/.local/bin/transcreen"), { description = "Transcreen: Screen mirror" })
+
 -- EWW widget keybinds
-hl.bind("SUPER + E", hl.dsp.exec_cmd("$HOME/.config/eww/dashboard/launch_dashboard home"), { description = "EWW: Dashboard (Home)" })
-hl.bind("SUPER + SHIFT + E", hl.dsp.exec_cmd("$HOME/.config/eww/dashboard/launch_dashboard system"), { description = "EWW: Dashboard (System)" })
-hl.bind("SUPER + ALT + E", hl.dsp.exec_cmd("$HOME/.config/eww/dashboard/launch_dashboard launcher"), { description = "EWW: Dashboard (Launcher)" })
-hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd("$HOME/.config/eww/arin/launch_bar"), { description = "EWW: Toggle arin bar" })
-hl.bind("SUPER + Escape", hl.dsp.exec_cmd("killall eww 2>/dev/null; rm -f $HOME/.cache/eww*"), { description = "EWW: Emergency kill all widgets" })
+hl.bind("SUPER + E", hl.dsp.exec_cmd("$HOME/.config/eww/launch_dashboard"), { description = "EWW: Dashboard" })
+hl.bind("SUPER + ALT + B", hl.dsp.exec_cmd("$HOME/.config/eww/arin/launch_bar"), { description = "EWW: Toggle bar" })
+hl.bind("SUPER + Escape", hl.dsp.exec_cmd("killall eww 2>/dev/null; rm -f $HOME/.cache/eww*"), { description = "EWW: Emergency kill" })
