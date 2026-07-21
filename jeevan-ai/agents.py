@@ -42,7 +42,7 @@ User preferences: {preferences}
 
 def ask_groq(text, history):
     import httpx
-    CONFIG = os.path.expanduser("~/.config/jarvis/env")
+    CONFIG = os.path.expanduser("~/.config/jeevan-ai/env")
     GROQ_KEY = ""
     if os.path.exists(CONFIG):
         with open(CONFIG) as f:

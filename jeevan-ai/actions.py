@@ -35,7 +35,7 @@ def launch(app):
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 # ─── Password Storage ──────────────────────────────────────────────────
-PASSWORD_FILE = os.path.expanduser("~/.config/jarvis/.pwd")
+PASSWORD_FILE = os.path.expanduser("~/.config/jeevan-ai/.pwd")
 
 def _save_password(pwd):
     pwd = pwd.strip().strip(".,!?")
