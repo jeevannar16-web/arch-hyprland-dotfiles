@@ -74,9 +74,6 @@ All the critical ones:
 - DMS: confirmed installed at `/usr/bin/dms`, config at `~/.config/DankMaterialShell/`
 - **Tripathiji shell**: installed at `~/.config/quickshell/tripathiji/` (144 stars, 1.1.0). QML-based, pywal theming, bar+OSD+launcher+dashboard+sidebar+notifications+control center. Launches via `qs -c tripathiji` or `Super+Shift+T`. Fonts Inter+MateriaIcons installed locally to `~/.local/share/fonts/`; pywal (`~/.local/venv/pywal/bin/wal`) provides dynamic colors. shell.json symlinked via launcher script. Audio uses `wpctl`. Known: notification daemon may conflict with existing shell's notif server; dashboard/sidebar/launcher features rich.
 - **Rumda shell**: installed at `~/.config/rumda/common/quickshell/` (243 stars, Nytril-ark/rumda). Unique vertical bar (48px wide, left side), cat mascot animation, dashboard, controls. Launches via `quickshell -p ~/.config/rumda/common/quickshell/shell.qml` or `rumda` or `Super+Shift+R`. Full repo at `~/.config/rumda/` (needed for SVG icons and config). Light/dark theme toggle. Uses its own QML module system (`qs.*`). Known: missing some SVG icons (non-critical), needs aww wallpaper daemon for full functionality.
-- Noctalia: considered but blocked — needs `sudo pacman -S` for 30+ build deps (no sudo)
-- hyprfabricated: skipped — archived repo, Fabric-based, needs sudo
-- ML4W dotfiles: skipped — replaces entire ~/.config/, needs sudo
 - Docs revamped: README.md, DESKTOP_SHELLS.md, AGENTS.md updated with current state
 
 ## Current state (known issues)
