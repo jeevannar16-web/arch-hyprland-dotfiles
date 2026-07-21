@@ -27,7 +27,8 @@ hl.bind("SUPER + 8", hl.dsp.exec_cmd("$HOME/.local/bin/opencode-lock"), { descri
 hl.bind("SUPER + ALT + C", hl.dsp.exec_cmd("$HOME/.local/bin/clear-all"), { description = "Clear: Notifications and clipboard" })
 hl.bind("SUPER + Y", hl.dsp.exec_cmd("$HOME/.local/bin/toggle-cursor"), { description = "Cursor: Toggle visibility" })
 hl.bind("SUPER + F1", hl.dsp.exec_cmd("cheese"), { description = "Camera: Open webcam" })
-hl.bind("SUPER + F", hl.dsp.exec_cmd("$HOME/.local/bin/launch-qutebrowser"), { description = "Browser: qutebrowser" })
+-- Browser keybinds
+hl.bind("SUPER + C", hl.dsp.exec_cmd("hyprctl dispatch exec $HOME/.local/bin/qutebrowser"), { description = "Browser: qutebrowser" })
 hl.bind("SUPER + F2", hl.dsp.exec_cmd("voice-unlock"), { description = "Voice: Unlock with voice" })
 hl.bind("SUPER + F3", hl.dsp.exec_cmd("voice-lock"), { description = "Voice: Lock with voice" })
 
