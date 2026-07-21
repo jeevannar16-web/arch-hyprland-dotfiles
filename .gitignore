@@ -119,6 +119,10 @@ SESSION_SUMMARY.md
 # Editor artifacts
 micro/buffers/
 
+# qutebrowser auto-generated data
+qutebrowser/bookmarks/
+qutebrowser/quickmarks
+
 # Discord/Vencord
 vesktop/
 ii.backup-20260712/
