@@ -103,6 +103,7 @@ qt6ct/
 
 # Fish shell variables (may contain exported API keys)
 fish/fish_variables
+shell/fish/fish_variables
 
 # Webcam config
 guvcview2/
