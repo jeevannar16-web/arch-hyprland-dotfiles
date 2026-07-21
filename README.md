@@ -297,16 +297,12 @@ GitHub: [II](https://github.com/clsty/illogical-impulse)  │  [DMS](https://git
 │  Local AI on your PC     │  Voice assistant         │
 │  No internet needed      │  AI + commands           │
 │                          │                          │
-│  Model:                  │  Engine: Groq + Whisper  │
-│  qwen2.5-coder:1.5b      │                          │
-│                          │                          │
-│  Commands:               │                          │
-│  • ollama-chat (Super+K) │  Config: ~/.config/jeevan-ai│
-│  • code-assist (S+Shift+K)│                         │
+│  Engine:                  │  Config: ~/.config/jeevan-ai│
+│  Groq + Whisper           │                          │
 └──────────────────────────┴──────────────────────────┘
 ```
 
-> 📖 **Full guide:** [`AI_GUIDE.md`](AI_GUIDE.md) — Ollama setup, Jarvis commands, API key setup
+> 📖 **Full guide:** [`AI_GUIDE.md`](AI_GUIDE.md) — Jarvis commands, API key setup
 
 ---
 

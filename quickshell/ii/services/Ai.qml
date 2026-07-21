@@ -329,11 +329,11 @@ Singleton {
     }
 
     function guessModelLogo(model) {
-        if (model.includes("llama")) return "ollama-symbolic";
+        if (model.includes("llama")) return "";
         if (model.includes("gemma")) return "google-gemini-symbolic";
         if (model.includes("deepseek")) return "deepseek-symbolic";
         if (/^phi\d*:/i.test(model)) return "microsoft-symbolic";
-        return "ollama-symbolic";
+        return "";
     }
 
     function guessModelName(model) {
@@ -353,38 +353,6 @@ Singleton {
         root.models = Object.assign({}, root.models, {
             [modelName]: aiModelComponent.createObject(this, data)
         });
-    }
-
-    Process {
-        id: getOllamaModels
-        running: true
-        command: ["bash", "-c", `${Directories.scriptPath}/ai/show-installed-ollama-models.sh`.replace(/file:\/\//, "")]
-        stdout: SplitParser {
-            onRead: data => {
-                try {
-                    if (data.length === 0) return;
-                    const dataJson = JSON.parse(data);
-                    root.modelList = [...root.modelList, ...dataJson];
-                    dataJson.forEach(model => {
-                        const safeModelName = root.safeModelName(model);
-                        root.addModel(safeModelName, {
-                            "name": guessModelName(model),
-                            "icon": guessModelLogo(model),
-                            "description": Translation.tr("Local Ollama model | %1").arg(model),
-                            "homepage": `https://ollama.com/library/${model}`,
-                            "endpoint": "http://localhost:11434/v1/chat/completions",
-                            "model": model,
-                            "requires_key": false,
-                        })
-                    });
-
-                    root.modelList = Object.keys(root.models);
-
-                } catch (e) {
-                    console.log("Could not fetch Ollama models:", e);
-                }
-            }
-        }
     }
 
     Process {

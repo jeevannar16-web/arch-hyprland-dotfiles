@@ -75,7 +75,7 @@ async def wake_stop():
 
 @app.get("/api/models")
 async def get_models():
-    return {"groq": "Groq (Llama 3.1 8B)", "ollama": "Ollama (Qwen 2.5 1.5B)"}
+    return {"groq": "Groq (Llama 3.1 8B)"}
 
 @app.get("/api/memory")
 async def get_memory():

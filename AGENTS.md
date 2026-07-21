@@ -37,11 +37,7 @@ Widget modules: profile_w, quick_w, sys_w, clock_w, music_w, apps_w, folders_w, 
 ### Jarvis voice assistant
 `~/.config/jarvis/` + `~/.local/bin/jarvis-cmd`. API keys in `~/.config/jarvis/env` (gitignored).
 Modes: regex (Super+H) and AI (Super+J). Uses Groq + Whisper.
-Web UI at `http://localhost:8765` (Super+F6 opens native desktop window via `jarvis-desktop`) — multi-AI backend: Groq, Ollama, Claude (OpenRouter), Gemini. Model selector in header.
-
-### Ollama local AI
-Systemd user service (`~/.config/systemd/user/ollama.service`). Models: `qwen2.5-coder:1.5b` and 0.5b.
-Chat: `ollama-chat` (Super+K). Code assist: `code-assist` (Super+Shift+K).
+Web UI at `http://localhost:8765` (Super+F6 opens native desktop window via `jarvis-desktop`) — Groq backend. Model selector in header.
 
 ### Other installed tools
 Trae at `~/.local/opt/trae/`, Obsidian at `~/.local/opt/Obsidian/`

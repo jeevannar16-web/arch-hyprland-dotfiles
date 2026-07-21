@@ -70,35 +70,13 @@ def ask_groq(text, history):
         resp = groq.chat.completions.create(model="llama-3.1-8b-instant", messages=messages, temperature=0.3, max_tokens=500)
         return resp.choices[0].message.content
     except Exception as e:
-        return ask_ollama(text, history)
-
-def ask_ollama(text, history):
-    import httpx
-    facts = get_all_facts()
-    prefs = get_all_preferences()
-    facts_str = "; ".join(f"{k}: {v['value']}" for k, v in facts.items()) if facts else "none"
-    prefs_str = "; ".join(f"{k}: {v['value']}" for k, v in prefs.items()) if prefs else "none"
-
-    now = time.strftime("%I:%M %p, %A, %B %d, %Y")
-    messages = [{"role": "system", "content": f"{SYSTEM_PROMPT.format(facts=facts_str, preferences=prefs_str)}\n\nCurrent time: {now}"}]
-    for h in history[-6:]: messages.append(h)
-    messages.append({"role": "user", "content": text})
-    try:
-        r = httpx.post("http://localhost:11434/api/chat",
-            json={"model": "qwen2.5:1.5b", "messages": messages, "stream": False, "options": {"num_predict": 500}},
-            timeout=60)
-        return r.json()["message"]["content"]
-    except Exception as e:
-        return f"Error: {e}"
+        return f"Error: Groq API failed — {e}"
 
 def process(text, history, model="groq"):
     learn_from_conversation(text, "")
     save_conversation("user", text)
 
-    if model == "groq" or model == "online":
-        reply = ask_groq(text, history)
-    else:
-        reply = ask_ollama(text, history)
+    reply = ask_groq(text, history)
 
     save_conversation("assistant", reply)
 

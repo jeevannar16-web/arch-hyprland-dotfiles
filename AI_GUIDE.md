@@ -9,8 +9,7 @@
 │  ├── 🎤 Jarvis (Voice AI Assistant)                                │
 │  │   ├── 📡 Groq API (Whisper → Llama 3.1 8B)                     │
 │  │   │   └── 💬 AI one-shot  [Super+J] — record, transcribe, act  │
-│  │   ├── 🧠 Ollama (local LLM)                                    │
-│  │   │   └── 💬 ollama-chat  [Super+K] — private AI chat           │
+
 │  │   ├── 🤖 Code Assistant (local LLM)                             │
 │  │   │   └── 💻 code-assist [Super+Shift+K] — code help w/ picker  │
 │  │   └── 🎯 Regex mode    [Super+H] — 100+ offline commands        │
@@ -37,8 +36,7 @@
 | Voice command | `Super+H` | Record → match regex → execute system action (offline) |
 | AI one-shot | `Super+J` | Record → Groq Whisper → Groq Llama 3.1 8B → notify-send |
 | Test mode | `Super+Shift+H` | Record → show VAD/transcription data |
-| Ollama chat | `Super+K` | Launch ollama terminal chat (qwen2.5-coder:1.5b) |
-| Code assist | `Super+Shift+K` | Pick folder → ollama answers code questions |
+| Code assist | `Super+Shift+K` | Pick folder → AI answers code questions |
 
 **Location:** `~/.config/jarvis/` — all scripts, models, env
 **Env:** `~/.config/jarvis/env` (gitignored) — Groq, Gemini, OpenRouter keys
