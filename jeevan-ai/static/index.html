@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeevan AI</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+    --bg: #0b0b12;
+    --surface: #12121c;
+    --surface2: #1a1a28;
+    --border: #1e1e30;
+    --border-light: #2a2a40;
+    --text: #e2e2ea;
+    --text-muted: #6b6b80;
+    --accent: #6c5ce7;
+    --accent-hover: #7c6ff0;
+    --blue: #3b82f6;
+    --green: #22c55e;
+    --orange: #f59e0b;
+    --red: #ef4444;
+    --shadow: rgba(108,92,231,0.15);
+}
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    z-index: 10;
+    -webkit-app-region: drag;
+}
+.header-left { display: flex; align-items: center; gap: 14px; }
+.logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.logo-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--shadow);
+}
+.header-center { display: flex; align-items: center; gap: 10px; -webkit-app-region: no-drag; }
+.wake-toggle {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.2s;
+    color: var(--text-muted);
+    user-select: none;
+}
+.wake-toggle:hover { border-color: var(--border-light); }
+.wake-toggle.active { background: rgba(34,197,94,0.08); border-color: var(--green); color: var(--green); }
+.wake-toggle .indicator {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    transition: all 0.3s;
+}
+.wake-toggle.active .indicator { background: var(--green); box-shadow: 0 0 8px rgba(34,197,94,0.5); }
+.model-select {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 10px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 500;
+    outline: none;
+    cursor: pointer;
+    min-width: 120px;
+}
+.model-select:focus { border-color: var(--accent); }
+.model-select option { background: var(--surface); color: var(--text); }
+.header-right { display: flex; align-items: center; gap: 10px; -webkit-app-region: no-drag; }
+.status-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+.status-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #2a2a40;
+    transition: all 0.3s;
+}
+.status-dot.idle { background: #2a2a40; }
+.status-dot.listening { background: var(--green); box-shadow: 0 0 10px rgba(34,197,94,0.6); }
+.status-dot.thinking { background: var(--orange); box-shadow: 0 0 10px rgba(245,158,11,0.6); }
+.status-dot.speaking { background: var(--accent); box-shadow: 0 0 10px var(--shadow); }
+.status-dot.executing { background: var(--blue); box-shadow: 0 0 10px rgba(59,130,246,0.6); }
+
+.chat-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    background:
+        radial-gradient(ellipse at 20% 20%, rgba(108,92,231,0.03) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(59,130,246,0.02) 0%, transparent 50%);
+}
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.chat-messages::-webkit-scrollbar { width: 4px; }
+.chat-messages::-webkit-scrollbar-track { background: transparent; }
+.chat-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+.chat-messages::-webkit-scrollbar-thumb:hover { background: var(--border-light); }
+
+.msg {
+    max-width: 78%;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    animation: fadeIn 0.25s ease;
+    position: relative;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.msg.user {
+    align-self: flex-end;
+    background: var(--accent);
+    color: white;
+    border-bottom-right-radius: 3px;
+}
+.msg.assistant {
+    align-self: flex-start;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 3px;
+}
+.msg .time {
+    font-size: 10px;
+    opacity: 0.35;
+    margin-top: 5px;
+}
+.msg.user .time { text-align: right; }
+.msg.assistant .time { text-align: left; }
+
+.typing-indicator {
+    align-self: flex-start;
+    display: none;
+    padding: 12px 18px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    border-bottom-left-radius: 3px;
+    gap: 4px;
+}
+.typing-indicator.active { display: flex; }
+.typing-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    animation: typingBounce 1.4s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+@keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-8px); background: var(--accent); }
+}
+
+.welcome {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+}
+.welcome h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.welcome h2 .dot-big {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 20px var(--shadow);
+    animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.9); }
+}
+.welcome p { color: var(--text-muted); font-size: 13px; }
+
+.visualizer-container {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 0 20px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+}
+.viz-bar {
+    width: 2px;
+    border-radius: 1px;
+    background: linear-gradient(to top, var(--accent), var(--blue));
+    height: 2px;
+    transition: height 0.08s;
+    opacity: 0.3;
+}
+.viz-bar.active { animation: vizAnim 0.4s infinite alternate; opacity: 1; }
+@keyframes vizAnim {
+    0% { height: 2px; }
+    100% { height: 22px; }
+}
+
+.input-area {
+    display: flex;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    align-items: center;
+}
+.input-area input {
+    flex: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+    transition: all 0.2s;
+}
+.input-area input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(108,92,231,0.1); }
+.input-area input::placeholder { color: var(--text-muted); }
+
+.btn {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    font-size: 15px;
+    flex-shrink: 0;
+    background: var(--surface2);
+    color: var(--text-muted);
+    user-select: none;
+}
+.btn:hover { border-color: var(--border-light); color: var(--text); background: var(--surface); }
+.btn-send { background: var(--accent); color: white; border-color: var(--accent); }
+.btn-send:hover { background: var(--accent-hover); border-color: var(--accent-hover); box-shadow: 0 0 16px var(--shadow); }
+.btn-stop { background: var(--red); color: white; border-color: var(--red); display: none; }
+.btn-stop:hover { background: #dc2626; border-color: #dc2626; box-shadow: 0 0 16px rgba(239,68,68,0.3); }
+.btn-stop.active { display: flex; }
+.btn-mic { background: var(--surface2); border-color: var(--border); }
+.btn-mic.recording { background: var(--red); color: white; border-color: var(--red); animation: micPulse 1s infinite; }
+@keyframes micPulse {
+    0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.4); }
+    70% { box-shadow: 0 0 0 12px rgba(239,68,68,0); }
+    100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+}
+.btn-memory { font-size: 14px; }
+
+.memory-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+.memory-overlay.open { display: flex; }
+.memory-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    width: 420px;
+    max-height: 80vh;
+    padding: 24px;
+    overflow-y: auto;
+    animation: slideUp 0.2s ease;
+}
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.memory-panel h3 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.memory-panel .close-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 18px;
+    padding: 4px;
+}
+.memory-panel .close-btn:hover { color: var(--text); }
+.memory-panel .section { margin-bottom: 16px; }
+.memory-panel .section h4 { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; font-weight: 600; }
+.memory-panel .item { font-size: 12.5px; padding: 8px 12px; background: var(--surface2); border-radius: 6px; margin-bottom: 4px; border: 1px solid var(--border); }
+.memory-panel .item .key { color: var(--accent); font-weight: 500; }
+.memory-panel .item .val { color: var(--text); }
+.memory-panel .item .ts { font-size: 10px; color: var(--text-muted); float: right; }
+.memory-panel .empty { color: var(--text-muted); font-size: 12px; font-style: italic; }
+</style>
+</head>
+<body>
+
+<div class="memory-overlay" id="memoryOverlay">
+    <div class="memory-panel">
+        <h3>MEMORY <button class="close-btn" id="memoryClose">✕</button></h3>
+        <div class="section">
+            <h4>Facts</h4>
+            <div id="memoryFacts"><div class="empty">No facts yet</div></div>
+        </div>
+        <div class="section">
+            <h4>Preferences</h4>
+            <div id="memoryPrefs"><div class="empty">No preferences yet</div></div>
+        </div>
+        <div class="section">
+            <h4>Recent</h4>
+            <div id="memoryRecent"><div class="empty">No conversations yet</div></div>
+        </div>
+    </div>
+</div>
+
+<div class="header">
+    <div class="header-left">
+        <div class="logo"><span class="logo-dot"></span>JEEVAN AI</div>
+    </div>
+    <div class="header-center">
+        <div class="wake-toggle" id="wakeToggle">
+            <span class="indicator"></span>
+            <span>Wake Word</span>
+        </div>
+        <select class="model-select" id="modelSelect">
+            <option value="groq">Groq — Fast</option>
+            <option value="ollama">Ollama — Local</option>
+        </select>
+    </div>
+    <div class="header-right">
+        <div class="status-badge">
+            <span class="status-dot idle" id="statusDot"></span>
+            <span id="statusText">IDLE</span>
+        </div>
+    </div>
+</div>
+
+<div class="chat-area">
+    <div class="chat-messages" id="chatMessages">
+        <div class="welcome" id="welcome">
+            <h2><span class="dot-big"></span>JEEVAN AI</h2>
+            <p>Say <strong>"Hey Jeevan"</strong> or type a message below</p>
+        </div>
+        <div class="typing-indicator" id="typingIndicator">
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+        </div>
+    </div>
+</div>
+
+<div class="visualizer-container" id="visualizer"></div>
+
+<div class="input-area">
+    <button class="btn btn-mic" id="micBtn" title="Hold to record">🎤</button>
+    <button class="btn btn-stop" id="stopBtn" title="Stop">■</button>
+    <input type="text" id="textInput" placeholder="Message Jeevan AI..." autofocus>
+    <button class="btn btn-send" id="sendBtn" title="Send">↵</button>
+    <button class="btn btn-memory" id="memoryBtn" title="Memory">🧠</button>
+</div>
+
+<script>
+const chatMessages = document.getElementById('chatMessages');
+const textInput = document.getElementById('textInput');
+const sendBtn = document.getElementById('sendBtn');
+const micBtn = document.getElementById('micBtn');
+const stopBtn = document.getElementById('stopBtn');
+const statusDot = document.getElementById('statusDot');
+const statusText = document.getElementById('statusText');
+const typingIndicator = document.getElementById('typingIndicator');
+const welcome = document.getElementById('welcome');
+const visualizer = document.getElementById('visualizer');
+const wakeToggle = document.getElementById('wakeToggle');
+const modelSelect = document.getElementById('modelSelect');
+const memoryOverlay = document.getElementById('memoryOverlay');
+const memoryBtn = document.getElementById('memoryBtn');
+const memoryClose = document.getElementById('memoryClose');
+
+for (let i = 0; i < 40; i++) {
+    const bar = document.createElement('div');
+    bar.className = 'viz-bar';
+    visualizer.appendChild(bar);
+}
+const vizBars = visualizer.querySelectorAll('.viz-bar');
+
+let ws = null;
+let mediaRecorder = null;
+let audioChunks = [];
+let isRecording = false;
+let wakeActive = false;
+
+function connect() {
+    const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+    ws = new WebSocket(`${protocol}//${location.host}/ws`);
+    ws.onopen = () => console.log('Connected');
+    ws.onmessage = (e) => {
+        const data = JSON.parse(e.data);
+        if (data.type === 'user') {
+            addMessage('user', data.text);
+            typingIndicator.classList.add('active');
+            setStatus('thinking');
+        } else if (data.type === 'assistant') {
+            typingIndicator.classList.remove('active');
+            addMessage('assistant', data.text);
+            setStatus('speaking');
+            vizBars.forEach(b => b.classList.add('active'));
+        } else if (data.type === 'done') {
+            setStatus('idle');
+            vizBars.forEach(b => b.classList.remove('active'));
+            stopBtn.classList.remove('active');
+        } else if (data.type === 'wake') {
+            addMessage('assistant', '👋 I\'m listening...');
+            setStatus('listening');
+        } else if (data.type === 'error') {
+            typingIndicator.classList.remove('active');
+            setStatus('idle');
+        }
+    };
+    ws.onclose = () => { setTimeout(connect, 2000); };
+    ws.onerror = () => { ws.close(); };
+}
+connect();
+
+function addMessage(role, text) {
+    welcome.style.display = 'none';
+    const div = document.createElement('div');
+    div.className = `msg ${role}`;
+    const now = new Date();
+    const time = now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    div.innerHTML = `${text}<div class="time">${time}</div>`;
+    chatMessages.insertBefore(div, typingIndicator);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function setStatus(state) {
+    statusDot.className = `status-dot ${state}`;
+    statusText.textContent = state.toUpperCase();
+}
+
+wakeToggle.addEventListener('click', async () => {
+    wakeActive = !wakeActive;
+    wakeToggle.classList.toggle('active', wakeActive);
+    if (wakeActive) {
+        await fetch('/api/wake/start');
+        addMessage('assistant', '🎤 Wake word active — say "Hey Jeevan"');
+    } else {
+        await fetch('/api/wake/stop');
+    }
+});
+
+modelSelect.addEventListener('change', (e) => {
+    if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({type: 'model', model: e.target.value}));
+    }
+});
+
+stopBtn.addEventListener('click', () => {
+    if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({type: 'stop'}));
+        typingIndicator.classList.remove('active');
+        setStatus('idle');
+        vizBars.forEach(b => b.classList.remove('active'));
+        stopBtn.classList.remove('active');
+    }
+});
+
+textInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && textInput.value.trim()) {
+        sendText(textInput.value.trim());
+        textInput.value = '';
+    }
+});
+sendBtn.addEventListener('click', () => {
+    if (textInput.value.trim()) {
+        sendText(textInput.value.trim());
+        textInput.value = '';
+    }
+});
+
+function sendText(text) {
+    if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({type: 'text', text}));
+        stopBtn.classList.add('active');
+    }
+}
+
+let longPressTimer = null;
+micBtn.addEventListener('mousedown', () => {
+    longPressTimer = setTimeout(startRecording, 200);
+});
+micBtn.addEventListener('mouseup', () => {
+    clearTimeout(longPressTimer);
+    if (isRecording) stopRecording();
+});
+micBtn.addEventListener('mouseleave', () => {
+    clearTimeout(longPressTimer);
+    if (isRecording) stopRecording();
+});
+micBtn.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    longPressTimer = setTimeout(startRecording, 200);
+});
+micBtn.addEventListener('touchend', (e) => {
+    e.preventDefault();
+    clearTimeout(longPressTimer);
+    if (isRecording) stopRecording();
+});
+
+async function startRecording() {
+    if (isRecording) return;
+    isRecording = true;
+    micBtn.classList.add('recording');
+    audioChunks = [];
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({audio: {
+            sampleRate: 16000, channelCount: 1,
+            echoCancellation: true, noiseSuppression: true,
+        }});
+        mediaRecorder = new MediaRecorder(stream, {mimeType: 'audio/webm'});
+        mediaRecorder.ondataavailable = (e) => {
+            if (e.data.size > 0) audioChunks.push(e.data);
+        };
+        mediaRecorder.onstop = async () => {
+            stream.getTracks().forEach(t => t.stop());
+            stopBtn.classList.add('active');
+            setStatus('transcribing');
+            const blob = new Blob(audioChunks, {type: 'audio/webm'});
+            const buffer = await blob.arrayBuffer();
+            const bytes = new Uint8Array(buffer);
+            let binary = '';
+            for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+            const b64 = btoa(binary);
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({type: 'audio', audio: b64}));
+            }
+            isRecording = false;
+            micBtn.classList.remove('recording');
+        };
+        mediaRecorder.start();
+        setStatus('listening');
+        vizBars.forEach(b => b.classList.add('active'));
+    } catch (e) {
+        console.error('Mic error:', e);
+        isRecording = false;
+        micBtn.classList.remove('recording');
+        setStatus('idle');
+    }
+}
+
+function stopRecording() {
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+        vizBars.forEach(b => b.classList.remove('active'));
+    }
+    isRecording = false;
+    micBtn.classList.remove('recording');
+}
+
+async function loadMemory() {
+    const resp = await fetch('/api/memory');
+    const data = await resp.json();
+    const factsDiv = document.getElementById('memoryFacts');
+    const prefsDiv = document.getElementById('memoryPrefs');
+    const recentDiv = document.getElementById('memoryRecent');
+    factsDiv.innerHTML = Object.entries(data.facts).map(([k,v]) =>
+        `<div class="item"><span class="key">${k}</span>: <span class="val">${v.value}</span><span class="ts">${v.timestamp.slice(0,10)}</span></div>`
+    ).join('') || '<div class="empty">No facts yet</div>';
+    prefsDiv.innerHTML = Object.entries(data.preferences).map(([k,v]) =>
+        `<div class="item"><span class="key">${k}</span>: <span class="val">${v.value}</span></div>`
+    ).join('') || '<div class="empty">No preferences yet</div>';
+    recentDiv.innerHTML = data.recent.map(m =>
+        `<div class="item"><span class="key">${m.role}:</span> <span class="val">${m.content.slice(0,80)}${m.content.length>80?'...':''}</span></div>`
+    ).join('') || '<div class="empty">No conversations yet</div>';
+}
+memoryBtn.addEventListener('click', () => { memoryOverlay.classList.add('open'); loadMemory(); });
+memoryClose.addEventListener('click', () => { memoryOverlay.classList.remove('open'); });
+memoryOverlay.addEventListener('click', (e) => { if (e.target === memoryOverlay) memoryOverlay.classList.remove('open'); });
+</script>
+</body>
+</html>

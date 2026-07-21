@@ -1,4 +1,4 @@
-# Commands to run in interactive sessions can go here
+#: Commands to run in interactive sessions can go here
 if status is-interactive
     # No greeting
     set fish_greeting
@@ -37,3 +37,5 @@ end
 if status is-login
     set -x (gnome-keyring-daemon --start --components=secrets | string split "=")
 end
+
+alias mi 'command micro'

@@ -1,6 +1,6 @@
 {
     "enabled": false,
-    "iconSize": 32,
-    "spacingVertical": 8,
+    "iconSize": 40,
+    "spacingVertical": 16,
     "textColor": "overBackground"
 }

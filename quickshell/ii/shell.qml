@@ -67,6 +67,22 @@ ShellRoot {
         }
     }
 
+    IpcHandler {
+        target: "dock"
+
+        function toggle(): void {
+            Config.options.dock.enable = !Config.options.dock.enable
+        }
+
+        function open(): void {
+            Config.options.dock.enable = true
+        }
+
+        function close(): void {
+            Config.options.dock.enable = false
+        }
+    }
+
     GlobalShortcut {
         name: "panelFamilyCycle"
         description: "Cycles panel family"

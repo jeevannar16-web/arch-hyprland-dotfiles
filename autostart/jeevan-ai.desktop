@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Jeevan AI
+Comment=Personal AI assistant server
+Exec=/home/Jeevan/.local/share/jarvis-env/bin/python3 -u /home/Jeevan/.config/jeevan-ai/jeevan-ai.py
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

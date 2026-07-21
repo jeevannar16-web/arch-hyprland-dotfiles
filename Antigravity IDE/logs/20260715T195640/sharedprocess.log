@@ -1,0 +1,75 @@
+2026-07-15 19:57:43.017 [info] Getting Manifest... llvm-vs-code-extensions.vscode-clangd
+2026-07-15 19:57:43.378 [info] Installing extension: llvm-vs-code-extensions.vscode-clangd {"context":{"skipPublisherTrust":true},"isMachineScoped":false,"profileLocation":{"$mid":1,"external":"vscode-userdata:/home/Jeevan/.antigravity-ide/extensions/extensions.json","path":"/home/Jeevan/.antigravity-ide/extensions/extensions.json","scheme":"vscode-userdata"},"isApplicationScoped":false,"productVersion":{"version":"1.107.0","date":"2026-06-17T22:39:43.962Z"}}
+2026-07-15 19:57:43.900 [info] Extracted extension to file:///home/Jeevan/.antigravity-ide/extensions/llvm-vs-code-extensions.vscode-clangd-0.6.0-universal: llvm-vs-code-extensions.vscode-clangd
+2026-07-15 19:57:43.906 [info] Renamed to /home/Jeevan/.antigravity-ide/extensions/llvm-vs-code-extensions.vscode-clangd-0.6.0-universal
+2026-07-15 19:57:43.931 [info] Extension installed successfully: llvm-vs-code-extensions.vscode-clangd vscode-userdata:/home/Jeevan/.antigravity-ide/extensions/extensions.json
+2026-07-15 19:57:43.932 [error] [uncaught exception in sharedProcess]: Cannot read properties of undefined (reading 'fireEvent'): TypeError: Cannot read properties of undefined (reading 'fireEvent')
+    at fl.value (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:87:75078)
+    at z._deliver (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:28:2894)
+    at z._deliverQueue (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:28:2985)
+    at z.fire (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:28:3321)
+    at K1.installExtensions (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:87:12772)
+    at async K1.installGalleryExtensions (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:87:3360)
+    at async K1.installFromGallery (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:87:2507)
+2026-07-15 19:57:44.376 [info] Getting Manifest... meta.pyrefly
+2026-07-15 19:57:44.646 [info] Installing extension: meta.pyrefly {"context":{"skipPublisherTrust":true},"isMachineScoped":false,"profileLocation":{"$mid":1,"external":"vscode-userdata:/home/Jeevan/.antigravity-ide/extensions/extensions.json","path":"/home/Jeevan/.antigravity-ide/extensions/extensions.json","scheme":"vscode-userdata"},"isApplicationScoped":false,"productVersion":{"version":"1.107.0","date":"2026-06-17T22:39:43.962Z"}}
+2026-07-15 19:57:47.704 [info] Extracted extension to file:///home/Jeevan/.antigravity-ide/extensions/meta.pyrefly-1.1.1-linux-x64: meta.pyrefly
+2026-07-15 19:57:47.711 [info] Renamed to /home/Jeevan/.antigravity-ide/extensions/meta.pyrefly-1.1.1-linux-x64
+2026-07-15 19:57:47.725 [info] Extension installed successfully: meta.pyrefly vscode-userdata:/home/Jeevan/.antigravity-ide/extensions/extensions.json
+2026-07-15 19:57:47.725 [error] [uncaught exception in sharedProcess]: Cannot read properties of undefined (reading 'fireEvent'): TypeError: Cannot read properties of undefined (reading 'fireEvent')
+    at fl.value (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:87:75078)
+    at z._deliver (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:28:2894)
+    at z._deliverQueue (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:28:2985)
+    at z.fire (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:28:3321)
+    at K1.installExtensions (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:87:12772)
+    at async K1.installGalleryExtensions (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:87:3360)
+    at async K1.installFromGallery (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:87:2507)
+2026-07-15 19:57:48.072 [info] Getting Manifest... golang.go
+2026-07-15 19:57:48.269 [info] Installing extension: golang.go {"context":{"skipPublisherTrust":true},"isMachineScoped":false,"profileLocation":{"$mid":1,"external":"vscode-userdata:/home/Jeevan/.antigravity-ide/extensions/extensions.json","path":"/home/Jeevan/.antigravity-ide/extensions/extensions.json","scheme":"vscode-userdata"},"isApplicationScoped":false,"productVersion":{"version":"1.107.0","date":"2026-06-17T22:39:43.962Z"}}
+2026-07-15 19:57:48.950 [info] Extracted extension to file:///home/Jeevan/.antigravity-ide/extensions/golang.go-0.54.0-universal: golang.go
+2026-07-15 19:57:48.963 [info] Renamed to /home/Jeevan/.antigravity-ide/extensions/golang.go-0.54.0-universal
+2026-07-15 19:57:48.993 [info] Extension installed successfully: golang.go vscode-userdata:/home/Jeevan/.antigravity-ide/extensions/extensions.json
+2026-07-15 19:57:48.994 [error] [uncaught exception in sharedProcess]: Cannot read properties of undefined (reading 'fireEvent'): TypeError: Cannot read properties of undefined (reading 'fireEvent')
+    at fl.value (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:87:75078)
+    at z._deliver (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:28:2894)
+    at z._deliverQueue (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:28:2985)
+    at z.fire (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:28:3321)
+    at K1.installExtensions (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:87:12772)
+    at async K1.installGalleryExtensions (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:87:3360)
+    at async K1.installFromGallery (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:87:2507)
+2026-07-15 19:57:49.300 [info] Getting Manifest... shopify.ruby-lsp
+2026-07-15 19:57:49.499 [info] Installing extension: shopify.ruby-lsp {"context":{"skipPublisherTrust":true},"isMachineScoped":false,"profileLocation":{"$mid":1,"external":"vscode-userdata:/home/Jeevan/.antigravity-ide/extensions/extensions.json","path":"/home/Jeevan/.antigravity-ide/extensions/extensions.json","scheme":"vscode-userdata"},"isApplicationScoped":false,"productVersion":{"version":"1.107.0","date":"2026-06-17T22:39:43.962Z"}}
+2026-07-15 19:57:49.868 [info] Extracted extension to file:///home/Jeevan/.antigravity-ide/extensions/shopify.ruby-lsp-0.10.4-universal: shopify.ruby-lsp
+2026-07-15 19:57:49.873 [info] Renamed to /home/Jeevan/.antigravity-ide/extensions/shopify.ruby-lsp-0.10.4-universal
+2026-07-15 19:57:49.895 [info] Extension installed successfully: shopify.ruby-lsp vscode-userdata:/home/Jeevan/.antigravity-ide/extensions/extensions.json
+2026-07-15 19:57:49.895 [error] [uncaught exception in sharedProcess]: Cannot read properties of undefined (reading 'fireEvent'): TypeError: Cannot read properties of undefined (reading 'fireEvent')
+    at fl.value (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:87:75078)
+    at z._deliver (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:28:2894)
+    at z._deliverQueue (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:28:2985)
+    at z.fire (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:28:3321)
+    at K1.installExtensions (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:87:12772)
+    at async K1.installGalleryExtensions (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:87:3360)
+    at async K1.installFromGallery (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:87:2507)
+2026-07-15 19:57:50.304 [info] Getting Manifest... ms-python.python
+2026-07-15 19:57:50.509 [info] Installing extension: ms-python.python {"context":{"skipPublisherTrust":true},"isMachineScoped":false,"profileLocation":{"$mid":1,"external":"vscode-userdata:/home/Jeevan/.antigravity-ide/extensions/extensions.json","path":"/home/Jeevan/.antigravity-ide/extensions/extensions.json","scheme":"vscode-userdata"},"isApplicationScoped":false,"productVersion":{"version":"1.107.0","date":"2026-06-17T22:39:43.962Z"}}
+2026-07-15 19:57:51.084 [info] Getting Manifest... ms-python.vscode-python-envs
+2026-07-15 19:57:51.275 [info] Getting Manifest... ms-python.debugpy
+2026-07-15 19:57:51.548 [info] Installing extension: ms-python.vscode-python-envs {"context":{"skipPublisherTrust":true,"dependecyOrPackExtensionInstall":true},"isMachineScoped":false,"profileLocation":{"$mid":1,"external":"vscode-userdata:/home/Jeevan/.antigravity-ide/extensions/extensions.json","path":"/home/Jeevan/.antigravity-ide/extensions/extensions.json","scheme":"vscode-userdata"},"isApplicationScoped":false,"productVersion":{"version":"1.107.0","date":"2026-06-17T22:39:43.962Z"},"pinned":false,"installGivenVersion":false}
+2026-07-15 19:57:51.548 [info] Installing extension: ms-python.debugpy {"context":{"skipPublisherTrust":true,"dependecyOrPackExtensionInstall":true},"isMachineScoped":false,"profileLocation":{"$mid":1,"external":"vscode-userdata:/home/Jeevan/.antigravity-ide/extensions/extensions.json","path":"/home/Jeevan/.antigravity-ide/extensions/extensions.json","scheme":"vscode-userdata"},"isApplicationScoped":false,"productVersion":{"version":"1.107.0","date":"2026-06-17T22:39:43.962Z"},"pinned":false,"installGivenVersion":false}
+2026-07-15 19:57:52.883 [info] Extracted extension to file:///home/Jeevan/.antigravity-ide/extensions/ms-python.vscode-python-envs-1.20.1-universal: ms-python.vscode-python-envs
+2026-07-15 19:57:52.897 [info] Renamed to /home/Jeevan/.antigravity-ide/extensions/ms-python.vscode-python-envs-1.20.1-universal
+2026-07-15 19:57:53.999 [info] Extracted extension to file:///home/Jeevan/.antigravity-ide/extensions/ms-python.debugpy-2026.6.0-linux-x64: ms-python.debugpy
+2026-07-15 19:57:54.014 [info] Renamed to /home/Jeevan/.antigravity-ide/extensions/ms-python.debugpy-2026.6.0-linux-x64
+2026-07-15 19:57:55.359 [info] Extracted extension to file:///home/Jeevan/.antigravity-ide/extensions/ms-python.python-2026.4.0-universal: ms-python.python
+2026-07-15 19:57:55.435 [info] Renamed to /home/Jeevan/.antigravity-ide/extensions/ms-python.python-2026.4.0-universal
+2026-07-15 19:57:55.458 [info] Extension installed successfully: ms-python.vscode-python-envs vscode-userdata:/home/Jeevan/.antigravity-ide/extensions/extensions.json
+2026-07-15 19:57:55.458 [info] Extension installed successfully: ms-python.debugpy vscode-userdata:/home/Jeevan/.antigravity-ide/extensions/extensions.json
+2026-07-15 19:57:55.458 [info] Extension installed successfully: ms-python.python vscode-userdata:/home/Jeevan/.antigravity-ide/extensions/extensions.json
+2026-07-15 19:57:55.459 [error] [uncaught exception in sharedProcess]: Cannot read properties of undefined (reading 'fireEvent'): TypeError: Cannot read properties of undefined (reading 'fireEvent')
+    at fl.value (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:87:75078)
+    at z._deliver (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:28:2894)
+    at z._deliverQueue (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:28:2985)
+    at z.fire (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:28:3321)
+    at K1.installExtensions (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:87:12772)
+    at async K1.installGalleryExtensions (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:87:3360)
+    at async K1.installFromGallery (file:///opt/antigravity-ide/resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js:87:2507)

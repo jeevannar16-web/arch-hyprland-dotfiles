@@ -13,16 +13,23 @@
 
 ## 1. What was built
 
-### 1a. Jarvis — Voice Assistant
+### Jarvis — Voice Assistant + Web UI
 **Files:** `~/.config/jarvis/`, `~/.local/bin/jarvis-cmd`
-**Keybinds:** Super+H (regex mode), Super+Shift+H (test), Super+J (AI one-shot)
-**API keys:** `~/.config/jarvis/env` (gitignored) — Groq primary, Gemini fallback, OpenRouter
+**Keybinds:** Super+H (regex mode), Super+Shift+H (test), Super+J (AI one-shot), Super+F6 (web UI)
+**API keys:** `~/.config/jarvis/env` (gitignored) — Groq, Gemini, OpenRouter
 **Architecture:**
 - Recording via `arecord` with VAD (silence detection at <1% volume for 1.2s)
 - Transcription via Groq Whisper API
 - Command matching: ~100 regex patterns → system actions (apps, media, windows, workspaces)
 - AI mode: voice → Groq LLM (llama-3.3-70b) → JSON action → execute
 - Chat mode: `jarvis-cmd chat` for interactive conversation
+- **Web UI** at `http://localhost:8765` (Super+F6) — multi-AI backend selector in header
+  - **Groq** (Llama 3.1 8B) — online, TTS enabled
+  - **Ollama** (Qwen 2.5 1.5B) — local, text only
+  - **Claude 3.5 Haiku** via OpenRouter — online, TTS enabled
+  - **Gemini 2.0 Flash** — online, TTS enabled
+  - Stop button kills TTS mid-speech
+  - Hold mic button to record voice queries
 
 ### 1b. Ollama — Local AI
 **Files:** `~/.local/bin/ollama`, `~/.local/bin/ollama-chat`, `~/.local/bin/code-assist`
@@ -144,6 +151,9 @@ All user keybinds are in `~/.config/hypr/custom/keybinds.lua`:
 - Professional polished dashboard (in progress)
 - AI integration into dashboard (Ollama/Voice buttons work)
 - Fancy EWW widgets like the README examples
+
+### Recent changes (Jul 17 2026)
+- **OpenCode close confirmation**: Created `~/.local/bin/opencode-close` — a script that checks if the active window is the opencode kitty window and shows a zenity confirmation dialog before closing. Modified Super+Q keybind in `keybinds.lua:181` to use this script instead of `hl.dsp.window.close()`. The opencode-lock wrapper script also has a fallback zenity dialog that re-launches opencode if the user cancels after exit.
 
 ---
 

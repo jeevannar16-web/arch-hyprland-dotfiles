@@ -1,137 +1,121 @@
 * { all: unset; font-family: "JetBrainsMono Nerd Font", "Material Icons", sans-serif; }
 
-$bg:       #1a1b26;
-$sf:       rgba(26,27,38,0.85);
-$bd:       #24273a;
+$bg:       rgba(26,27,38,0.92);
+$sf:       rgba(36,39,58,0.55);
+$bd:       rgba(36,39,58,0.35);
 $fg:       #c0caf5;
+$fg2:      #a9b1d6;
 $mu:       #565f89;
+$mu2:      #414868;
 $cpu:      #f7768e;
 $ram:      #7aa2f7;
-$dk:       #bb9af7;
-$gp:       #78a8ff;
-$tp:       #ff9e64;
+$dsk:      #bb9af7;
+$gpu:      #78a8ff;
+$tmp:      #ff9e64;
+$mus:      #9ece6a;
+$warn:     #e0af68;
+$cr:       #f7768e;
 
-@keyframes fi { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-.db { background-color: $bg; border-radius: 0; animation: fi 0.25s ease; }
-.dy { padding: 10px 16px 16px; }
+.dash {
+  background-color: $bg;
+  border-radius: 0;
+  animation: fadeIn 0.3s ease;
+  min-height: 600px;
+}
 
-.sttl { font-size: 9px; font-weight: 700; color: $mu; padding: 0 2px 4px; }
+.topbar {
+  padding: 0 24px;
+  min-height: 52px;
+  background-color: rgba(26,27,38,0.6);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.tc { min-width: 260px; }
+.t-time { font-size: 20px; font-weight: 700; color: $fg; letter-spacing: 0.5px; }
+.t-day { font-size: 11px; font-weight: 600; color: $mu; }
+.t-date { font-size: 10px; font-weight: 500; color: $mu2; }
 
-// ─── Top Bar ─────────────────────────────────
-.tb { padding: 0 18px; min-height: 48px; background-color: $sf; border-bottom: 1px solid rgba(36,39,58,0.5); }
-.tb-l { min-width: 200px; }
-.tb-c { min-width: 280px; }
-.tb-r { min-width: 300px; }
+.t-chip {
+  background-color: $sf;
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 20px;
+  padding: 4px 10px;
+  spacing: 6px;
+  transition: 0.15s ease;
+}
+.t-chip:hover { background-color: rgba(36,39,58,0.75); }
+.t-ci { font-size: 10px; }
+.t-cv { font-size: 11px; font-weight: 600; color: $fg2; }
 
-.ti  { font-size: 13px; color: $ram; min-width: 22px; }
-.tn  { font-size: 14px; font-weight: 700; color: $fg; }
-.ts  { font-size: 14px; font-weight: 700; color: $ram; }
-.tm  { font-size: 10px; color: $mu; font-weight: 600; margin-left: 4px; }
-.tt  { font-size: 12px; color: $mu; }
+.grid { padding: 14px 24px; }
 
-.tbn { transition: 0.15s ease; border-radius: 8px; padding: 4px 8px; min-height: 28px; }
-.tbn:hover { background-color: rgba(122,162,247,0.08); }
+.mc {
+  background-color: $sf;
+  border: 1px solid $bd;
+  border-radius: 14px;
+  padding: 18px;
+  min-width: 200px;
+  min-height: 170px;
+  transition: 0.2s ease;
+}
+.mc:hover { border-color: rgba(122,162,247,0.15); }
 
-// ─── Left Panel ──────────────────────────────
-.lp { min-width: 300px; }
+.mi { font-size: 18px; margin-bottom: 8px; }
+.mi.cpu { color: $cpu; }
+.mi.ram { color: $ram; }
+.mi.dsk { color: $dsk; }
+.mi.gpu { color: $gpu; }
+.mi.tmp { color: $tmp; }
+.mi.mus { color: $mus; }
 
-.sn { border-radius: 8px; transition: 0.15s ease; padding: 6px 8px; }
-.sn:hover { background-color: rgba(255,255,255,0.02); }
+.mv { font-size: 32px; font-weight: 800; color: $fg; letter-spacing: -0.5px; }
+.mv-sm { font-size: 14px; font-weight: 700; color: $fg; }
 
-.si  { font-size: 14px; min-width: 24px; }
-.sl  { font-size: 11px; font-weight: 600; color: $mu; min-width: 36px; }
-.sv  { font-size: 12px; font-weight: 700; color: $fg; }
-.su  { font-size: 10px; font-weight: 600; color: $mu; }
+.ml { font-size: 10px; font-weight: 600; color: $mu; margin-top: 2px; }
 
-.pb { min-height: 8px; background-color: rgba(36,39,58,0.6); border-radius: 4px; }
-.pf { min-height: 8px; border-radius: 4px; transition: 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.cp { background: linear-gradient(90deg, #f7768e, #ff9e64); }
-.rm { background: linear-gradient(90deg, #7aa2f7, #a4b8f8); }
-.dk { background: linear-gradient(90deg, #bb9af7, #d0bcf7); }
-.gp { background: linear-gradient(90deg, #78a8ff, #a4c0f8); }
-.tp { background: linear-gradient(90deg, #ff9e64, #f7768e); }
+.mb { min-height: 4px; background-color: $mu2; border-radius: 2px; margin-top: 10px; }
+.mf { min-height: 4px; border-radius: 2px; transition: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.mf.cpu { background: linear-gradient(90deg, #f7768e, #ff9e64); }
+.mf.ram { background: linear-gradient(90deg, #3b4261, #7aa2f7); }
+.mf.dsk { background: linear-gradient(90deg, #3b4261, #bb9af7); }
+.mf.gpu { background: linear-gradient(90deg, #3b4261, #78a8ff); }
+.mf.tmp { background: linear-gradient(90deg, #3b4261, #ff9e64); }
 
-// ─── Center Cards ────────────────────────────
-.mp { min-width: 400px; }
+.ms { font-size: 9px; font-weight: 500; color: $mu2; margin-top: 4px; }
 
-.cd { background-color: $sf; border: 1px solid rgba(36,39,58,0.3); border-radius: 10px; padding: 12px 14px; min-height: 230px; transition: 0.2s ease; }
-.cd:hover { border-color: rgba(122,162,247,0.12); }
-.cd-ttl { margin-bottom: 6px; }
-.cd-ic { font-size: 11px; color: $mu; margin-right: 4px; }
-.cd-tx { font-size: 11px; font-weight: 700; color: $mu; }
+.mbn { min-width: 30px; min-height: 28px; border-radius: 8px; background-color: $mu2; transition: 0.15s ease; }
+.mbn:hover { background-color: rgba(122,162,247,0.12); }
+.mbni { font-size: 10px; color: $fg2; }
+.mbn.ply { min-width: 34px; min-height: 30px; background-color: rgba(122,162,247,0.12); }
+.mbn.ply:hover { background-color: rgba(122,162,247,0.2); }
+.mbni.ply { font-size: 11px; color: $ram; }
 
-// ─── CPU Ring ────────────────────────────────
-.rw { min-height: 150px; }
-.rg { min-width: 120px; min-height: 120px; border-radius: 50%; border: 5px solid $cpu; transition: 0.3s ease; }
-.rv { font-size: 28px; font-weight: 800; color: $fg; }
-.ru { font-size: 10px; font-weight: 700; color: $cpu; }
+.bot { padding: 6px 24px 14px; }
 
-// ─── RAM Bars ────────────────────────────────
-.rb { min-height: 160px; }
-.vb { min-width: 20px; min-height: 100px; background-color: rgba(36,39,58,0.5); border-radius: 3px; }
-.vf { min-width: 20px; border-radius: 3px; transition: 0.3s ease; }
-.r1 { background: linear-gradient(to top, #7aa2f7, #a4b8f8); }
-.r2 { background: linear-gradient(to top, #6a96f0, #7aa2f7); }
-.r3 { background: linear-gradient(to top, #5a8ae0, #6a96f0); }
-.r4 { background: linear-gradient(to top, #4a7ad0, #5a8ae0); }
-.r5 { background: linear-gradient(to top, #3a6ac0, #4a7ad0); }
-.rbl { margin-left: 6px; }
-.rbl-v { font-size: 14px; font-weight: 800; color: $ram; }
-.rbl-u { font-size: 10px; font-weight: 600; color: $mu; }
+.mr { background-color: $sf; border: 1px solid $bd; border-radius: 10px; padding: 10px 14px; }
+.mri { font-size: 12px; color: $ram; }
+.mrv { font-size: 11px; font-weight: 700; color: $ram; min-width: 36px; }
 
-// ─── GPU Graph ───────────────────────────────
-.gbx { min-height: 160px; }
-.gb { min-width: 14px; min-height: 100px; background-color: rgba(36,39,58,0.5); border-radius: 2px; }
-.gf { min-width: 14px; border-radius: 2px; transition: 0.15s ease; }
-.g01 { background: rgba(120,168,255,0.20); }
-.g02 { background: rgba(120,168,255,0.22); }
-.g03 { background: rgba(120,168,255,0.26); }
-.g04 { background: rgba(120,168,255,0.30); }
-.g05 { background: rgba(120,168,255,0.36); }
-.g06 { background: rgba(120,168,255,0.42); }
-.g07 { background: rgba(120,168,255,0.50); }
-.g08 { background: rgba(120,168,255,0.58); }
-.g09 { background: rgba(120,168,255,0.68); }
-.g10 { background: rgba(120,168,255,0.78); }
-.g11 { background: rgba(120,168,255,0.88); }
-.g12 { background: #78a8ff; }
-.gbl { margin-left: 4px; }
-.gbl-v { font-size: 14px; font-weight: 800; color: $gp; }
-.gbl-u { font-size: 10px; font-weight: 600; color: $mu; }
+.msc trough { min-height: 5px; border-radius: 3px; background: $mu2; }
+.msc highlight { min-height: 5px; border-radius: 3px; background: linear-gradient(90deg, $mu2, $ram); }
+.msc slider {
+  min-height: 14px; min-width: 14px; border-radius: 7px;
+  background-color: $ram; box-shadow: 0 2px 8px rgba(122,162,247,0.3);
+  transition: 0.12s ease;
+}
+.msc slider:hover { background-color: #89b4fa; min-height: 16px; min-width: 16px; }
 
-// ─── Temp Gauge ──────────────────────────────
-.tw { min-height: 160px; }
-.tt { min-width: 22px; min-height: 100px; background-color: rgba(36,39,58,0.5); border-radius: 11px; }
-.tf { min-width: 22px; border-radius: 11px; background: $tp; transition: 0.3s ease; }
-.tvl { margin-top: 8px; }
-.tvl-v { font-size: 14px; font-weight: 800; color: $tp; }
-.tvl-u { font-size: 10px; font-weight: 600; color: $mu; }
-
-// ─── Right Panel ─────────────────────────────
-.rp { min-width: 300px; }
-
-.rc { background-color: $sf; border: 1px solid rgba(36,39,58,0.3); border-radius: 10px; padding: 14px; }
-.rh { margin-bottom: 10px; }
-.ri { font-size: 14px; color: $ram; }
-.rl { font-size: 12px; font-weight: 700; color: $mu; }
-
-.rsb { min-width: 28px; min-height: 26px; border-radius: 7px; background-color: rgba(36,39,58,0.5); transition: 0.15s ease; }
-.rsb:hover { background-color: rgba(122,162,247,0.12); }
-.rsi { font-size: 13px; color: $fg; font-weight: 700; }
-
-.rsc trough { min-height: 6px; border-radius: 3px; background: linear-gradient(90deg, #3b4261, $ram); }
-.rsc highlight { min-height: 6px; border-radius: 3px; background: $ram; }
-.rsc slider { min-height: 16px; min-width: 16px; border-radius: 8px; background-color: $ram; transition: 0.15s ease; }
-.rsc slider:hover { background-color: #89b4fa; }
-
-.rvt { margin-top: 6px; }
-.rvt-v { font-size: 14px; font-weight: 800; color: $ram; }
-.rvt-u { font-size: 10px; font-weight: 600; color: $mu; }
-
-// ─── Action Buttons ──────────────────────────
-.abx { margin-top: 4px; }
-.abn { min-height: 54px; border-radius: 8px; background-color: $sf; border: 1px solid rgba(36,39,58,0.3); transition: 0.15s ease; }
-.abn:hover { background-color: rgba(26,27,38,0.9); border-color: rgba(122,162,247,0.15); }
-.ai { font-size: 17px; color: $ram; }
-.al { font-size: 9px; font-weight: 600; color: $mu; }
+.ab {
+  min-height: 48px;
+  border-radius: 10px;
+  background-color: $sf;
+  border: 1px solid $bd;
+  transition: 0.15s ease;
+  padding: 0 20px;
+}
+.ab:hover { background-color: rgba(36,39,58,0.7); border-color: rgba(122,162,247,0.12); }
+.ab.dan:hover { border-color: rgba(247,118,142,0.2); }
+.abi { font-size: 15px; color: $fg2; }
+.abl { font-size: 9px; font-weight: 600; color: $mu; }
+.ab.dan:hover .abi { color: $cr; }

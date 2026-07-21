@@ -1,0 +1,18 @@
+2026-07-15 20:50:34.143 [error] Failed to set Cloud Code URL on Language Server: Language server client has not been initialized!
+2026-07-15 20:50:37.486 [info] [CloudCode] POST v1internal:loadCodeAssist traceId: 8e0da40487bb3bd9
+2026-07-15 20:50:37.487 [error] Failed to set Cloud Code URL on Language Server: Language server client has not been initialized!
+2026-07-15 20:50:37.509 [info] [CloudCode] POST v1internal:loadCodeAssist traceId: d4709c0a33bf61c
+2026-07-15 20:50:37.509 [error] Failed to set Cloud Code URL on Language Server: Language server client has not been initialized!
+2026-07-15 20:50:38.832 [info] [CloudCode] POST v1internal:fetchAvailableModels traceId: b2bc00222ce0a6a7
+2026-07-15 20:50:40.132 [info] [CloudCode] POST v1internal:onboardUser traceId: 61fee98500867df8
+2026-07-15 20:50:43.904 [info] [CloudCode] POST v1internal:loadCodeAssist traceId: fe2f5c9b4eea6c4f
+2026-07-15 20:50:45.047 [info] [CloudCode] POST v1internal:fetchAvailableModels traceId: a0b1d32e02ce1333
+2026-07-15 20:55:37.240 [info] [CloudCode] POST v1internal:loadCodeAssist traceId: 3860ad29f2c12009
+2026-07-15 20:55:38.868 [info] [CloudCode] POST v1internal:fetchAvailableModels traceId: d0652e279832ba68
+2026-07-15 21:00:37.090 [info] [CloudCode] POST v1internal:loadCodeAssist traceId: 3ab06e129e6a6424
+2026-07-15 21:00:37.966 [info] [CloudCode] POST v1internal:fetchAvailableModels traceId: 6253fb5d55940741
+2026-07-15 21:05:36.491 [info] [CloudCode] POST v1internal:loadCodeAssist traceId: 8df8e2c8811f0ac5
+2026-07-15 21:05:37.415 [info] [CloudCode] POST v1internal:fetchAvailableModels traceId: ca2680157de743c1
+2026-07-15 21:10:36.535 [info] [CloudCode] POST v1internal:loadCodeAssist traceId: dd895c8dab9b45b8
+2026-07-15 21:10:37.416 [info] [CloudCode] POST v1internal:recordCodeAssistMetrics traceId: d5bf55b22bad7a0e
+2026-07-15 21:10:37.613 [info] [CloudCode] POST v1internal:fetchAvailableModels traceId: 55d83dd5896d2e11

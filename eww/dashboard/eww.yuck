@@ -5,12 +5,14 @@
 (defpoll DISK :interval "2s" `scripts/disk.sh`)
 (defpoll GPU :interval "2s" `scripts/gpu.sh`)
 (defpoll TEMP :interval "2s" `scripts/temp.sh`)
-(defpoll HOUR :interval "1s" `date +"%I"`)
-(defpoll MIN :interval "1s" `date +"%M"`)
-(defpoll MER :interval "1s" `date +"%p"`)
+(defpoll TIME :interval "1s" `date +"%I:%M %p"`)
+(defpoll DAY :interval "30s" `date +"%A"`)
+(defpoll DDATE :interval "30s" `date +"%b %d"`)
 (defpoll BAT :interval "10s" `cat /sys/class/power_supply/BAT*/capacity 2>/dev/null || echo "100"`)
 (defpoll WIFI :interval "10s" `iwgetid -r 2>/dev/null || echo "N/A"`)
 (defpoll VOLUME :interval "2s" `pactl get-sink-volume @DEFAULT_SINK@ 2>/dev/null | head -1 | awk '{print $5}' | sed 's/%//'`)
+(defpoll SONG :interval "1s" `playerctl metadata title 2>/dev/null || echo "Not Playing"`)
+(defpoll ARTIST :interval "1s" `playerctl metadata artist 2>/dev/null || echo ""`)
 
 (defwindow main
   :stacking "fg"
@@ -18,104 +20,105 @@
   :exclusive false
   :monitor 0
   :geometry (geometry :x "0" :y "0" :width "100%" :height 600 :anchor "top left")
-  (box :class "glass-panel" :orientation "v" :spacing 0 :hexpand true
+  (box :class "dash" :orientation "v" :spacing 0 :hexpand true
 
-    (box :class "top-bar" :orientation "h" :hexpand true
-      (box :orientation "h" :spacing 0
-        (label :text HOUR :class "tb-time")
-        (label :text ":" :class "tb-colon")
-        (label :text MIN :class "tb-time")
-        (label :text " " :class "tb-sep")
-        (label :text MER :class "tb-mer"))
+    ; ── TOP BAR: unified clock + date + system chips ──
+    (box :class "top" :orientation "h" :hexpand true
+      (box :class "clock-card" :orientation "h" :spacing 14
+        (label :text TIME :class "clock-time")
+        (box :orientation "v" :spacing 0
+          (label :text DAY :class "clock-day")
+          (label :text DDATE :class "clock-date")))
       (box :hexpand true)
-      (box :orientation "h" :spacing 8
-        (label :text "" :class "tb-icon")
-        (label :text "${BAT}%" :class "tb-val")
-        (label :text "" :class "tb-icon")
-        (label :text WIFI :class "tb-val")
-        (label :text "" :class "tb-icon")
-        (label :text "${VOLUME}%" :class "tb-val")))
+      (box :orientation "h" :spacing 6
+        (box :class "chip"
+          (label :text "" :class "chip-icon")
+          (label :text "${BAT}%" :class "chip-val"))
+        (box :class "chip"
+          (label :text "" :class "chip-icon")
+          (label :text WIFI :class "chip-val"))
+        (box :class "chip"
+          (label :text "" :class "chip-icon")
+          (label :text "${VOLUME}%" :class "chip-val"))))
 
-    (box :class "divider")
+    ; ── METRIC CARDS: 3 cols x 2 rows ──
+    (box :class "grid" :orientation "v" :spacing 10 :hexpand true :vexpand true
+      (box :orientation "h" :spacing 10 :hexpand true
+        (box :class "mcard" :orientation "v"
+          (label :text "" :class "micon cpu")
+          (label :text "${CPU}%" :class "mval")
+          (label :text "CPU" :class "mlabel")
+          (box :class "mbar-bg"
+            (box :class "mbar-fill cpu" :style "min-width: {CPU}%"))
+          (label :text "Load" :class "msublabel"))
+        (box :class "mcard" :orientation "v"
+          (label :text "" :class "micon ram")
+          (label :text "${RAM}%" :class "mval")
+          (label :text "RAM" :class "mlabel")
+          (box :class "mbar-bg"
+            (box :class "mbar-fill ram" :style "min-width: {RAM}%"))
+          (label :text "Memory" :class "msublabel"))
+        (box :class "mcard" :orientation "v"
+          (label :text "" :class "micon dsk")
+          (label :text "${DISK}%" :class "mval")
+          (label :text "DISK" :class "mlabel")
+          (box :class "mbar-bg"
+            (box :class "mbar-fill dsk" :style "min-width: {DISK}%"))
+          (label :text "Storage" :class "msublabel")))
+      (box :orientation "h" :spacing 10 :hexpand true
+        (box :class "mcard" :orientation "v"
+          (label :text "" :class "micon gpu")
+          (label :text "${GPU}%" :class "mval")
+          (label :text "GPU" :class "mlabel")
+          (box :class "mbar-bg"
+            (box :class "mbar-fill gpu" :style "min-width: {GPU}%"))
+          (label :text "Graphics" :class "msublabel"))
+        (box :class "mcard" :orientation "v"
+          (label :text "" :class "micon tmp")
+          (label :text "${TEMP}°C" :class "mval")
+          (label :text "TEMP" :class "mlabel")
+          (box :class "mbar-bg"
+            (box :class "mbar-fill tmp" :style "min-width: {TEMP}%"))
+          (label :text "Thermal" :class "msublabel"))
+        (box :class "mcard" :orientation "v"
+          (label :text "" :class "micon mus")
+          (label :text SONG :class "mval-sm")
+          (label :text ARTIST :class "mlabel")
+          (box :orientation "h" :spacing 6 :halign "center"
+            (button :class "mbtn" :onclick "playerctl previous"
+              (label :text "" :class "mbtn-icon"))
+            (button :class "mbtn play" :onclick "playerctl play-pause"
+              (label :text "" :class "mbtn-icon play"))
+            (button :class "mbtn" :onclick "playerctl next"
+              (label :text "" :class "mbtn-icon")))
+          (label :text "Now Playing" :class "msublabel"))))
 
-    (box :class "main-panel" :orientation "v" :hexpand true :vexpand true
-      (box :class "main-content" :orientation "v" :spacing 0 :halign "center"
-        (box :class "section" :orientation "v" :spacing 0
-          (label :text "SYSTEM STATS" :class "section-title")
-          (box :class "stat-row"
-            (label :text "" :class "stat-icon")
-            (box :orientation "v" :spacing 3 :hexpand true
-              (box :orientation "h" :spacing 0
-                (label :text "CPU" :class "stat-label")
-                (box :hexpand true)
-                (label :text "${CPU}%" :class "stat-val"))
-              (box :class "bar-bg" :hexpand true
-                (box :class "bar-fill bar-cpu" :style "min-width: {CPU}%"))))
-          (box :class "stat-row"
-            (label :text "" :class "stat-icon")
-            (box :orientation "v" :spacing 3 :hexpand true
-              (box :orientation "h" :spacing 0
-                (label :text "RAM" :class "stat-label")
-                (box :hexpand true)
-                (label :text "${RAM}%" :class "stat-val"))
-              (box :class "bar-bg" :hexpand true
-                (box :class "bar-fill bar-ram" :style "min-width: {RAM}%"))))
-          (box :class "stat-row"
-            (label :text "" :class "stat-icon")
-            (box :orientation "v" :spacing 3 :hexpand true
-              (box :orientation "h" :spacing 0
-                (label :text "DSK" :class "stat-label")
-                (box :hexpand true)
-                (label :text "${DISK}%" :class "stat-val"))
-              (box :class "bar-bg" :hexpand true
-                (box :class "bar-fill bar-dsk" :style "min-width: {DISK}%"))))
-          (box :class "stat-row"
-            (label :text "" :class "stat-icon")
-            (box :orientation "v" :spacing 3 :hexpand true
-              (box :orientation "h" :spacing 0
-                (label :text "GPU" :class "stat-label")
-                (box :hexpand true)
-                (label :text "${GPU}%" :class "stat-val"))
-              (box :class "bar-bg" :hexpand true
-                (box :class "bar-fill bar-gpu" :style "min-width: {GPU}%"))))
-          (box :class "stat-row"
-            (label :text "" :class "stat-icon")
-            (box :orientation "v" :spacing 3 :hexpand true
-              (box :orientation "h" :spacing 0
-                (label :text "TEMP" :class "stat-label")
-                (box :hexpand true)
-                (label :text "${TEMP}°C" :class "stat-val"))
-              (box :class "bar-bg" :hexpand true
-                (box :class "bar-fill bar-tmp" :style "min-width: {TEMP}%")))))
-
-        (box :class "divider")
-
-        (box :class "section" :orientation "v" :spacing 8
-          (label :text " MOUSE ACCELERATION" :class "section-title")
-          (box :class "accel-row" :orientation "h" :spacing 8 :halign "center"
-            (button :class "accel-btn" :onclick "scripts/mouse_accel.sh -0.1; eww update MOUSE_ACCEL=$(scripts/mouse_accel.sh get)"
-              (label :text "" :class "accel-icon"))
-            (scale :value MOUSE_ACCEL :min 0.1 :max 2.0 :step 0.1
-              :onchange "scripts/mouse_accel.sh set {}; eww update MOUSE_ACCEL={}"
-              :class "accel-slider" :hexpand true)
-            (button :class "accel-btn" :onclick "scripts/mouse_accel.sh +0.1; eww update MOUSE_ACCEL=$(scripts/mouse_accel.sh get)"
-              (label :text "" :class "accel-icon")))
-          (label :text "${MOUSE_ACCEL}x" :class "accel-val"))
-
-        (box :class "divider")
-
-        (box :class "section" :orientation "v" :spacing 8
-          (label :text "ACTIONS" :class "section-title")
-          (box :orientation "h" :spacing 12 :space-evenly true
-            (button :class "action-btn" :onclick "kitty"
-              (box :orientation "v" :spacing 4 :halign "center"
-                (label :text "" :class "action-icon")
-                (label :text "Terminal" :class "action-label")))
-            (button :class "action-btn" :onclick "thunar"
-              (box :orientation "v" :spacing 4 :halign "center"
-                (label :text "" :class "action-icon")
-                (label :text "Files" :class "action-label")))
-            (button :class "action-btn danger" :onclick "rofi -show power-menu"
-              (box :orientation "v" :spacing 4 :halign "center"
-                (label :text "" :class "action-icon")
-                (label :text "Power" :class "action-label")))))))))
+    ; ── BOTTOM: mouse slider + actions ──
+    (box :class "bot" :orientation "v" :spacing 8
+      (box :class "mouse-row" :orientation "h" :spacing 8
+        (label :text "" :class "mouse-icon")
+        (scale :value MOUSE_ACCEL :min 0.1 :max 2.0 :step 0.1
+          :onchange "scripts/mouse_accel.sh set {}; eww update MOUSE_ACCEL={}"
+          :class "mscale" :hexpand true)
+        (label :text "${MOUSE_ACCEL}x" :class "mouse-val"))
+      (box :orientation "h" :spacing 8 :space-evenly true
+        (button :class "abtn" :onclick "kitty"
+          (box :orientation "v" :spacing 1 :halign "center"
+            (label :text "" :class "abtn-icon")
+            (label :text "Terminal" :class "abtn-label")))
+        (button :class "abtn" :onclick "thunar"
+          (box :orientation "v" :spacing 1 :halign "center"
+            (label :text "" :class "abtn-icon")
+            (label :text "Files" :class "abtn-label")))
+        (button :class "abtn" :onclick "firefox"
+          (box :orientation "v" :spacing 1 :halign "center"
+            (label :text "" :class "abtn-icon")
+            (label :text "Browser" :class "abtn-label")))
+        (button :class "abtn" :onclick "code"
+          (box :orientation "v" :spacing 1 :halign "center"
+            (label :text "" :class "abtn-icon")
+            (label :text "Code" :class "abtn-label")))
+        (button :class "abtn danger" :onclick "rofi -show power-menu"
+          (box :orientation "v" :spacing 1 :halign "center"
+            (label :text "" :class "abtn-icon")
+            (label :text "Power" :class "abtn-label")))))))

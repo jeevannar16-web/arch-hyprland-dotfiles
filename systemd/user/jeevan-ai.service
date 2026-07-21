@@ -1,0 +1,15 @@
+[Unit]
+Description=Jeevan AI — Personal assistant server
+After=network.target sound.target
+
+[Service]
+Type=exec
+Environment=DISPLAY=:1
+Environment=WAYLAND_DISPLAY=wayland-1
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+ExecStart=/home/Jeevan/.config/jeevan-ai/venv/bin/python3 -u /home/Jeevan/.config/jeevan-ai/jeevan-ai.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

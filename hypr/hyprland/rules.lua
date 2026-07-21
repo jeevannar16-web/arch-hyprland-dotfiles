@@ -67,6 +67,12 @@ hl.window_rule({match = {title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)
 hl.window_rule({match = {title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" }, float = true})
 hl.window_rule({match = {title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" }, pin = true})
 
+-- Transcreen
+hl.window_rule({match = {class = "^(Transcreen)$" }, float = true})
+hl.window_rule({match = {class = "^(Transcreen)$" }, center = true})
+hl.window_rule({match = {class = "^(Transcreen)$" }, size = {"(monitor_w*0.6)", "(monitor_h*0.6)"} })
+hl.window_rule({match = {class = "^(Transcreen)$" }, pin = true})
+
 -- Screen sharing
 hl.window_rule({match = {title = ".*is sharing (a window|your screen).*" }, float = true})
 hl.window_rule({match = {title = ".*is sharing (a window|your screen).*" }, pin = true})
