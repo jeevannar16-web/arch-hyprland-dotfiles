@@ -131,7 +131,7 @@ nano ~/.config/hypr/custom/keybinds.lua
 
 Add a line like:
 ```lua
-hl.bind("SUPER+B", hl.dsp.exec_cmd("firefox"), {description = "Open Firefox"} )
+hl.bind("SUPER+B", hl.dsp.exec_cmd("qutebrowser"), {description = "Open qutebrowser"} )
 ```
 
 Then reload:

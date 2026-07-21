@@ -359,7 +359,7 @@ hl.bind("SUPER+R", hl.dsp.exec_cmd("wofi --show drun"), {description = "App Laun
   │         ┌──────────────────────────┐                    │
   │         │  fire█                   │  ← no icon,        │
   │         ├──────────────────────────┤    just text        │
-  │         │  firefox                 │                     │
+  │         │  qutebrowser              │                     │
   │         │  thunderbird             │                     │
   │         └──────────────────────────┘                    │
   │                                                          │

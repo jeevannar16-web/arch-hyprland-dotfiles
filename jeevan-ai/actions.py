@@ -226,7 +226,7 @@ WEBSITES = {
 # ── Fallback: open any app ─────────────────────────────────────────────
 FALLBACK_APPS = {
     "kitty": "kitty", "terminal": "kitty", "term": "kitty",
-    "browser": "opera", "firefox": "firefox", "chrome": "google-chrome-stable",
+    "browser": "opera", "chrome": "google-chrome-stable",
     "upira": "opera", "upeera": "opera", "opera": "opera",
     "files": "dolphin", "dolphin": "dolphin", "thunar": "thunar",
     "code": "code", "nvim": "kitty -e nvim", "neovim": "kitty -e nvim",
