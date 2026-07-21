@@ -4,7 +4,7 @@ You are continuing work on Jeevan's Arch/Hyprland dotfiles repo. Read this first
 
 ## Repo
 - `~/.config/` is the git repo root → `https://github.com/jeevannar16-web/arch-hyprland-dotfiles`
-- Public repo, already initialized, remote set. Just `git add -A && git commit -m "msg" && git push`
+- Private repo, already initialized, remote set. Just `git add -A && git commit -m "msg" && git push`
 - `.gitignore` already configured — don't modify unless adding new exclusions
 
 ## System constraints
@@ -71,8 +71,7 @@ All the critical ones:
 - Dashboard polish: user wants professional look, iterate on this
 
 ## Workflow rules
-1. Always update SESSION_SUMMARY.md when making significant changes
-2. Only commit when user asks
-3. Push after every commit
-4. Ask before installing new large packages (>100MB)
-5. Keep this file updated as the system evolves
+1. Only commit when user asks
+2. Push after every commit
+3. Ask before installing new large packages (>100MB)
+4. Keep this file updated as the system evolves

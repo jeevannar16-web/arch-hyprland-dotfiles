@@ -111,6 +111,14 @@ guvcview2/
 # Personal images in EWW
 eww/*/images/profile.jpg
 
+# AI session transcripts (personal conversation history)
+CONVERSATION.md
+SESSION_LOG.md
+SESSION_SUMMARY.md
+
+# Editor artifacts
+micro/buffers/
+
 # Discord/Vencord
 vesktop/
 ii.backup-20260712/
