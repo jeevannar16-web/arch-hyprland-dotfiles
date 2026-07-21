@@ -15,7 +15,6 @@
 ```
 SHELL               TYPE              INSTALL TIME    SUDO NEEDED   EASY?     GITHUB
 ═══════════════════════════════════════════════════════════════════════════════════════════
-Ambxst              Quickshell (QML)    2-3 minutes     No (curl)    ✅        Axenide/ax-shell
 II                  Quickshell (QML)    2-3 minutes     No (AUR)     ✅        clsty/illogical-impulse
 DMS                 Quickshell (QML)    2-3 minutes     Yes (pacman) ✅        AvengeMedia/DankMaterialShell
 ───────────────────────────────────────────────────────────────────────────────────────────
@@ -75,8 +74,8 @@ DMS                 Quickshell (QML)    2-3 minutes     Yes (pacman) ✅        
                ┌─────────────────────┼─────────────────────┐
                ▼                     ▼                     ▼
      ┌─────────────────────┐ ┌───────────────┐ ┌─────────────────────┐
-     │   QUICKSHELL SHELLS │ │  EWW OVERLAY │ │  FABRIC / NATIVE    │
-     │  (II, Ambxst, DMS)  │ │ (dashboard)  │ │  shells (not here)  │
+      │   QUICKSHELL SHELLS │ │  EWW OVERLAY │ │  FABRIC / NATIVE    │
+      │  (II, DMS)  │ │ (dashboard)  │ │  shells (not here)  │
      │                     │ │               │ │                     │
      │  ★ Instant switch   │ │  On-demand   │ │  Need compile/      │
      │  ★ Same process     │ │  overlay     │ │  install (slow)     │
@@ -89,7 +88,7 @@ DMS                 Quickshell (QML)    2-3 minutes     Yes (pacman) ✅        
 ## ▸ SPEED COMPARISON — WHY THE DIFFERENCE?
 
 ```
-QUICKSHELL SHELLS (II, Ambxst, DMS)
+QUICKSHELL SHELLS (II, DMS)
 ═══════════════════════════════════════════════════════════════
   Switch time:  ~2 seconds
   Why so fast?  All share the same `qs` process.
@@ -137,50 +136,9 @@ FEATURE RATING       ████░░ 40%   ██████████ 100
 ## ▸ AMBXST — ALL 9 PRESETS VISUALIZED
 
 ```
-PRESET            BAR POSITION        DOCK THEME       BAR STYLE
-══════════════════════════════════════════════════════════════════
-Ambxst Default    ─── Top ───         Default          Default
-Caelestiax        │ Left │            Default          Squished
-Dotsquared        ─── Top ───         Floating          Squished
-Frutiger Aero     ─── Top ───         Floating          Default
-Frutiger Aqua     ── Bottom ──        Integrated        Default
-GNOME             ─── Top ───         Floating          Default
-Liquid Glass      ─── Top ───         Floating          Default
-Manga             ─── Top ───         Default           Default
-Retro             ── Bottom ──        Integrated        Default
-```
-
-### How Each Preset Looks
-
-```
-█ Ambxst Default  →  Standard top bar + bottom dock. Clean baseline.
-█ Caelestiax      →  Bar on LEFT side. Squished pills. Different vibe.
-█ Dotsquared      →  Top bar (squished) + FLOATING dock (detached icons).
-█ Frutiger Aero   →  Top bar + Floating dock. Teal/cyan aesthetic.
-█ Frutiger Aqua   →  Bar on BOTTOM + Dock INTEGRATED into bar. Aqua tones.
-█ GNOME           →  Top bar + Floating dock + Frame. GNOME-inspired layout.
-█ Liquid Glass    →  Top bar + Floating dock. Glassy translucent look.
-█ Manga           →  Top bar + Default dock + Frame. Clean & simple.
-█ Retro           →  Bar on BOTTOM + Dock integrated + Frame + border.
-```
-
-### Apply a Preset
-
-```bash
-ambxst-preset "Preset Name"
-# or use: Super+Shift+C → Presets tab → Click a preset
-
-# List all available:
-ambxst-preset
-```
-
 ---
 
 ## ▸ NOT INSTALLED — FOR REFERENCE
-
-```
-
-```
 
 ---
 
@@ -235,19 +193,7 @@ ambxst-preset
 ```bash
 # Switch between installed shells
 Super+Shift+I    →  II (github.com/clsty/illogical-impulse)
-Super+Shift+A    →  Ambxst (github.com/Axenide/ax-shell)
 dms run          →  DMS (github.com/AvengeMedia/DankMaterialShell)
-
-# Switch Ambxst themes
-ambxst-preset                          # List all presets
-ambxst-preset "Frutiger Aqua"          # Apply a theme
-ambxst-preset "Ambxst Default"         # Back to default
-
-# Reload current shell
-ambxst reload                          # Reload Ambxst
-
-# See what's active
-cat ~/.config/ambxst/config/.active_preset
 ```
 
 ---
@@ -260,6 +206,5 @@ cat ~/.config/ambxst/config/.active_preset
 📄 COMPOSITORS.md     →  Wayland compositors compared
 📄 WIDGETS.md         →  Widget engines (Quickshell, EWW, etc.)
 📄 MY_TOOLS.md        →  Every tool installed on this system
-📄 AMBXST_GUIDE.md    →  Ambxst-specific instructions
 📄 KNOWLEDGE_BASE.md  →  Linux learning resources
 ```

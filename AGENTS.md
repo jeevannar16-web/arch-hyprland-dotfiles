@@ -22,14 +22,7 @@ All Quickshell-based = instant switch (~2 seconds). No build/install needed.
 | Shell | Switch | Config Location | GitHub |
 |-------|--------|----------------|--------|
 | **II** (daily driver) | `Super+Shift+I` or `qs -c ii` | `~/.config/quickshell/ii/` | [illogical-impulse](https://github.com/clsty/illogical-impulse) |
-| **Ambxst** (rich, 9 presets) | `Super+Shift+A` or `ambxst` | `~/.config/ambxst/` (12 JSON) | [ax-shell](https://github.com/Axenide/ax-shell) |
 | **DMS** (Material Design) | `dms run` | `~/.config/DankMaterialShell/` | [DankMaterialShell](https://github.com/AvengeMedia/DankMaterialShell) |
-
-Ambxst preset switcher: `~/.local/bin/ambxst-preset "Preset Name"`
-- 9 presets: Ambxst Default, Caelestiax, Dotsquared, Frutiger Aero, Frutiger Aqua, GNOME, Liquid Glass, Manga, Retro
-- Each has different bar position (top/left/bottom), dock theme (default/floating/integrated), colors
-
-Keybinds for switching defined in `hypr/custom/keybinds.lua`
 
 ### EWW dashboard
 Binary at `~/.local/bin/eww` (v0.5.0, cargo-built). Config at `~/.config/eww/dashboard/`.
@@ -67,7 +60,6 @@ All the critical ones:
 
 ## Recent changes (Jul 12 2026)
 - II shell: fully restored from backup (ii-vynx overlay removed), fixed bar hiding, notification popup schema mismatch, AI model crashes, missing translation/wallpaper files
-- Ambxst: installation verified, all 9 presets cycled and working, wallpaper picker tested, all features functional
 - DMS: confirmed installed at `/usr/bin/dms`, config at `~/.config/DankMaterialShell/`
 - Docs revamped: README.md, DESKTOP_SHELLS.md, AGENTS.md updated with current state
 

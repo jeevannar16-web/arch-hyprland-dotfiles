@@ -21,7 +21,7 @@
 [![Shell](https://img.shields.io/badge/Shell-Fish-🐟-a6e3a1?style=for-the-badge&logo=gnubash&logoColor=white)](https://fishshell.com)
 [![Desktop](https://img.shields.io/badge/Desktop-II_daily-🎨-f38ba8?style=for-the-badge)](https://ii.clsty.link/en/ii-qs/01setup/)
 [![Shells](https://img.shields.io/badge/Shells-4_installed-🟢-a6e3a1?style=for-the-badge)]()
-[![Theme](https://img.shields.io/badge/Themes-9_Ambxst-🟡-f9e2af?style=for-the-badge)]()
+[![Theme](https://img.shields.io/badge/Themes-Multiple-🟡-f9e2af?style=for-the-badge)]()
 [![AI](https://img.shields.io/badge/AI-Ollama_+_Jarvis-🔵-89b4fa?style=for-the-badge)]()
 [![OS](https://img.shields.io/badge/OS-Arch-🔵-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)](https://archlinux.org)
 [![License](https://img.shields.io/badge/License-MIT-📜-f9e2af?style=for-the-badge)](LICENSE)
@@ -50,9 +50,8 @@ Hey there! 👋 This repo is **two things in one**:
 │       Hyprland animations + choice of shells = best-looking desktop          │
 │       without spending hours on r/unixporn.                                  │
 │                                                                              │
-│  🎯  "I want CHOICE."  →  4 desktop shells, 9 Ambxst themes                 │
- │       Switch between II / Ambxst / DMS.                                        │
-│       Change Ambxst themes with one command.                                 │
+│  🎯  "I want CHOICE."  →  3 desktop shells, many themes                     │
+ │       Switch between II / DMS.                                               │
 │                                                                              │
 │  🎯  "I want AI on my desktop."  →  Ollama + Jarvis                         │
 │       Local AI chat + voice assistant. No cloud dependency.                  │
@@ -73,8 +72,7 @@ Hey there! 👋 This repo is **two things in one**:
 | "I switched to Fish and never looked back. It just works." | — Every Fish user ever |
 |---|---|
 | "Hyprland made me enjoy using my computer again." | — r/unixporn regular |
-| "Ambxst's 9 built-in themes are incredible." | — Ambxst user |
-| "Having 4 shells I can switch instantly is a game-changer." | — Quickshell user |
+| "Having 3 shells I can switch instantly is a game-changer." | — Quickshell user |
 | "Arch taught me more about Linux in a week than Ubuntu did in a year." | — Arch user |
 
 ---
@@ -86,12 +84,12 @@ Hey there! 👋 This repo is **two things in one**:
 | [🐧 Distros](#distros) | What is a Linux distro? Arch vs Ubuntu vs Fedora |
 | [🪟 Display Servers](#display) | Wayland vs X11, compositors explained |
 | [🏗️ Architecture](#architecture) | How Hyprland + Quickshell + shells fit together |
-| [🖥️ Desktop Shells](#shells) | II vs Ambxst vs DMS — which one for you |
+| [🖥️ Desktop Shells](#shells) | II vs DMS — which one for you |
 | [🤖 AI Tools](#ai) | Ollama local AI + Jarvis voice assistant |
 | [📊 EWW Dashboard](#eww) | System overlay with 3 layouts |
-| [🎯 3 Bars Compared](#bars) | II vs Ambxst vs DMS — which bar for you |
-| [🌺 9 Ambxst Presets](#presets) | All themes with bar position + dock style |
-| [✨ Features](#features) | Keyboard shortcuts, shell switching, AI, themes |
+| [🎯 3 Bars Compared](#bars) | II vs DMS — which bar for you |
+| [✨ Features](#features) | Keyboard shortcuts, shell switching, AI |
+| [✨ Features](#features) | Keyboard shortcuts, shell switching, AI |
 | [🗺️ Repo Map](#repo) | Every directory and file explained |
 | [📚 Learn](#learn) | Learning path — where to go from here |
 | [⌨️ Shortcuts](KEYBINDS.md) | Complete keyboard shortcut reference |
@@ -208,8 +206,8 @@ Hey there! 👋 This repo is **two things in one**:
               ┌───────────────────────────────────────────────────────┐
               │                QUICKSHELL (Engine)                     │
               │    ┌──────────┐  ┌──────────┐  ┌──────────┐          │
-              │    │ 🎯 II   │  │ 🌺 Ambxst│  │ 🌸 DMS  │  switch   │
-              │    │ daily    │  │ 9 themes │  │ Material │  in ~2s  │
+               │    │ 🎯 II   │  │ 🌸 DMS  │  switch   │
+               │    │ daily    │  │ Material │  in ~2s  │
               │    └──────────┘  └──────────┘  └──────────┘          │
               └────────────────────────┬──────────────────────────────┘
                                        │
@@ -230,7 +228,7 @@ Hey there! 👋 This repo is **two things in one**:
                └──────────────────────────────────────────────────────┘
 ```
 
-**💡 The Quickshell Analogy** — Quickshell is the engine (like Chrome). **II**, **Ambxst**, and **DMS** are websites that run inside it. Switch in ~2 seconds.
+**💡 The Quickshell Analogy** — Quickshell is the engine (like Chrome). **II** and **DMS** are websites that run inside it. Switch in ~2 seconds.
 
 > 📖 [DESKTOP_SHELLS.md](DESKTOP_SHELLS.md) — all shells compared with features table
 
@@ -241,7 +239,6 @@ Hey there! 👋 This repo is **two things in one**:
 ```
 SHELL              INSTALL TIME     SUDO?     EASY?     RESOURCE (GitHub)
 ══════════════════════════════════════════════════════════════════════════════════════
-Ambxst               2-3 minutes    No        ✅        github.com/Axenide/ax-shell
 II (via AUR)         2-3 minutes    No        ✅        github.com/clsty/illogical-impulse
 DMS                 2-3 minutes    Yes       ✅        github.com/AvengeMedia/DankMaterialShell
 ```
@@ -277,39 +274,14 @@ DMS                 2-3 minutes    Yes       ✅        github.com/AvengeMedia/D
 │                     │   ✓ Weather         │                    │             │
 │                     │   ✓ tmux manager    │                    │             │
 ├─────────────────────┴─────────────────────┴────────────────────┤
-│  Switch: Super+Shift+I  │  Super+Shift+A  │  dms run  │
-GitHub: [II](https://github.com/clsty/illogical-impulse)  │  [Ambxst](https://github.com/Axenide/ax-shell)  │  [DMS](https://github.com/AvengeMedia/DankMaterialShell)  │
+│  Switch: Super+Shift+I  │  dms run  │
+GitHub: [II](https://github.com/clsty/illogical-impulse)  │  [DMS](https://github.com/AvengeMedia/DankMaterialShell)  │
 └────────────────────────────────────────────────────────────────┘
 ```
 
 > 📖 **Full guide:** [`DESKTOP_SHELLS.md`](DESKTOP_SHELLS.md) — side-by-side comparison, feature table, speed explanation, decision tree
 
 ---
-
-## 🌺 Ambxst — All 9 Theme Presets
-<a id="presets"></a>
-
-Switch instantly between these looks with `ambxst-preset "Name"`:
-
-| # | Preset | Bar | Dock | Style |
-|---|---|---|---|---|
-| 1 | **Ambxst Default** | Top | Default | Original look |
-| 2 | **Caelestiax** | Left | Default | Side bar, squished |
-| 3 | **Dotsquared** | Top | Floating | Floating dock |
-| 4 | **Frutiger Aero** | Top | Floating | Teal/cyan |
-| 5 | **Frutiger Aqua** | Bottom | Integrated | Teal+gold |
-| 6 | **GNOME** | Top | Floating | GNOME-like |
-| 7 | **Liquid Glass** | Top | Floating | Glassy |
-| 8 | **Manga** | Top | Default | Clean, framed |
-| 9 | **Retro** | Bottom | Integrated | Vintage frame |
-
-```bash
-ambxst-preset                    # List all
-ambxst-preset "Frutiger Aqua"   # Apply
-ambxst-preset "Ambxst Default"  # Back to default
-```
-
-Also: `Super+Shift+C` → Config → Presets tab → Click any preset
 
 ---
 
@@ -320,18 +292,18 @@ Also: `Super+Shift+C` → Config → Presets tab → Click any preset
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                         AI ON THIS SYSTEM                                   │
 ├──────────────────────────┬──────────────────────────┬───────────────────────┤
-│  🦙 OLLAMA               │  🗣️ JARVIS               │  🤖 AMBXST AI        │
-│                          │                          │                       │
-│  Local AI on your PC     │  Voice assistant         │  In-shell AI when     │
-│  No internet needed      │  Two modes:              │  Ambxst is running    │
-│                          │  • Regex (Super+H)       │  (Super+A)            │
-│  Model:                  │  • AI (Super+J)          │                       │
-│  qwen2.5-coder:1.5b      │                          │                       │
-│                          │  Engine: Groq + Whisper  │                       │
-│  Commands:               │                          │                       │
-│  • ollama-chat (Super+K) │  Config: ~/.config/jarvis│                       │
-│  • code-assist (S+Shift+K)│                         │                       │
-└──────────────────────────┴──────────────────────────┴───────────────────────┘
+│  🦙 OLLAMA               │  🗣️ JEEVAN AI           │
+│                          │                          │
+│  Local AI on your PC     │  Voice assistant         │
+│  No internet needed      │  AI + commands           │
+│                          │                          │
+│  Model:                  │  Engine: Groq + Whisper  │
+│  qwen2.5-coder:1.5b      │                          │
+│                          │                          │
+│  Commands:               │                          │
+│  • ollama-chat (Super+K) │  Config: ~/.config/jeevan-ai│
+│  • code-assist (S+Shift+K)│                         │
+└──────────────────────────┴──────────────────────────┘
 ```
 
 > 📖 **Full guide:** [`AI_GUIDE.md`](AI_GUIDE.md) — Ollama setup, Jarvis commands, API key setup
@@ -407,9 +379,8 @@ Binary: `~/.local/bin/eww` · Config: `~/.config/eww/dashboard/`
 
 | | Feature | What It Does |
 |---|---|---|
-| ⚡ | **4 Shells, Instant Switch** | `Super+Shift+I/A/S` or `dms run` — switch in ~2 seconds |
-| 🎨 | **9 Theme Presets** | `ambxst-preset "Name"` — change bar/dock/colors instantly |
-| 🤖 | **Local AI Chat** | `Super+K` → Ollama, runs locally on your PC |
+| ⚡ | **3 Shells, Instant Switch** | `Super+Shift+I` or `dms run` — switch in ~2 seconds |
+| 🤖 | **Local AI Chat** | Ollama, runs locally on your PC |
 | 🗣️ | **Voice Assistant** | `Super+H` (commands) / `Super+J` (AI chat) |
 | 📊 | **System Dashboard** | `Super+E` → EWW overlay with stats |
 | 🖼️ | **Wallpaper Tools** | `Super+W` (random) / `Super+,` (picker) |
@@ -428,9 +399,7 @@ Binary: `~/.local/bin/eww` · Config: `~/.config/eww/dashboard/`
 │
 ├── 🖥️  DESKTOP SHELLS
 │   ├── quickshell/ii/                  II shell config (daily driver)
-│   ├── ambxst/config/                  Ambxst shell (12 JSON files)
- │   │   └── *.json                      theme, bar, dock, notch, etc.
- │   ├── DankMaterialShell/              DMS shell config
+│   ├── DankMaterialShell/              DMS shell config
  │   │
 ├── 🤖  AI TOOLS
 │   ├── jarvis/                         Voice assistant scripts + API keys
@@ -469,7 +438,6 @@ Binary: `~/.local/bin/eww` · Config: `~/.config/eww/dashboard/`
 │   ├── FILE_GUIDE.md                   Each file explained
 │   ├── DIRECTORY_GUIDE.md              Linux filesystem 101
 │   ├── AGENTS.md                       AI agent handoff
-│   └── AMBXST_GUIDE.md                 Ambxst details
 ```
 
 ---
@@ -480,7 +448,6 @@ Binary: `~/.local/bin/eww` · Config: `~/.config/eww/dashboard/`
 | Date | What | Details |
 |---|---|---|
 | Jul 12 | **II shell restored** | Removed ii-vynx overlay, restored from backup. Fixed bar hiding, AI crashes, missing translation/wallpaper files |
-| Jul 12 | **Ambxst explored** | All 9 presets tested. Wallpaper picker, dashboard, AI, clipboard, emoji, notes, tools all verified working |
 | Jul 12 | **DMS verified** | Confirmed installed at `/usr/bin/dms`. Config at `~/.config/DankMaterialShell/` |
 
 | Jul 12 | **Docs revamped** | README.md · DESKTOP_SHELLS.md · AGENTS.md — all updated with current state |

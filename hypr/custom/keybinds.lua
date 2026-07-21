@@ -15,16 +15,10 @@ hl.bind("CTRL + SHIFT + B", hl.dsp.exec_cmd("playerctl position 0"), { descripti
 hl.bind("ALT + J", hl.dsp.exec_cmd("$HOME/.local/bin/jeevan-ai-ui"), { description = "Jeevan AI" })
 
 
--- Ambxst keybinds (only effective when Ambxst is running)
-hl.bind("SUPER + A", hl.dsp.exec_cmd("$HOME/.local/bin/ambxst run dashboard"), { description = "Ambxst: Dashboard" })
-hl.bind("SUPER + D", hl.dsp.exec_cmd("$HOME/.local/bin/ambxst run launcher"), { description = "Ambxst: Launcher" })
-hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd("killall quickshell qs 2>/dev/null; sleep 0.4; nohup ambxst >/dev/null 2>&1 &"), { description = "Ambxst: Launch shell" })
 hl.bind("SUPER + SHIFT + I", hl.dsp.exec_cmd("killall quickshell qs 2>/dev/null; sleep 0.4; nohup qs -c ii >/dev/null 2>&1 &"), { description = "II: Launch shell" })
 
 hl.bind("SUPER + code:35", hl.dsp.exec_cmd("$HOME/.local/bin/cycle-shell next"), { description = "Shell: Cycle next" })
 hl.bind("SUPER + code:34", hl.dsp.exec_cmd("$HOME/.local/bin/cycle-shell prev"), { description = "Shell: Cycle previous" })
-hl.bind("SUPER + ALT + code:35", hl.dsp.exec_cmd("$HOME/.local/bin/cycle-ambxst next"), { description = "Ambxst: Cycle preset next" })
-hl.bind("SUPER + ALT + code:34", hl.dsp.exec_cmd("$HOME/.local/bin/cycle-ambxst prev"), { description = "Ambxst: Cycle preset previous" })
 hl.bind("SUPER + SHIFT + D", hl.dsp.exec_cmd("qs -c ii ipc call dock toggle"), { description = "II: Toggle dock" })
 
 hl.bind("SUPER + U", hl.dsp.exec_cmd("$HOME/.local/bin/dolphin-dark"), { description = "File Manager: Dolphin" })
