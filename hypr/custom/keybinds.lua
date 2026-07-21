@@ -16,6 +16,7 @@ hl.bind("ALT + J", hl.dsp.exec_cmd("$HOME/.local/bin/jeevan-ai-ui"), { descripti
 
 
 hl.bind("SUPER + SHIFT + I", hl.dsp.exec_cmd("killall quickshell qs 2>/dev/null; sleep 0.4; nohup qs -c ii >/dev/null 2>&1 &"), { description = "II: Launch shell" })
+hl.bind("SUPER + SHIFT + M", hl.dsp.exec_cmd("killall quickshell qs 2>/dev/null; sleep 0.4; nohup dms run >/dev/null 2>&1 &"), { description = "DMS: Launch shell" })
 
 hl.bind("SUPER + code:35", hl.dsp.exec_cmd("$HOME/.local/bin/cycle-shell next"), { description = "Shell: Cycle next" })
 hl.bind("SUPER + code:34", hl.dsp.exec_cmd("$HOME/.local/bin/cycle-shell prev"), { description = "Shell: Cycle previous" })
