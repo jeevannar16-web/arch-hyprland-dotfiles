@@ -17,9 +17,7 @@ SHELL               TYPE              INSTALL TIME    SUDO NEEDED   EASY?     GI
 ═══════════════════════════════════════════════════════════════════════════════════════════
 Ambxst              Quickshell (QML)    2-3 minutes     No (curl)    ✅        Axenide/ax-shell
 II                  Quickshell (QML)    2-3 minutes     No (AUR)     ✅        clsty/illogical-impulse
-Tripathiji          Quickshell (QML)    2-3 minutes     No (git)     ✅        tripathiji1312/quickshell
 DMS                 Quickshell (QML)    2-3 minutes     Yes (pacman) ✅        AvengeMedia/DankMaterialShell
-sshell              Quickshell (QML)    2-3 minutes     No (manual)  ✅        (extracted from II)
 ───────────────────────────────────────────────────────────────────────────────────────────
 ```
 
@@ -91,7 +89,7 @@ sshell              Quickshell (QML)    2-3 minutes     No (manual)  ✅        
 ## ▸ SPEED COMPARISON — WHY THE DIFFERENCE?
 
 ```
-QUICKSHELL SHELLS (II, Ambxst, Tripathiji, DMS, sshell)
+QUICKSHELL SHELLS (II, Ambxst, DMS)
 ═══════════════════════════════════════════════════════════════
   Switch time:  ~2 seconds
   Why so fast?  All share the same `qs` process.
@@ -238,8 +236,6 @@ ambxst-preset
 # Switch between installed shells
 Super+Shift+I    →  II (github.com/clsty/illogical-impulse)
 Super+Shift+A    →  Ambxst (github.com/Axenide/ax-shell)
-Super+Shift+S    →  sshell (minimal, extracted from II)
-Super+Shift+T    →  Tripathiji (github.com/tripathiji1312/quickshell)
 dms run          →  DMS (github.com/AvengeMedia/DankMaterialShell)
 
 # Switch Ambxst themes

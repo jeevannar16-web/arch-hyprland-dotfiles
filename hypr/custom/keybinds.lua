@@ -20,8 +20,6 @@ hl.bind("SUPER + A", hl.dsp.exec_cmd("$HOME/.local/bin/ambxst run dashboard"), {
 hl.bind("SUPER + D", hl.dsp.exec_cmd("$HOME/.local/bin/ambxst run launcher"), { description = "Ambxst: Launcher" })
 hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd("killall quickshell qs 2>/dev/null; sleep 0.4; nohup ambxst >/dev/null 2>&1 &"), { description = "Ambxst: Launch shell" })
 hl.bind("SUPER + SHIFT + I", hl.dsp.exec_cmd("killall quickshell qs 2>/dev/null; sleep 0.4; nohup qs -c ii >/dev/null 2>&1 &"), { description = "II: Launch shell" })
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("killall quickshell qs 2>/dev/null; sleep 0.4; nohup qs -p $HOME/.config/quickshell/sshell/shell.qml >/dev/null 2>&1 &"), { description = "sshell: Launch shell" })
-hl.bind("SUPER + SHIFT + T", hl.dsp.exec_cmd("killall quickshell qs 2>/dev/null; sleep 0.4; nohup qs -c tripathiji >/dev/null 2>&1 &"), { description = "Tripathiji: Launch shell" })
 
 hl.bind("SUPER + code:35", hl.dsp.exec_cmd("$HOME/.local/bin/cycle-shell next"), { description = "Shell: Cycle next" })
 hl.bind("SUPER + code:34", hl.dsp.exec_cmd("$HOME/.local/bin/cycle-shell prev"), { description = "Shell: Cycle previous" })

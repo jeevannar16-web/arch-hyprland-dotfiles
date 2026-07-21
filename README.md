@@ -51,7 +51,7 @@ Hey there! 👋 This repo is **two things in one**:
 │       without spending hours on r/unixporn.                                  │
 │                                                                              │
 │  🎯  "I want CHOICE."  →  4 desktop shells, 9 Ambxst themes                 │
-│       Switch between II / Ambxst / DMS / sshell / Tripathiji / Rumda.        │
+ │       Switch between II / Ambxst / DMS.                                        │
 │       Change Ambxst themes with one command.                                 │
 │                                                                              │
 │  🎯  "I want AI on my desktop."  →  Ollama + Jarvis                         │
@@ -86,7 +86,7 @@ Hey there! 👋 This repo is **two things in one**:
 | [🐧 Distros](#distros) | What is a Linux distro? Arch vs Ubuntu vs Fedora |
 | [🪟 Display Servers](#display) | Wayland vs X11, compositors explained |
 | [🏗️ Architecture](#architecture) | How Hyprland + Quickshell + shells fit together |
-| [🖥️ Desktop Shells](#shells) | II vs Ambxst vs DMS vs sshell — which one for you |
+| [🖥️ Desktop Shells](#shells) | II vs Ambxst vs DMS — which one for you |
 | [🤖 AI Tools](#ai) | Ollama local AI + Jarvis voice assistant |
 | [📊 EWW Dashboard](#eww) | System overlay with 3 layouts |
 | [🎯 3 Bars Compared](#bars) | II vs Ambxst vs DMS — which bar for you |
@@ -244,9 +244,6 @@ SHELL              INSTALL TIME     SUDO?     EASY?     RESOURCE (GitHub)
 Ambxst               2-3 minutes    No        ✅        github.com/Axenide/ax-shell
 II (via AUR)         2-3 minutes    No        ✅        github.com/clsty/illogical-impulse
 DMS                 2-3 minutes    Yes       ✅        github.com/AvengeMedia/DankMaterialShell
-sshell               2-3 minutes    No        ✅        Manually extracted from II
-Tripathiji           2-3 minutes    No        ✅        github.com/tripathiji1312/quickshell
-Rumda                2-3 minutes    No        ✅        github.com/Nytril-ark/rumda
 ```
 
 **Why the difference?** Quickshell shells are just config files + QML. No compilation.
@@ -263,7 +260,7 @@ Rumda                2-3 minutes    No        ✅        github.com/Nytril-ark/r
 └──────────────────────────────────────────────────────────────────────────────┘
 
 ┌─────────────────────┬─────────────────────┬────────────────────┬─────────────┐
-│   🎯 II             │   🌺 AMBXST          │   🌸 DMS          │  sshell     │
+ │   🎯 II             │   🌺 AMBXST          │   🌸 DMS          │
 │   ★ DAILY DRIVER    │   9 theme presets   │   Material Design │  Minimal    │
 │                     │                     │                    │             │
 │   ✓ Simple top bar  │   ✓ Full dashboard  │   ✓ Workspace dots│  Just a bar │
@@ -279,10 +276,10 @@ Rumda                2-3 minutes    No        ✅        github.com/Nytril-ark/r
 │                     │   ✓ Power menu      │                    │             │
 │                     │   ✓ Weather         │                    │             │
 │                     │   ✓ tmux manager    │                    │             │
-├─────────────────────┴─────────────────────┴────────────────────┴─────────────┤
-│  Switch: Super+Shift+I  │  Super+Shift+A  │  dms run  │  Super+Shift+S  │  Super+Shift+T  │  Super+Shift+R
-GitHub: [II](https://github.com/clsty/illogical-impulse)  │  [Ambxst](https://github.com/Axenide/ax-shell)  │  [DMS](https://github.com/AvengeMedia/DankMaterialShell)  │  ─  │  [Tripathiji](https://github.com/tripathiji1312/quickshell)  │  [Rumda](https://github.com/Nytril-ark/rumda)    │
-└──────────────────────────────────────────────────────────────────────────────┘
+├─────────────────────┴─────────────────────┴────────────────────┤
+│  Switch: Super+Shift+I  │  Super+Shift+A  │  dms run  │
+GitHub: [II](https://github.com/clsty/illogical-impulse)  │  [Ambxst](https://github.com/Axenide/ax-shell)  │  [DMS](https://github.com/AvengeMedia/DankMaterialShell)  │
+└────────────────────────────────────────────────────────────────┘
 ```
 
 > 📖 **Full guide:** [`DESKTOP_SHELLS.md`](DESKTOP_SHELLS.md) — side-by-side comparison, feature table, speed explanation, decision tree
@@ -432,10 +429,9 @@ Binary: `~/.local/bin/eww` · Config: `~/.config/eww/dashboard/`
 ├── 🖥️  DESKTOP SHELLS
 │   ├── quickshell/ii/                  II shell config (daily driver)
 │   ├── ambxst/config/                  Ambxst shell (12 JSON files)
-│   │   └── *.json                      theme, bar, dock, notch, etc.
-│   ├── DankMaterialShell/              DMS shell config
-│   └── quickshell/sshell/              sshell minimal config
-│
+ │   │   └── *.json                      theme, bar, dock, notch, etc.
+ │   ├── DankMaterialShell/              DMS shell config
+ │   │
 ├── 🤖  AI TOOLS
 │   ├── jarvis/                         Voice assistant scripts + API keys
 │   └── illogical-impulse/              II app config (AI + translations)
