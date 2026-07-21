@@ -247,14 +247,9 @@ DMS                 2-3 minutes    Yes       ✅        github.com/AvengeMedia/D
 sshell               2-3 minutes    No        ✅        Manually extracted from II
 Tripathiji           2-3 minutes    No        ✅        github.com/tripathiji1312/quickshell
 Rumda                2-3 minutes    No        ✅        github.com/Nytril-ark/rumda
-──────────────────────────────────────────────────────────────────────────────────────
-Noctalia           30-60 minutes    Yes       ❌        github.com/noctalia-dev/noctalia-shell
-hyprfabricated      5-30 minutes    Yes       ❌        github.com/notusknot/hyprfabricated
-ML4W Dotfiles      10-30 minutes    Yes       ❌        github.com/mylinuxforwork/dotfiles
 ```
 
 **Why the difference?** Quickshell shells are just config files + QML. No compilation.
-C++ shells (like Noctalia) need a full build toolchain. Python shells need pip + system deps.
 
 ---
 
@@ -491,7 +486,7 @@ Binary: `~/.local/bin/eww` · Config: `~/.config/eww/dashboard/`
 | Jul 12 | **II shell restored** | Removed ii-vynx overlay, restored from backup. Fixed bar hiding, AI crashes, missing translation/wallpaper files |
 | Jul 12 | **Ambxst explored** | All 9 presets tested. Wallpaper picker, dashboard, AI, clipboard, emoji, notes, tools all verified working |
 | Jul 12 | **DMS verified** | Confirmed installed at `/usr/bin/dms`. Config at `~/.config/DankMaterialShell/` |
-| Jul 12 | **Other shells evaluated** | Noctalia ❌ (needs sudo for 30+ build deps), hyprfabricated ❌ (archived, needs sudo), ML4W ❌ (replaces whole config, needs sudo) |
+
 | Jul 12 | **Docs revamped** | README.md · DESKTOP_SHELLS.md · AGENTS.md — all updated with current state |
 
 ---

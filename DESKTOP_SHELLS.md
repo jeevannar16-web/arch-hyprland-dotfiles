@@ -22,14 +22,10 @@ Rumda               Quickshell (QML)    2-3 minutes     No (git)     ✅        
 DMS                 Quickshell (QML)    2-3 minutes     Yes (pacman) ✅        AvengeMedia/DankMaterialShell
 sshell              Quickshell (QML)    2-3 minutes     No (manual)  ✅        (extracted from II)
 ───────────────────────────────────────────────────────────────────────────────────────────
-Noctalia            C++23 native       30-60 minutes    Yes (bldeps) ❌        noctalia-dev/noctalia-shell
-hyprfabricated      Python/Fabric       5-30 minutes    Yes (pacman) ❌        notusknot/hyprfabricated
-ML4W Dotfiles       QML + Shell        10-30 minutes    Yes (pacman) ❌        mylinuxforwork/dotfiles
 ```
 
 - **Quickshell shells** = fastest to install (just clone + copy config)
-- **C++ shells** = slowest (need compiler + 30+ libraries)
-- **Python shells** = medium (need pip + system deps)
+
 - **Sudo needed** = blocked on this system, but you can try
 
 ---
@@ -105,34 +101,6 @@ QUICKSHELL SHELLS (II, Ambxst, Tripathiji, DMS, sshell)
 
   Flow:  Kill qs → Start qs with new config → Done
          [████████░░░░░░░░░░░░░░░░]  2 sec
-
-FABRIC/PYTHON SHELLS (hyprfabricated, Ax-Shell)
-═══════════════════════════════════════════════════════════════
-  Setup time:   5-30 minutes (if sudo available)
-  Why so slow?  Needs Python + Fabric + PyGObject + system deps
-                pip install · pacman -S · clone · configure
-
-  Flow:  Clone → Install deps → pip install → Config → Run
-         [████████░░░░░░░░░░░░░░░░░░░░░░░░░░░]  5-30 min
-
-NATIVE C++ SHELLS (Noctalia)
-═══════════════════════════════════════════════════════════════
-  Setup time:   15-60 minutes (if sudo available)
-  Why so slow?  Needs meson + gcc + 30+ system libraries
-                Compile from source. Link. Install.
-
-  Flow:  Install deps → meson configure → ninja build → Install
-         [████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░]  15-60 min
-
-DOTFILE DISTROS (ML4W)
-═══════════════════════════════════════════════════════════════
-  Setup time:   10-30 minutes (if sudo available)
-  Why involved? Installs many packages via pacman
-                Replaces entire ~/.config/
-                Big download + setup script
-
-  Flow:  curl script → pacman packages → Config copy → Done
-         [████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░]  10-30 min
 ```
 
 ---
@@ -214,17 +182,7 @@ ambxst-preset
 ## ▸ NOT INSTALLED — FOR REFERENCE
 
 ```
-SHELL           FRAMEWORK       STARS   INSTALL TIME    GITHUB                          BLOCKER
-═══════════════════════════════════════════════════════════════════════════════════════════════════
-Noctalia        C++23 native    8.6k    15-60 min       noctalia-dev/noctalia-shell     Needs sudo for
-                (Wayland+GL)                                                             30+ build deps
 
-hyprfabricated  Python/Fabric   180     5-30 min        notusknot/hyprfabricated        Archived Jan 2026.
-                (Ax-Shell fork)                                                          Needs sudo + Fabric
-
-ML4W dotfiles   QML+Shell       4.9k    10-30 min       mylinuxforwork/dotfiles         Replaces whole
-                                                                                         ~/.config/. Needs
-                                                                                         sudo for packages
 ```
 
 ---
