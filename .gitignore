@@ -9,9 +9,14 @@ Cursor/
 cursor/
 Trae/
 TabNine/
+Antigravity IDE/
+
+# Obsidian runtime data
+obsidian/
 
 # Browsers
 google-chrome/
+google-chrome-for-testing/
 opera/
 mozilla/
 chromium/
@@ -95,6 +100,15 @@ systemd/user/hyprland-session.target
 # Qt theming auto-generated
 qt5ct/
 qt6ct/
+
+# Fish shell variables (may contain exported API keys)
+fish/fish_variables
+
+# Webcam config
+guvcview2/
+
+# Personal images in EWW
+eww/*/images/profile.jpg
 
 # Discord/Vencord
 vesktop/

@@ -1,6 +1,0 @@
-2026-07-15 20:50:33.944 [info] [BrowserOnboardingClientMainService] Starting browser onboarding server
-2026-07-15 20:50:33.953 [info] [BrowserOnboardingClientServer] Browser onboarding server started on http://localhost:43885
-2026-07-15 20:50:34.050 [info] update#setState idle
-2026-07-15 20:51:04.052 [info] update#setState checking for updates
-2026-07-15 20:51:04.405 [info] update#setState idle
-2026-07-15 21:11:48.689 [info] Extension host with pid 4097 exited with code: 0, signal: unknown.
