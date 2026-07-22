@@ -1,0 +1,53 @@
+#!/bin/bash
+
+# Auto-connect Bluetooth + restore speaker (dbus only, no bluetoothctl)
+DEVICE_MAC="41:42:AE:86:53:A3"
+DEVICE_PATH="/org/bluez/hci0/dev_41_42_AE_86_53_A3"
+DEVICE_NAME="S10 Pro"
+
+# Check if connected
+CONNECTED=$(dbus-send --system --dest=org.bluez --type=method_call --print-reply \
+    "$DEVICE_PATH" org.freedesktop.DBus.Properties.Get \
+    string:"org.bluez.Device1" string:"Connected" 2>/dev/null | grep -o 'boolean true')
+
+SPEAKER_SINK="alsa_output.pci-0000_00_1f.3-platform-skl_hda_dsp_generic.HiFi__Speaker__sink"
+
+if [ "$CONNECTED" = "boolean true" ]; then
+    echo "Already connected to $DEVICE_NAME"
+    exit 0
+fi
+
+# Not connected — restore speaker
+SPEAKER_ID=$(wpctl status 2>/dev/null | grep "Speaker" | grep -oP '\d+(?=\.)' | head -1)
+if [ -n "$SPEAKER_ID" ]; then
+    wpctl set-volume "$SPEAKER_ID" 1.0 2>/dev/null
+    wpctl set-mute "$SPEAKER_ID" 0 2>/dev/null
+    wpctl set-default "$SPEAKER_ID" 2>/dev/null
+    pactl set-default-sink "$SPEAKER_SINK" 2>/dev/null
+    echo "Speaker restored to 100%"
+fi
+
+# Connect via dbus
+dbus-send --system --dest=org.bluez --type=method_call --print-reply \
+    /org/bluez/hci0 org.freedesktop.DBus.Properties.Set \
+    string:"org.bluez.Adapter1" string:"Powered" variant:boolean:true 2>/dev/null
+dbus-send --system --dest=org.bluez --type=method_call --print-reply \
+    /org/bluez/hci0 org.freedesktop.DBus.Properties.Set \
+    string:"org.bluez.Adapter1" string:"Connectable" variant:boolean:true 2>/dev/null
+dbus-send --system --dest=org.bluez --type=method_call --print-reply \
+    /org/bluez org.bluez.Adapter1.CreateDevice string:"$DEVICE_MAC" 2>/dev/null
+sleep 1
+dbus-send --system --dest=org.bluez --type=method_call --print-reply \
+    "$DEVICE_PATH" org.bluez.Device1.Connect 2>/dev/null
+sleep 2
+
+CONNECTED=$(dbus-send --system --dest=org.bluez --type=method_call --print-reply \
+    "$DEVICE_PATH" org.freedesktop.DBus.Properties.Get \
+    string:"org.bluez.Device1" string:"Connected" 2>/dev/null | grep -o 'boolean true')
+
+if [ "$CONNECTED" = "boolean true" ]; then
+    echo "Connected to $DEVICE_NAME"
+    notify-send "Bluetooth Connected" "$DEVICE_NAME" -i audio-headset
+else
+    echo "S10 Pro not in range"
+fi

@@ -1,0 +1,58 @@
+#!/bin/bash
+
+# Bluetooth auto-connect via dbus (no bluetoothctl needed)
+DEVICE_MAC="41:42:AE:86:53:A3"
+DEVICE_PATH="/org/bluez/hci0/dev_41_42_AE_86_53_A3"
+DEVICE_NAME="S10 Pro"
+
+# Power on adapter
+dbus-send --system --dest=org.bluez --type=method_call --print-reply \
+    /org/bluez/hci0 org.freedesktop.DBus.Properties.Set \
+    string:"org.bluez.Adapter1" string:"Powered" variant:boolean:true 2>/dev/null
+
+# Set connectable
+dbus-send --system --dest=org.bluez --type=method_call --print-reply \
+    /org/bluez/hci0 org.freedesktop.DBus.Properties.Set \
+    string:"org.bluez.Adapter1" string:"Connectable" variant:boolean:true 2>/dev/null
+
+# Set pairable
+dbus-send --system --dest=org.bluez --type=method_call --print-reply \
+    /org/bluez/hci0 org.freedesktop.DBus.Properties.Set \
+    string:"org.bluez.Adapter1" string:"Pairable" variant:boolean:true 2>/dev/null
+
+sleep 1
+
+# Check if already connected
+CONNECTED=$(dbus-send --system --dest=org.bluez --type=method_call --print-reply \
+    "$DEVICE_PATH" org.freedesktop.DBus.Properties.Get \
+    string:"org.bluez.Device1" string:"Connected" 2>/dev/null | grep -o 'boolean true')
+
+if [ "$CONNECTED" = "boolean true" ]; then
+    echo "Already connected to $DEVICE_NAME"
+    exit 0
+fi
+
+# Try to create device (registers it if not known)
+dbus-send --system --dest=org.bluez --type=method_call --print-reply \
+    /org/bluez org.bluez.Adapter1.CreateDevice \
+    string:"$DEVICE_MAC" 2>/dev/null
+
+sleep 1
+
+# Try to connect
+dbus-send --system --dest=org.bluez --type=method_call --print-reply \
+    "$DEVICE_PATH" org.bluez.Device1.Connect 2>/dev/null
+
+sleep 2
+
+# Verify
+CONNECTED=$(dbus-send --system --dest=org.bluez --type=method_call --print-reply \
+    "$DEVICE_PATH" org.freedesktop.DBus.Properties.Get \
+    string:"org.bluez.Device1" string:"Connected" 2>/dev/null | grep -o 'boolean true')
+
+if [ "$CONNECTED" = "boolean true" ]; then
+    echo "Connected to $DEVICE_NAME"
+    notify-send "Bluetooth Connected" "$DEVICE_NAME" -i audio-headset
+else
+    echo "Not in range or not powered on"
+fi

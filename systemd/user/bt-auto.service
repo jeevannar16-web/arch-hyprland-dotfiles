@@ -1,0 +1,11 @@
+[Unit]
+Description=Auto-connect Bluetooth headphones
+After=bluetooth.service
+
+[Service]
+Type=oneshot
+ExecStart=/home/Jeevan/.local/bin/bt-auto
+RemainAfterExit=yes
+
+[Install]
+WantedBy=default.target

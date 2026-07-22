@@ -1,0 +1,51 @@
+#!/bin/bash
+
+# Auto-connect to preferred WiFi networks
+# Usage: wifi-auto
+
+# Preferred networks (add yours here, priority order)
+PREFERRED=(
+    "dhirendra22_wfn_5"
+    "dhirendra22_wfn_2"
+)
+
+# Check if already connected
+CURRENT=$(nmcli -t -f active,ssid dev wifi 2>/dev/null | grep '^yes' | cut -d: -f2)
+if [ -n "$CURRENT" ]; then
+    echo "Connected to: $CURRENT"
+    exit 0
+fi
+
+# Scan for networks
+echo "Scanning for networks..."
+nmcli device wifi rescan 2>/dev/null
+sleep 2
+
+# Try preferred networks
+for net in "${PREFERRED[@]}"; do
+    if nmcli -t -f SSID dev wifi 2>/dev/null | grep -q "^${net}$"; then
+        echo "Found: $net — connecting..."
+        nmcli device wifi connect "$net" 2>/dev/null
+        if [ $? -eq 0 ]; then
+            echo "Connected to: $net"
+            notify-send "WiFi Connected" "Connected to $net" -i network-wireless
+            exit 0
+        fi
+    fi
+done
+
+# If no preferred found, connect to strongest available
+echo "No preferred networks found. Trying strongest..."
+BEST=$(nmcli -t -f SSID,SIGNAL dev wifi 2>/dev/null | sort -t: -k2 -rn | head -1 | cut -d: -f1)
+if [ -n "$BEST" ]; then
+    echo "Connecting to strongest: $BEST"
+    nmcli device wifi connect "$BEST" 2>/dev/null
+    if [ $? -eq 0 ]; then
+        echo "Connected to: $BEST"
+        notify-send "WiFi Connected" "Connected to $BEST" -i network-wireless
+        exit 0
+    fi
+fi
+
+echo "No networks found"
+exit 1

@@ -1,0 +1,11 @@
+[Unit]
+Description=Auto-connect to preferred WiFi
+After=NetworkManager.service
+
+[Service]
+Type=oneshot
+ExecStart=/home/Jeevan/.local/bin/wifi-auto
+RemainAfterExit=yes
+
+[Install]
+WantedBy=default.target

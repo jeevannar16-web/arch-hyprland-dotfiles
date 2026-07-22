@@ -1,0 +1,119 @@
+#!/bin/bash
+
+# Compact System Info - single screen display
+# Usage: sysinfo
+
+R='\033[1;31m'
+G='\033[1;32m'
+Y='\033[1;33m'
+B='\033[1;34m'
+M='\033[1;35m'
+C='\033[1;36m'
+W='\033[1;37m'
+D='\033[0m'
+BOLD='\033[1m'
+DIM='\033[2m'
+
+line() { echo -e "${DIM}════════════════════════════════════════════════════════${D}"; }
+hline() { echo -e "${C}────────────────────────────────────────────────────────${D}"; }
+label() { printf "  ${G}▸${D} ${W}%-12s${D} ${DIM}=${D} " "$1"; }
+bar() {
+    local p=$1 w=20 f=$((p*w/100)) e=$((w-f))
+    local c=$G; [ $p -gt 60 ] && c=$Y; [ $p -gt 85 ] && c=$R
+    printf "${c}["; printf '█%.0s' $(seq 1 $f 2>/dev/null); printf '░%.0s' $(seq 1 $e 2>/dev/null); printf "]${D} ${W}%3d%%${D}" "$p"
+}
+
+clear
+echo ""
+line
+echo -e "  ${BOLD}${C}⚡ SYSTEM MONITOR${D}    ${DIM}$(date '+%Y-%m-%d %H:%M:%S')${D}"
+line
+
+# ── OS ───────────────────────────────────────────────
+OS=$(inxi -I 2>/dev/null | grep -i "os:" | sed 's/OS://i' | xargs | cut -d'(' -f1)
+KERNEL=$(uname -r)
+HOST=$(hostname)
+UPTIME=$(uptime -p 2>/dev/null | sed 's/up //')
+SHELL=$(basename $SHELL)
+echo -e "  ${BOLD}${M}[OS]${D}"
+label "OS"; echo "$OS"
+label "Kernel"; echo "$KERNEL"
+label "Host"; echo "$HOST"
+label "Uptime"; echo "$UPTIME"
+label "Shell"; echo "$SHELL"
+
+# ── CPU ──────────────────────────────────────────────
+echo -e "\n  ${BOLD}${M}[CPU]${D}"
+CPU_MODEL=$(inxi -C 2>/dev/null | grep -i "model:" | sed 's/Model://i' | xargs | cut -d'@' -f1)
+CPU_CORES=$(nproc)
+CPU_FREQ=$(inxi -C 2>/dev/null | grep -i "speed:" | sed 's/Speed://i' | head -1 | xargs)
+CPU_TEMP=$(sensors 2>/dev/null | grep -i "Core 0" | awk '{print $3}')
+CPU_USAGE=$(top -bn1 | grep "Cpu(s)" | awk '{print int($2+$4)}')
+label "Model"; echo "$CPU_MODEL"
+label "Cores"; echo "$CPU_CORES  |  $CPU_FREQ"
+label "Temp"; echo "$CPU_TEMP"
+printf "  ${G}▸${D} ${W}%-12s${D} ${DIM}=${D} " "Usage"; bar "$CPU_USAGE"
+echo ""
+
+# ── Memory ───────────────────────────────────────────
+echo -e "\n  ${BOLD}${M}[MEMORY]${D}"
+RAM_T=$(free -h | awk '/Mem:/ {print $2}')
+RAM_U=$(free -h | awk '/Mem:/ {print $3}')
+RAM_F=$(free -h | awk '/Mem:/ {print $4}')
+RAM_P=$(free | awk '/Mem:/ {printf "%.0f", $3/$2 * 100}')
+SWAP_T=$(free -h | awk '/Swap:/ {print $2}')
+SWAP_U=$(free -h | awk '/Swap:/ {print $3}')
+SWAP_P=$(free | awk '/Swap:/ {if ($2>0) printf "%.0f", $3/$2 * 100; else print "0"}')
+label "RAM"; echo "$RAM_U / $RAM_T  (free: $RAM_F)"
+printf "  ${G}▸${D} ${W}%-12s${D} ${DIM}=${D} " "RAM Usage"; bar "$RAM_P"
+echo ""
+label "Swap"; echo "$SWAP_U / $SWAP_T"
+printf "  ${G}▸${D} ${W}%-12s${D} ${DIM}=${D} " "Swap Usage"; bar "$SWAP_P"
+echo ""
+
+# ── GPU + Audio ──────────────────────────────────────
+echo -e "\n  ${BOLD}${M}[GPU + AUDIO]${D}"
+GPU=$(inxi -G 2>/dev/null | grep -i "device:" | sed 's/Device://i' | xargs)
+GPU_D=$(inxi -G 2>/dev/null | grep -i "driver:" | sed 's/Driver://i' | xargs)
+AUDIO=$(inxi -A 2>/dev/null | grep -i "device:" | sed 's/Device://i' | xargs | head -1)
+label "GPU"; echo "$GPU"
+label "Driver"; echo "$GPU_D"
+label "Audio"; echo "$AUDIO"
+
+# ── Network ──────────────────────────────────────────
+echo -e "\n  ${BOLD}${M}[NETWORK]${D}"
+NET_IP=$(ip -4 addr show | grep -oP '(?<=inet\s)\d+(\.\d+){3}' | grep -v 127.0.0 | head -1)
+NET_MAC=$(ip link show | grep -oP 'link/ether \K[^ ]+' | head -1)
+NET_WIFI=$(nmcli -t -f active,ssid dev wifi 2>/dev/null | grep '^yes' | cut -d: -f2)
+label "IP"; echo "$NET_IP"
+label "MAC"; echo "$NET_MAC"
+label "WiFi"; echo "$NET_WIFI"
+
+# ── Storage ──────────────────────────────────────────
+echo -e "\n  ${BOLD}${M}[STORAGE]${D}"
+DISK_T=$(df -h / | awk 'NR==2{print $2}')
+DISK_U=$(df -h / | awk 'NR==2{print $3}')
+DISK_F=$(df -h / | awk 'NR==2{print $4}')
+DISK_P=$(df / | awk 'NR==2{gsub(/%/,""); print $5}')
+label "Root"; echo "$DISK_U / $DISK_T  (free: $DISK_F)"
+printf "  ${G}▸${D} ${W}%-12s${D} ${DIM}=${D} " "Disk Usage"; bar "$DISK_P"
+echo ""
+
+# ── Processes ────────────────────────────────────────
+echo -e "\n  ${BOLD}${M}[PROCESSES]${D} ${DIM}(top 5 by RAM)${D}"
+echo -e "  ${DIM}PID     CPU%    MEM%    COMMAND${D}"
+ps aux --sort=-%mem | awk 'NR>1 && NR<=6 {printf "  ${G}%-7s${D} ${Y}%-6s${D} ${C}%-6s${D} ${W}%-18s${D}\n", $2, $3, $4, $11}'
+
+# ── Battery ──────────────────────────────────────────
+BAT=$(cat /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -1)
+BAT_S=$(cat /sys/class/power_supply/BAT*/status 2>/dev/null | head -1)
+if [ -n "$BAT" ]; then
+    echo -e "\n  ${BOLD}${M}[BATTERY]${D}"
+    printf "  ${G}▸${D} ${W}%-12s${D} ${DIM}=${D} " "Battery"; bar "$BAT"
+    echo " ${DIM}($BAT_S)${D}"
+fi
+
+echo ""
+line
+echo -e "  ${DIM}Press any key to exit...${D}"
+read -n 1 -s
