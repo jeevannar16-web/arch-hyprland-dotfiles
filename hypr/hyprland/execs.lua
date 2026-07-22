@@ -14,6 +14,7 @@ hl.on("hyprland.start", function ()
 
     -- Audio
     hl.exec_cmd("easyeffects --hide-window --service-mode")
+    hl.exec_cmd("cava -c $HOME/.config/cava/config &")
 
     -- Clipboard: history
     --hl.exec_cmd("wl-paste --watch cliphist store")
@@ -23,5 +24,8 @@ hl.on("hyprland.start", function ()
     -- Cursor (hidden by default, toggle with Super+Y)
     hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme invisible 2>/dev/null")
     hl.exec_cmd("hyprctl setcursor invisible 1")
+
+    -- Color generation from wallpaper
+    hl.exec_cmd("sleep 2 && matugen image $(hyprctl hyprpaper listloaded 2>/dev/null | head -1) 2>/dev/null &")
 
 end)

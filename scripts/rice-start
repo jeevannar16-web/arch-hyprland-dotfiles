@@ -1,0 +1,27 @@
+#!/bin/bash
+
+# Immersive rice startup script
+# Starts cava, generates colors, and sets up the space theme
+
+# Generate colors from current wallpaper
+WALLPAPER=$(hyprctl hyprpaper listloaded 2>/dev/null | head -1)
+if [ -n "$WALLPAPER" ]; then
+    matugen image "$WALLPAPER" 2>/dev/null &
+fi
+
+# Start cava in background
+pkill cava 2>/dev/null
+cava -c ~/.config/cava/config &
+CAVA_PID=$!
+
+# Start music visualizer if available
+if command -v cava &> /dev/null; then
+    echo "Cava started with PID $CAVA_PID"
+fi
+
+# Apply hyprland colors
+if [ -f ~/.config/hypr/hyprland/colors.lua ]; then
+    hyprctl reload 2>/dev/null
+fi
+
+echo "Immersive rice started!"

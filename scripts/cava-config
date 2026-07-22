@@ -1,0 +1,57 @@
+; CAVA CONFIG — Immersive Space Theme
+
+[general]
+sensitivity = 100
+bars = 50
+framerate = 60
+autosens = 1
+power_saving = 1
+fps_limit = 30
+
+[output]
+method = pipewire
+source = auto
+sink = auto
+stereo = 1
+
+[input]
+method = fft
+channels = stereo
+
+[smoothing]
+monstercat = 0.8
+waves = 0.8
+noise = 0
+integral = 0.8
+log = 0.7
+
+[visualization]
+reverse = 0
+gradient = 1
+gradient_count = 5
+gradient_color_1 = '#1a1b26'
+gradient_color_2 = '#7aa2f7'
+gradient_color_3 = '#bb9af7'
+gradient_color_4 = '#c0caf5'
+gradient_color_5 = '#ff9e64'
+background = '#00000000'
+
+[colors]
+foreground = '#c0caf5'
+background = '#00000000'
+
+[framerate]
+fps = 60
+autosens = 1
+sensitivity = 100
+
+[window]
+alignment = 2
+virtualization = 0
+hide_on_fullscreen = 0
+transparency = 1
+blur = 1
+shadow = 0
+shadow_size = 8
+shadow_blur = 20
+shadow_color = '#1a1b26'
