@@ -27,8 +27,9 @@ hl.bind("SUPER + 8", hl.dsp.exec_cmd("$HOME/.local/bin/opencode-lock"), { descri
 hl.bind("SUPER + ALT + C", hl.dsp.exec_cmd("$HOME/.local/bin/clear-all"), { description = "Clear: Notifications and clipboard" })
 hl.bind("SUPER + Y", hl.dsp.exec_cmd("$HOME/.local/bin/toggle-cursor"), { description = "Cursor: Toggle visibility" })
 hl.bind("SUPER + F1", hl.dsp.exec_cmd("cheese"), { description = "Camera: Open webcam" })
+hl.bind("SUPER + R", hl.dsp.exec_cmd("$HOME/.local/bin/record"), { description = "Record: Screen/Region/Audio" })
 -- Browser keybinds
-hl.bind("SUPER + T", hl.dsp.exec_cmd("hyprctl dispatch exec $HOME/.local/bin/qutebrowser"), { description = "Browser: qutebrowser" })
+hl.bind("SUPER + X", hl.dsp.exec_cmd("setsid -f /home/Jeevan/.local/bin/qutebrowser >/dev/null 2>&1"), { description = "Browser: qutebrowser" })
 hl.bind("SUPER + F2", hl.dsp.exec_cmd("voice-unlock"), { description = "Voice: Unlock with voice" })
 hl.bind("SUPER + F3", hl.dsp.exec_cmd("voice-lock"), { description = "Voice: Lock with voice" })
 
@@ -37,7 +38,4 @@ hl.bind("SUPER + F3", hl.dsp.exec_cmd("voice-lock"), { description = "Voice: Loc
 hl.bind("mouse_up", hl.dsp.focus({ workspace = "e+1" }), { description = "Workspace: Next (scroll)" })
 hl.bind("mouse_down", hl.dsp.focus({ workspace = "e-1" }), { description = "Workspace: Previous (scroll)" })
 
--- EWW widget keybinds
-hl.bind("SUPER + E", hl.dsp.exec_cmd("$HOME/.config/eww/launch_dashboard"), { description = "EWW: Dashboard" })
-hl.bind("SUPER + ALT + B", hl.dsp.exec_cmd("$HOME/.config/eww/arin/launch_bar"), { description = "EWW: Toggle bar" })
-hl.bind("SUPER + Escape", hl.dsp.exec_cmd("killall eww 2>/dev/null; rm -f $HOME/.cache/eww*"), { description = "EWW: Emergency kill" })
+
