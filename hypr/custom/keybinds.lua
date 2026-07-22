@@ -36,7 +36,7 @@ hl.bind("SUPER + 9", hl.dsp.exec_cmd("kitty -e sysinfo"), { description = "Syste
 hl.bind("SUPER + SHIFT + N", hl.dsp.exec_cmd("$HOME/.local/bin/wifi-auto"), { description = "WiFi: Auto-connect" })
 hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd("$HOME/.local/bin/bt-connect"), { description = "Bluetooth: Connect S10 Pro" })
 hl.bind("SUPER + SHIFT + V", hl.dsp.exec_cmd("$HOME/.local/bin/toggle-audio"), { description = "Audio: Toggle Speaker/Bluetooth" })
-hl.bind("SUPER + C", hl.dsp.exec_cmd("pkill cava || cava -c ~/.config/cava/config &"), { description = "Visualizer: Toggle cava" })
+hl.bind("SUPER + C", hl.dsp.exec_cmd("pkill cava || kitty --title cava --class cava -e cava -p $HOME/.config/cava/config &"), { description = "Visualizer: Toggle cava" })
 hl.bind("SUPER + L", hl.dsp.exec_cmd("hyprlock"), { description = "Lock: Space theme lock screen" })
 hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("$HOME/.local/bin/rice-start"), { description = "Rice: Start immersive theme" })
 

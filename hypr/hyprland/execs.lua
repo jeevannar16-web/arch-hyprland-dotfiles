@@ -14,7 +14,7 @@ hl.on("hyprland.start", function ()
 
     -- Audio
     hl.exec_cmd("easyeffects --hide-window --service-mode")
-    hl.exec_cmd("cava -c $HOME/.config/cava/config &")
+    hl.exec_cmd("kitty --title cava --class cava -e cava -p $HOME/.config/cava/config &")
 
     -- Clipboard: history
     --hl.exec_cmd("wl-paste --watch cliphist store")

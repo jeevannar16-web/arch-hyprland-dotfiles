@@ -67,6 +67,14 @@ hl.window_rule({match = {title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)
 hl.window_rule({match = {title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" }, float = true})
 hl.window_rule({match = {title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" }, pin = true})
 
+-- Cava visualizer
+hl.window_rule({match = {class = "^(cava)$" }, float = true})
+hl.window_rule({match = {class = "^(cava)$" }, pin = true})
+hl.window_rule({match = {class = "^(cava)$" }, size = {"(monitor_w*0.3)", "(monitor_h*0.15)"} })
+hl.window_rule({match = {class = "^(cava)$" }, move = {"(monitor_w*0.35)", "(monitor_h*0.85)"} })
+hl.window_rule({match = {class = "^(cava)$" }, no_shadow = true})
+hl.window_rule({match = {class = "^(cava)$" }, no_blur = false})
+
 -- Transcreen
 hl.window_rule({match = {class = "^(Transcreen)$" }, float = true})
 hl.window_rule({match = {class = "^(Transcreen)$" }, center = true})
