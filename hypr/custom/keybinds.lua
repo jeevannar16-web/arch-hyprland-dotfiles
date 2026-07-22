@@ -32,13 +32,14 @@ hl.bind("SUPER + R", hl.dsp.exec_cmd("$HOME/.local/bin/record"), { description =
 hl.bind("SUPER + X", hl.dsp.exec_cmd("setsid -f /home/Jeevan/.local/bin/qutebrowser >/dev/null 2>&1"), { description = "Browser: qutebrowser" })
 hl.bind("SUPER + F2", hl.dsp.exec_cmd("voice-unlock"), { description = "Voice: Unlock with voice" })
 hl.bind("SUPER + F3", hl.dsp.exec_cmd("voice-lock"), { description = "Voice: Lock with voice" })
-hl.bind("SUPER + 9", hl.dsp.exec_cmd("kitty -e sysinfo"), { description = "System: Full system report" })
+hl.bind("SUPER + 9", hl.dsp.exec_cmd("alacritty -e sysinfo"), { description = "System: Full system report" })
+hl.bind("CTRL + RETURN", hl.dsp.exec_cmd("alacritty"), { description = "Terminal: Open Alacritty" })
 hl.bind("SUPER + SHIFT + N", hl.dsp.exec_cmd("$HOME/.local/bin/wifi-auto"), { description = "WiFi: Auto-connect" })
 hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd("$HOME/.local/bin/bt-connect"), { description = "Bluetooth: Connect S10 Pro" })
 hl.bind("SUPER + SHIFT + V", hl.dsp.exec_cmd("$HOME/.local/bin/toggle-audio"), { description = "Audio: Toggle Speaker/Bluetooth" })
-hl.bind("SUPER + C", hl.dsp.exec_cmd("pkill cava || kitty --title cava --class cava -e cava -p $HOME/.config/cava/config &"), { description = "Visualizer: Toggle cava" })
-hl.bind("SUPER + L", hl.dsp.exec_cmd("hyprlock"), { description = "Lock: Space theme lock screen" })
-hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("$HOME/.local/bin/rice-start"), { description = "Rice: Start immersive theme" })
+
+
+
 
 
 -- Niri-style scroll: scroll on desktop to switch workspaces
