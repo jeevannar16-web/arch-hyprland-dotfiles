@@ -30,11 +30,20 @@ Singleton {
     property bool superReleaseMightTrigger: true
     property bool wallpaperSelectorOpen: false
     property bool workspaceShowNumbers: false
+    property bool extraWorkspaces: false
 
     onSidebarRightOpenChanged: {
         if (GlobalStates.sidebarRightOpen) {
             Notifications.timeoutAll();
             Notifications.markAllRead();
+        }
+    }
+
+    IpcHandler {
+        target: "extraWorkspaces"
+
+        function toggle(): void {
+            root.extraWorkspaces = !root.extraWorkspaces
         }
     }
 

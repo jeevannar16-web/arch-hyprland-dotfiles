@@ -20,8 +20,11 @@ Item {
     readonly property Toplevel activeWindow: ToplevelManager.activeToplevel
     readonly property int effectiveActiveWorkspaceId: monitor?.activeWorkspace?.id ?? 1
     
-    readonly property int workspacesShown: Config.options.bar.workspaces.shown
-    readonly property int workspaceGroup: Math.floor((effectiveActiveWorkspaceId - 1) / root.workspacesShown)
+    readonly property int baseWorkspacesShown: 5
+    readonly property int extraWorkspacesShown: 10
+    readonly property bool extraActive: GlobalStates.extraWorkspaces
+    readonly property int workspacesShown: extraActive ? extraWorkspacesShown : baseWorkspacesShown
+    readonly property int workspaceGroup: 0
     property list<bool> workspaceOccupied: []
     property int widgetPadding: 4
     property int workspaceButtonWidth: 26
@@ -30,7 +33,7 @@ Item {
     property real workspaceIconSizeShrinked: workspaceButtonWidth * 0.55
     property real workspaceIconOpacityShrinked: 1
     property real workspaceIconMarginShrinked: -4
-    property int workspaceIndexInGroup: (effectiveActiveWorkspaceId - 1) % root.workspacesShown
+    property int workspaceIndexInGroup: (effectiveActiveWorkspaceId - 1) % workspacesShown
 
     property bool showNumbers: false
     Timer {
@@ -58,7 +61,7 @@ Item {
 
     // Function to update workspaceOccupied
     function updateWorkspaceOccupied() {
-        workspaceOccupied = Array.from({ length: root.workspacesShown }, (_, i) => {
+        workspaceOccupied = Array.from({ length: workspacesShown }, (_, i) => {
             return Hyprland.workspaces.values.some(ws => ws.id === workspaceGroup * root.workspacesShown + i + 1);
         })
     }
@@ -80,9 +83,12 @@ Item {
     onWorkspaceGroupChanged: {
         updateWorkspaceOccupied();
     }
+    onExtraActiveChanged: {
+        updateWorkspaceOccupied();
+    }
 
-    implicitWidth: root.vertical ? Appearance.sizes.verticalBarWidth : (root.workspaceButtonWidth * root.workspacesShown)
-    implicitHeight: root.vertical ? (root.workspaceButtonWidth * root.workspacesShown) : Appearance.sizes.barHeight
+    implicitWidth: root.vertical ? Appearance.sizes.verticalBarWidth : (root.workspaceButtonWidth * workspacesShown)
+    implicitHeight: root.vertical ? (root.workspaceButtonWidth * workspacesShown) : Appearance.sizes.barHeight
 
     // Scroll to switch workspaces
     WheelHandler {
@@ -112,11 +118,11 @@ Item {
 
         rowSpacing: 0
         columnSpacing: 0
-        columns: root.vertical ? 1 : root.workspacesShown
-        rows: root.vertical ? root.workspacesShown : 1
+        columns: root.vertical ? 1 : workspacesShown
+        rows: root.vertical ? workspacesShown : 1
 
         Repeater {
-            model: root.workspacesShown
+            model: workspacesShown
 
             Rectangle {
                 z: 1
@@ -184,15 +190,15 @@ Item {
     Grid {
         z: 3
 
-        columns: root.vertical ? 1 : root.workspacesShown
-        rows: root.vertical ? root.workspacesShown : 1
+        columns: root.vertical ? 1 : workspacesShown
+        rows: root.vertical ? workspacesShown : 1
         columnSpacing: 0
         rowSpacing: 0
 
         anchors.fill: parent
 
         Repeater {
-            model: root.workspacesShown
+            model: workspacesShown
 
             Button {
                 id: button

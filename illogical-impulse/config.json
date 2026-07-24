@@ -80,7 +80,7 @@
       "workspaceZoom": 1.07
     },
     "thumbnailPath": "",
-    "wallpaperPath": "/home/Jeevan/Pictures/Wallpapers/Purple-sea-moon-stars.png",
+    "wallpaperPath": "/home/Jeevan/Pictures/Wallpapers/green_sea.jpg",
     "widgets": {
       "clock": {
         "cookie": {
@@ -165,7 +165,7 @@
     "utilButtons": {
       "showColorPicker": false,
       "showDarkModeToggle": true,
-      "showKeyboardToggle": true,
+      "showKeyboardToggle": false,
       "showMicToggle": false,
       "showPerformanceProfileToggle": false,
       "showScreenRecord": false,
@@ -186,7 +186,7 @@
       "numberMap": [],
       "showAppIcons": true,
       "showNumberDelay": 300,
-      "shown": 10,
+      "shown": 5,
       "useNerdFont": false
     }
   },
@@ -326,7 +326,7 @@
     "enable": true,
     "orderBottomUp": false,
     "orderRightLeft": false,
-    "rows": 2,
+    "rows": 1,
     "scale": 0.18
   },
   "panelFamily": "ii",

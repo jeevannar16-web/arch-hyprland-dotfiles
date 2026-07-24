@@ -28,4 +28,7 @@ hl.on("hyprland.start", function ()
     -- Color generation from wallpaper
     hl.exec_cmd("sleep 2 && matugen image $(hyprctl hyprpaper listloaded 2>/dev/null | head -1) 2>/dev/null &")
 
+    -- Set Nepali calendar as default
+    hl.exec_cmd("sleep 3 && qs -c $qsConfig ipc call dateTime setNepali")
+
 end)
