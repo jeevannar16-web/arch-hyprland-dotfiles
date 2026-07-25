@@ -12,18 +12,19 @@
 
 ## Quick Install
 
+**Option A: Full setup (new machine)**
 ```bash
-# Clone the repo
 git clone https://github.com/jeevannar16-web/arch-hyprland-dotfiles.git ~/dotfiles
+cd ~/dotfiles && bash setup.sh
+```
+Installs all packages + links configs + enables services.
 
-# Run the installer (symlinks everything to ~/.config)
+**Option B: Config only (packages already installed)**
+```bash
+git clone https://github.com/jeevannar16-web/arch-hyprland-dotfiles.git ~/dotfiles
 cd ~/dotfiles && bash install.sh
 ```
-
-The installer will:
-- Back up existing configs to `~/.config-backup-YYYYMMDD-HHMMSS`
-- Symlink all directories and files to `~/.config`
-- Reload Hyprland and Quickshell
+Just symlinks configs. Backs up existing ones.
 
 ---
 
@@ -86,17 +87,21 @@ Full list: [KEYBINDS.md](KEYBINDS.md)
 
 ---
 
-## Prerequisites
+## Requirements
 
-- **Arch Linux** (or Arch-based distro)
-- **Hyprland** — `sudo pacman -S hyprland`
-- **Quickshell** — for II/DMS shells
-- **Fish shell** — `sudo pacman -S fish`
-- **Kitty** or **Alacritty** — terminal emulators
+| Requirement | Why |
+|-------------|-----|
+| **Arch Linux** | Uses `pacman` + `yay` (AUR) |
+| **Intel iGPU** | Vulkan, media driver, UCode |
+| **8GB RAM** | zram swap handles it |
+| **Bluetooth** | For S10 Pro audio toggle |
 
-Optional:
-- **Groq API key** — for Jeevan AI voice assistant
-- **Bluetooth device** — set `BT_DEVICE_MAC` env var for audio scripts
+**Core packages** (auto-installed by `setup.sh`):
+- Hyprland, Quickshell, Fish, Kitty, Alacritty
+- illogical-impulse-* (II shell ecosystem)
+- PipeWire, WirePlumber (audio)
+- NetworkManager, Blueman
+- Material Symbols, Twemoji fonts
 
 ---
 
