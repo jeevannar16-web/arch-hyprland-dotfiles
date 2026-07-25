@@ -5,118 +5,186 @@ venv/
 .venv/
 
 # ====== API Keys & Secrets ======
-jeevan-ai/env
-jeevan-ai/.pwd
-jeevan-ai/data/
+config/jeevan-ai/env
+config/jeevan-ai/.pwd
+config/jeevan-ai/data/
 *.env
 
 # ====== IDE configs ======
-Cursor/
-cursor/
-Trae/
-TabNine/
-Antigravity IDE/
+config/Cursor/
+config/cursor/
+config/Trae/
+config/TabNine/
+config/Antigravity IDE/
 .vscode/
 
 # ====== Browsers ======
-google-chrome/
-google-chrome-for-testing/
-opera/
-mozilla/
-chromium/
-qutebrowser/bookmarks/
-qutebrowser/quickmarks
+config/google-chrome/
+config/google-chrome-for-testing/
+config/opera/
+config/mozilla/
+config/chromium/
+config/qutebrowser/bookmarks/
+config/qutebrowser/quickmarks
 
 # ====== KDE / Plasma auto-generated ======
-k*rc
-plasma*
-kwin*
-kscreen*
-kconf*
-kactivity*
-kded*
-kglobal*
-kio*
-konsolerc
-ksmserverrc
-ktimezonedrc
-baloo*
-kdeglobals
-darklyrc
-bluedevilglobalrc
-dolphinrc
-gwenviewrc
-dgop/
-Kvantum/
-xdg-desktop-portal-kderc
-xdg-desktop-portal/
-dconf/
+config/k*rc
+config/plasma*
+config/kwin*
+config/kscreen*
+config/kconf*
+config/kactivity*
+config/kded*
+config/kglobal*
+config/kio*
+config/konsolerc
+config/ksmserverrc
+config/ktimezonedrc
+config/baloo*
+config/kdeglobals
+config/darklyrc
+config/bluedevilglobalrc
+config/dolphinrc
+config/gwenviewrc
+config/dgop/
+config/Kvantum/
+config/xdg-desktop-portal-kderc
+config/xdg-desktop-portal/
+config/dconf/
 
 # ====== Qt auto ======
-QtProject.conf
-qt5ct/
-qt6ct/
+config/QtProject.conf
+config/qt5ct/
+config/qt6ct/
 
 # ====== GTK generated ======
-gtkrc
-gtkrc-2.0
+config/gtkrc
+config/gtkrc-2.0
 
 # ====== App runtime data ======
-pulse/
-session/
-go/
-uv/
-matugen/
-libaccounts-glib/
-environment.d/
-foot/
-kilo/
-cava/
-qalculate/
-guvcview2/
-cosmic/
+config/pulse/
+config/session/
+config/go/
+config/uv/
+config/matugen/
+config/libaccounts-glib/
+config/environment.d/
+config/foot/
+config/kilo/
+config/cava/
+config/qalculate/
+config/guvcview2/
+config/cosmic/
 
 # ====== Electron flags ======
-electron*-flags.conf
-chrome-flags.conf
-code-flags.conf
-thorium-flags.conf
+config/electron*-flags.conf
+config/chrome-flags.conf
+config/code-flags.conf
+config/thorium-flags.conf
 
 # ====== XDG ======
-user-dirs.*
-user-dirs.dirs
-user-dirs.locale
-trashrc
+config/user-dirs.*
+config/user-dirs.dirs
+config/user-dirs.locale
+config/trashrc
 
 # ====== Desktop shells (auto-generated) ======
-illogical-impulse/installed_*
-DankMaterialShell/
+config/illogical-impulse/installed_*
+config/DankMaterialShell/
 
 # ====== Systemd ======
-systemd/user/*.wants/
-systemd/user/hyprland-session.target
+config/systemd/user/*.wants/
+config/systemd/user/hyprland-session.target
 
 # ====== Fish (may contain API keys) ======
-fish/fish_variables
-shell/fish/fish_variables
+config/fish/fish_variables
 
 # ====== Obsidian ======
-obsidian/
+config/obsidian/
 
 # ====== Discord ======
-vesktop/
+config/vesktop/
 
 # ====== Other ======
 ii.backup-*/
-GIMP/
-Thunar/
+config/GIMP/
+config/Thunar/
 evolution/
-xfce4/
-libreoffice/
+config/xfce4/
+config/libreoffice/
 eww/*/images/profile.jpg
-micro/buffers/
+config/micro/buffers/
 
 # ====== AI session data ======
 CONVERSATION.md
 SESSION_LOG.md
 SESSION_SUMMARY.md
+
+# ====== Live system symlinks (created by install.sh) ======
+/alacritty
+/autostart
+/btop
+/cava
+/cosmic
+/cursor
+/Cursor
+/DankMaterialShell
+/dgop
+/environment.d
+/fish
+/fontconfig
+/foot
+/fuzzel
+/GIMP
+/go
+/goa-1.0
+/google-chrome-for-testing
+/gtk-3.0
+/gtk-4.0
+/guvcview2
+/hypr
+/illogical-impulse
+/jeevan-ai
+/kdedefaults
+/kde-material-you-colors
+/kilo
+/Kvantum
+/libaccounts-glib
+/matugen
+/micro
+/misc
+/mozilla
+/mpv
+/obsidian
+/opencode
+/opera
+/packages
+/procps
+/qalculate
+/qt5ct
+/qt6ct
+/quickshell
+/qutebrowser
+/scripts
+/session
+/shell
+/songrec
+/systemd
+/TabNine
+/Thunar
+/Trae
+/uv
+/vesktop
+/wal
+/waybar
+/wlogout
+/xdg-desktop-portal
+/xfce4
+/yay
+/zshrc.d
+/starship.toml
+/mimeapps.list
+/Trolltech.conf
+/Antigravity IDE/
+/dconf/
+/pulse/

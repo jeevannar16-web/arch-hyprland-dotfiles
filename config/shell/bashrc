@@ -1,0 +1,40 @@
+#
+# ~/.bashrc
+#
+
+# If not running interactively, don't do anything
+[[ $- != *i* ]] && return
+
+alias ls='ls --color=auto'
+alias grep='grep --color=auto'
+PS1='[\u@\h \W]\$ '
+export PATH="$PATH:$HOME/.local/share/flatpak/exports/bin"
+export PATH="$HOME/.local/bin:$PATH"
+
+# opencode shell completion
+if command -v opencode &>/dev/null; then
+  eval "$(opencode completion)"
+
+  _opencode_custom_completions()
+  {
+    local prev="${COMP_WORDS[COMP_CWORD-1]}"
+    local cur="${COMP_WORDS[COMP_CWORD]}"
+
+    case "$prev" in
+      -s|--session)
+        local db="$HOME/.local/share/opencode/opencode.db"
+        if [ -f "$db" ]; then
+          mapfile -t COMPREPLY < <(compgen -W "$(sqlite3 "$db" "SELECT id FROM session WHERE id LIKE 'ses_%' ORDER BY time_updated DESC" 2>/dev/null)" -- "$cur")
+          return 0
+        fi
+        ;;
+    esac
+
+    # Fall back to default yargs completion
+    _opencode_yargs_completions
+  }
+
+  complete -o bashdefault -o default -F _opencode_custom_completions opencode
+fi
+
+# Render API key is set locally, not committed to repo

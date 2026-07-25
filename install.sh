@@ -7,6 +7,7 @@ set -euo pipefail
 # ============================================================
 
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
+REPO_CONFIG="$REPO_DIR/config"
 CONFIG_DIR="$HOME/.config"
 BACKUP_DIR="$HOME/.config-backup-$(date +%Y%m%d-%H%M%S)"
 
@@ -87,7 +88,7 @@ backup_config() {
 # ── Create symlinks ─────────────────────────────────────────
 info "Linking directories..."
 for dir in "${LINK_DIRS[@]}"; do
-    src="$REPO_DIR/$dir"
+    src="$REPO_CONFIG/$dir"
     dst="$CONFIG_DIR/$dir"
     [ ! -d "$src" ] && warn "Skip (not found): $dir" && continue
     backup_config "$dst"
@@ -97,7 +98,7 @@ done
 
 info "Linking files..."
 for file in "${LINK_FILES[@]}"; do
-    src="$REPO_DIR/$file"
+    src="$REPO_CONFIG/$file"
     dst="$CONFIG_DIR/$file"
     [ ! -f "$src" ] && warn "Skip (not found): $file" && continue
     backup_config "$dst"
@@ -109,8 +110,8 @@ done
 cp "$REPO_DIR/.gitignore" "$CONFIG_DIR/.gitignore" 2>/dev/null || true
 
 # ── Environment setup ───────────────────────────────────────
-ENV_FILE="$REPO_DIR/jeevan-ai/env"
-ENV_EXAMPLE="$REPO_DIR/jeevan-ai/env.example"
+ENV_FILE="$REPO_CONFIG/jeevan-ai/env"
+ENV_EXAMPLE="$REPO_CONFIG/jeevan-ai/env.example"
 
 if [ ! -f "$ENV_FILE" ] && [ -f "$ENV_EXAMPLE" ]; then
     cp "$ENV_EXAMPLE" "$ENV_FILE"

@@ -609,5 +609,5 @@ sudo pacman -S gnome
 
 ---
 
-> 📌 **This guide is part of [arch-hyprland-dotfiles](./README.md).**
+> 📌 **This guide is part of [arch-hyprland-dotfiles](../README.md).**
 > Last updated: July 2026

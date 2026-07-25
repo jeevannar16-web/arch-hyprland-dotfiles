@@ -1,7 +1,7 @@
 # 📁 File Managers for Linux / Wayland
 
 > A beginner-friendly guide to every file manager worth knowing — GUI and TUI, compared side by side.
-> Part of the [Arch Hyprland dotfiles](README.md) collection.
+> Part of the [Arch Hyprland dotfiles](../README.md) collection.
 
 ---
 
@@ -528,7 +528,7 @@ Dolphin is the "power user's file manager." It doesn't try to be simple — it t
 
 | File | What It Covers |
 |---|---|
-| [README.md](README.md) | 🏁 **START HERE** — beginner guide with quick wins |
+| [README.md](../README.md) | 🏁 **START HERE** — beginner guide with quick wins |
 | [MY_TOOLS.md](MY_TOOLS.md) | 🧰 Your system inventory — everything installed + how to try it |
 | [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) | 🧠 Full system deep-dive |
 | [KEYBINDS.md](KEYBINDS.md) | ⌨️ All keyboard shortcuts in one printable page |

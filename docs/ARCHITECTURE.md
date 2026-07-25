@@ -157,7 +157,7 @@
 
 | Guide | What it covers |
 |-------|----------------|
-| [README.md](README.md) | 🏁 Start here — overview + install |
+| [README.md](../README.md) | 🏁 Start here — overview + install |
 | [SETUP_GUIDE.md](SETUP_GUIDE.md) | 🚀 Step-by-step installation |
 | [MY_TOOLS.md](MY_TOOLS.md) | 🧰 Your system inventory — everything installed + how to try it |
 | [KEYBINDS.md](KEYBINDS.md) | ⌨️ All keyboard shortcuts |

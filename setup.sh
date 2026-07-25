@@ -125,6 +125,8 @@ REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 CONFIG_DIR="$HOME/.config"
 BACKUP_DIR="$HOME/.config-backup-$(date +%Y%m%d-%H%M%S)"
 
+REPO_CONFIG="$REPO_DIR/config"
+
 LINK_DIRS=(
     alacritty autostart btop fish fontconfig fuzzel
     gtk-3.0 gtk-4.0 hypr illogical-impulse jeevan-ai
@@ -137,7 +139,7 @@ LINK_FILES=(
 )
 
 for dir in "${LINK_DIRS[@]}"; do
-    [ ! -d "$REPO_DIR/$dir" ] && continue
+    [ ! -d "$REPO_CONFIG/$dir" ] && continue
     dst="$CONFIG_DIR/$dir"
     if [ -e "$dst" ] && [ ! -L "$dst" ]; then
         mkdir -p "$BACKUP_DIR"
@@ -146,15 +148,15 @@ for dir in "${LINK_DIRS[@]}"; do
     elif [ -L "$dst" ]; then
         rm -f "$dst"
     fi
-    ln -sf "$REPO_DIR/$dir" "$dst"
+    ln -sf "$REPO_CONFIG/$dir" "$dst"
 done
 
 for file in "${LINK_FILES[@]}"; do
-    [ ! -f "$REPO_DIR/$file" ] && continue
+    [ ! -f "$REPO_CONFIG/$file" ] && continue
     dst="$CONFIG_DIR/$file"
     [ -e "$dst" ] && [ ! -L "$dst" ] && { mkdir -p "$BACKUP_DIR"; cp "$dst" "$BACKUP_DIR/$file"; rm "$dst"; }
     [ -L "$dst" ] && rm -f "$dst"
-    ln -sf "$REPO_DIR/$file" "$dst"
+    ln -sf "$REPO_CONFIG/$file" "$dst"
 done
 
 cp "$REPO_DIR/.gitignore" "$CONFIG_DIR/.gitignore" 2>/dev/null || true
@@ -162,9 +164,9 @@ ok "Configs linked"
 
 # ── Step 4: API keys ───────────────────────────────────────
 info "Step 4/6: Setting up API keys..."
-ENV_FILE="$REPO_DIR/jeevan-ai/env"
+ENV_FILE="$REPO_CONFIG/jeevan-ai/env"
 if [ ! -f "$ENV_FILE" ]; then
-    cp "$REPO_DIR/jeevan-ai/env.example" "$ENV_FILE"
+    cp "$REPO_CONFIG/jeevan-ai/env.example" "$ENV_FILE"
     warn "Created jeevan-ai/env — add your Groq API key:"
     warn "  nano $ENV_FILE"
 else

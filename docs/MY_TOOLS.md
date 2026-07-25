@@ -710,7 +710,7 @@ sudo pacman -S mako        # Simple, clean, Wayland-native
 
 | File | What It Covers |
 |---|---|
-| [README.md](./README.md) | 🏁 Start here — full system overview |
+| [README.md](../README.md) | 🏁 Start here — full system overview |
 | [ARCHITECTURE.md](./ARCHITECTURE.md) | 🏗️ How the whole system stack fits together |
 | [COMPOSITORS.md](./COMPOSITORS.md) | 🖥️ All Wayland compositors compared |
 | [SHELLS.md](./SHELLS.md) | 🐚 Shells: fish vs zsh vs bash vs nushell vs elvish |

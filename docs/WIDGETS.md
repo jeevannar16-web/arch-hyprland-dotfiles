@@ -750,7 +750,7 @@ Quickshell + II is the "default" Hyprland setup for one reason: **it gives you a
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Full system architecture — kernel to apps |
 | [MY_TOOLS.md](MY_TOOLS.md) | 🧰 Your system inventory — everything installed + how to try it |
 | [KEYBINDS.md](KEYBINDS.md) | All keyboard shortcuts in one printable page |
-| [README.md](README.md) | Start here — full beginner guide |
+| [README.md](../README.md) | Start here — full beginner guide |
 | [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) | Deep-dive into every system component |
 
 ---
