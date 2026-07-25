@@ -16,9 +16,112 @@ This repo is your entire `~/.config/` directory. Clone it on any Arch Linux mach
 
 ---
 
+## What You Get
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                    YOUR DESKTOP AFTER ONE COMMAND                    │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│  ┌─ TOP BAR (Quickshell II) ────────────────────────────────────┐  │
+│  │ App Launcher │ Workspaces │ Clock │ Media │ Battery │ WiFi  │  │
+│  └──────────────────────────────────────────────────────────────┘  │
+│                                                                     │
+│  ┌─ WORKSPACE 1 ──────────────┐  ┌─ WORKSPACE 2 ──────────────┐  │
+│  │                             │  │                             │  │
+│  │   Kitty Terminal            │  │   Firefox / Browser          │  │
+│  │   (Tokyo Night theme)       │  │   (dark theme)              │  │
+│  │                             │  │                             │  │
+│  │   Fish shell + Starship     │  │                             │  │
+│  │   autocomplete, syntax      │  │                             │  │
+│  │   highlighting, git prompt  │  │                             │  │
+│  │                             │  │                             │  │
+│  └─────────────────────────────┘  └─────────────────────────────┘  │
+│                                                                     │
+│  ┌─ RIGHT SIDE: Sidebar (Super+B) ─────────────────────────────┐  │
+│  │ System Monitor (CPU, RAM, Disk, Temp)                        │  │
+│  │ Bluetooth Devices                                             │  │
+│  │ WiFi Networks                                                 │  │
+│  │ Media Player Controls                                         │  │
+│  │ Clipboard History                                             │  │
+│  │ AI Assistant (Jeevan AI - Groq + Whisper)                    │  │
+│  └──────────────────────────────────────────────────────────────┘  │
+│                                                                     │
+│  ┌─ KEY FEATURES ──────────────────────────────────────────────┐  │
+│  │                                                             │  │
+│  │  Switch shells in 2 seconds (II ↔ DMS)                    │  │
+│  │  Voice AI assistant with wake word                         │  │
+│  │  Random wallpapers with color-adaptive themes              │  │
+│  │  Dual terminal setup (Kitty + Alacritty)                   │  │
+│  │  One-click bluetooth/audio device switching                │  │
+│  │  Nepali + English calendar toggle                          │  │
+│  │  Screen recording (Region/Full/Audio)                      │  │
+│  │  Smart workspace management (1-5 + toggle 6-10)           │  │
+│  │                                                             │  │
+│  └─────────────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+### The Experience
+
+| Feature | What It Does |
+|---------|-------------|
+| **Hyprland** | Wayland compositor — window tiling, animations, blur, rounded corners |
+| **Quickshell II** | Custom bar, sidebar, media controls, overview, dock — all instant-switch |
+| **DMS** | Material Design shell — switch with `Super+Shift+M` |
+| **Fish Shell** | Autocomplete as you type, syntax highlighting, no config needed |
+| **Kitty + Alacritty** | GPU-accelerated terminals with Tokyo Night theme |
+| **Jeevan AI** | Voice assistant — ask questions, control system, Groq-powered |
+| **Smart Scripts** | WiFi auto-connect, Bluetooth toggle, audio output switch, wallpaper randomizer |
+
+---
+
+## Arch User vs Ubuntu User
+
+### What an Arch User Sees
+
+```
+"I cloned this repo, ran setup.sh, and got a fully working rice
+ in 5 minutes. Every keybind, every theme, every script — all there.
+ I can see exactly what's installed (packages/), what each file does
+ (docs/), and I can customize anything without breaking anything."
+```
+
+| Arch User Gets | Why It Matters |
+|----------------|----------------|
+| `setup.sh` installs everything | No hunting for packages |
+| `packages/official-packages.txt` | See every package that was installed |
+| `packages/aur-packages.txt` | AUR packages listed separately |
+| Lua-based Hyprland config | Modular, version-controlled, no syntax errors |
+| Fish shell with completions | Works out of the box, no `.bashrc` hunting |
+| Systemd user services | BT daemon, WiFi, AI server — auto-start |
+| Symlinked configs | Edit in repo, changes apply instantly |
+
+### What an Ubuntu User Sees
+
+```
+"I can't run setup.sh directly, but I can copy the configs I want.
+ The kitty theme works everywhere. The fish config works everywhere.
+ The scripts work on any Linux. I just can't use the Hyprland
+ and Quickshell stuff because Ubuntu uses GNOME."
+```
+
+| Ubuntu User Gets | What They Can't Use |
+|------------------|-------------------|
+| Kitty/Alacritty themes | Hyprland config |
+| Fish shell config | Quickshell II/DMS bar |
+| Any script (BT, WiFi, audio) | Systemd user services |
+| GTK theme overrides | Wayland-specific features |
+| mpv, btop, fuzzel configs | Hyprland keybinds |
+| Jeevan AI (if Python installed) | Wallpaper randomizer |
+
+> **The configs are universal.** Only `setup.sh` is Arch-specific.
+
+---
+
 ## Quick Install
 
-**Option A: Full setup (new machine)**
+**Option A: Full setup (new Arch machine)**
 ```bash
 git clone https://github.com/jeevannar16-web/arch-hyprland-dotfiles.git ~/dotfiles
 cd ~/dotfiles && bash setup.sh
@@ -115,88 +218,6 @@ arch-hyprland-dotfiles/
 
 ---
 
-## Linux Distros — The Family Tree
-
-```
-                         ┌─────────────────────────┐
-                         │      LINUX KERNEL        │
-                         │  (Same for ALL distros)  │
-                         └────────────┬────────────┘
-                                      │
-                                      ▼
-                         ┌─────────────────────────┐
-                         │     PACKAGE MANAGER      │
-                         │  (How you install apps)  │
-                         └────────────┬────────────┘
-                                      │
-           ┌──────────────────────────┼──────────────────────────┐
-           ▼                          ▼                          ▼
-     ┌──────────┐              ┌──────────┐              ┌──────────┐
-     │ pacman   │              │   apt    │              │   dnf    │
-     └────┬─────┘              └────┬─────┘              └────┬─────┘
-          │                         │                         │
-          ▼                         ▼                         ▼
-   ┌────────────┐            ┌────────────┐            ┌────────────┐
-   │   ARCH     │            │  DEBIAN    │            │  FEDORA    │
-   │  ═══════   │            │            │            │            │
-   │ ★ YOU ARE  │            │  Parent of │            │  Red Hat   │
-   │   HERE     │            │  Ubuntu    │            │  family    │
-   └────────────┘            └────────────┘            └────────────┘
-```
-
-### Arch Family — `pacman`
-
-| Distro | What It Is | Difficulty |
-|--------|------------|------------|
-| **Arch** ★ | Minimal base. You build everything. | Hard |
-| **EndeavourOS** | Arch with easy installer. Terminal-first. | Medium |
-| **CachyOS** | Arch optimized for speed (CPU scheduling, BTRFS) | Medium |
-| **Manjaro** | Arch with GUI installer. Beginner-friendly. | Easy |
-
-### Debian Family — `apt`
-
-| Distro | What It Is | Difficulty |
-|--------|------------|------------|
-| **Debian** | Stable, reliable, server-focused | Medium |
-| **Ubuntu** | Most popular desktop Linux | Easy |
-| **Linux Mint** | Ubuntu but simpler, Windows-like | Very Easy |
-| **Pop!_OS** | Ubuntu + auto-tiling + GPU support | Easy |
-
-### Fedora Family — `dnf`
-
-| Distro | What It Is | Difficulty |
-|--------|------------|------------|
-| **Fedora** | Cutting-edge packages, stable | Medium |
-| **Nobara** | Fedora + gaming patches (proton, codecs) | Easy |
-| **RHEL** | Enterprise server (Red Hat) | Hard |
-| **Rocky Linux** | Free RHEL clone | Medium |
-
-> **Full guide:** [docs/LINUX_GUIDE.md](docs/LINUX_GUIDE.md) — complete Linux education from zero
-
----
-
-## What You Need
-
-### Compulsory — Must Have
-
-| Requirement | What It Is | Why Needed |
-|-------------|------------|------------|
-| **Arch Linux** | The operating system | `setup.sh` uses `pacman` + `yay` (AUR) |
-| **Intel CPU with iGPU** | Integrated graphics | Vulkan drivers, media acceleration |
-| **Internet connection** | To download packages | `setup.sh` installs ~80 packages |
-
-### Can Other Distros Use This?
-
-| Distro | Support Level | What to Do |
-|--------|--------------|------------|
-| **Arch / EndeavourOS / CachyOS** | Full | Run `setup.sh` — everything installs automatically |
-| **Fedora** | Manual | Install Hyprland + Quickshell + Fish manually, then symlink configs |
-| **Ubuntu / Debian** | Manual | Same — install deps yourself, copy configs |
-
-> **The configs work anywhere.** Only the `setup.sh` installer is Arch-specific.
-
----
-
 ## Keyboard Shortcuts
 
 | Keybind | Action |
@@ -209,6 +230,7 @@ arch-hyprland-dotfiles/
 | `Super+Y` | Toggle cursor |
 | `Super+L` | Lock screen |
 | `Super+Shift+I` | Switch to II shell |
+| `Super+Shift+M` | Switch to DMS shell |
 | `Super+9` | Toggle extra workspaces (6-10) |
 | `Alt+M` | System info |
 | `Alt+P` | Power menu |
@@ -230,6 +252,7 @@ arch-hyprland-dotfiles/
 ┌──────────────────────────────────────────────────────────────┐
 │                   HYPRLAND (Compositor)                      │
 │            Draws windows, handles input, animations          │
+│     Lua config — modular, version-controlled, fast           │
 └──────────────────────────┬───────────────────────────────────┘
                            │
                            ▼
@@ -302,6 +325,24 @@ set -gx BT_DEVICE_NAME 'Your Device'
 | [TERMINALS.md](docs/TERMINALS.md) | Terminal comparison (Kitty, Alacritty, etc.) |
 | [WIDGETS.md](docs/WIDGETS.md) | Widget engine guide |
 | [AGENTS.md](docs/AGENTS.md) | AI agent handoff document |
+
+---
+
+## Security
+
+This repo is public-safe. Here's what we checked:
+
+| Check | Status |
+|-------|--------|
+| API keys / tokens | **None** — only placeholder in `env.example` |
+| MAC addresses | **None** — only `XX:XX:XX:XX:XX:XX` placeholders |
+| Passwords / secrets | **None** |
+| Private / SSH keys | **None** |
+| Personal emails | **None** |
+| Phone numbers | **None** |
+| Home directory paths | **Expected** — `/home/Jeevan/` in configs is standard for dotfiles |
+
+> Your `config/jeevan-ai/env` with real API keys is **gitignored** and never committed.
 
 ---
 

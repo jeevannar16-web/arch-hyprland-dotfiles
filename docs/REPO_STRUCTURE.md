@@ -1,6 +1,6 @@
 # Repo Structure
 
-> 1,067 files — one `git clone` + `bash setup.sh` = your exact desktop on any Arch machine.
+> One `git clone` + `bash setup.sh` = your exact desktop on any Arch machine.
 
 ```
 arch-hyprland-dotfiles/
@@ -91,7 +91,6 @@ arch-hyprland-dotfiles/
     │   ├── foot/                       Foot terminal
     │   ├── cosmic/                     COSMIC desktop
     │   ├── cursor/ + Cursor/           Cursor IDE
-    │   ├── DankMaterialShell/          DMS shell
     │   ├── environment.d/              Environment variables
     │   ├── session/                    Session data
     │   ├── qt5ct/ + qt6ct/            Qt theming
