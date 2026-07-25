@@ -1,0 +1,11 @@
+[Unit]
+Description=Bluetooth Volume Auto-Adjust
+After=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/bt-volume
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=graphical-session.target

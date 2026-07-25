@@ -2,11 +2,11 @@
 
 # Auto-connect to preferred WiFi networks
 # Usage: wifi-auto
+# Configure your preferred networks below
 
-# Preferred networks (add yours here, priority order)
 PREFERRED=(
-    "dhirendra22_wfn_5"
-    "dhirendra22_wfn_2"
+    # "YourNetwork1"
+    # "YourNetwork2"
 )
 
 # Check if already connected

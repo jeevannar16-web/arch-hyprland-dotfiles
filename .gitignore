@@ -108,7 +108,7 @@ shell/fish/fish_variables
 # Webcam config
 guvcview2/
 
-# Personal images in EWW
+# Personal images
 eww/*/images/profile.jpg
 
 # AI session transcripts (personal conversation history)
@@ -127,3 +127,6 @@ qutebrowser/quickmarks
 vesktop/
 ii.backup-20260712/
 GIMP/
+
+# LibreOffice (leaks recent file names/paths)
+libreoffice/

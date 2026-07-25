@@ -80,7 +80,7 @@
       "workspaceZoom": 1.07
     },
     "thumbnailPath": "",
-    "wallpaperPath": "/home/Jeevan/Pictures/Wallpapers/green_sea.jpg",
+    "wallpaperPath": "/home/Jeevan/Pictures/Wallpapers/Nature.png",
     "widgets": {
       "clock": {
         "cookie": {
@@ -164,12 +164,12 @@
     "topLeftIcon": "spark",
     "utilButtons": {
       "showColorPicker": false,
-      "showDarkModeToggle": true,
+      "showDarkModeToggle": false,
       "showKeyboardToggle": false,
       "showMicToggle": false,
       "showPerformanceProfileToggle": false,
       "showScreenRecord": false,
-      "showScreenSnip": true
+      "showScreenSnip": false
     },
     "verbose": true,
     "vertical": false,

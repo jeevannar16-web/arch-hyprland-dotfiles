@@ -41,7 +41,7 @@ Revealer { // Scroll hint
             }
             spacing: -5
             MaterialSymbol {
-                text: "keyboard_arrow_up"
+                text: "expand_less"
                 iconSize: 14
                 color: Appearance.colors.colSubtext
             }
@@ -51,7 +51,7 @@ Revealer { // Scroll hint
                 color: Appearance.colors.colSubtext
             }
             MaterialSymbol {
-                text: "keyboard_arrow_down"
+                text: "expand_more"
                 iconSize: 14
                 color: Appearance.colors.colSubtext
             }
