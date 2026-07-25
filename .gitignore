@@ -1,27 +1,33 @@
 __pycache__/
 *.pyc
 node_modules/
-ollama/
-models/
+venv/
+.venv/
 
-# IDE configs (personal/large)
+# ====== API Keys & Secrets ======
+jeevan-ai/env
+jeevan-ai/.pwd
+jeevan-ai/data/
+*.env
+
+# ====== IDE configs ======
 Cursor/
 cursor/
 Trae/
 TabNine/
 Antigravity IDE/
+.vscode/
 
-# Obsidian runtime data
-obsidian/
-
-# Browsers
+# ====== Browsers ======
 google-chrome/
 google-chrome-for-testing/
 opera/
 mozilla/
 chromium/
+qutebrowser/bookmarks/
+qutebrowser/quickmarks
 
-# KDE / Plasma auto-generated
+# ====== KDE / Plasma auto-generated ======
 k*rc
 plasma*
 kwin*
@@ -35,98 +41,82 @@ konsolerc
 ksmserverrc
 ktimezonedrc
 baloo*
-
-# App-specific auto-generated
-pulse/
-session/
-go/
-uv/
-dconf/
-matugen/
-libaccounts-glib/
-xdg-portal/
-trashrc
-Trolltech.conf
-electron*-flags.conf
-chrome-flags.conf
-code-flags.conf
-thorium-flags.conf
-
-# XDG
-user-dirs.*
-user-dirs.dirs
-user-dirs.locale
-
-# GTK generated
-gtkrc
-gtkrc-2.0
-
-# KDE auto-generated (continued)
 kdeglobals
 darklyrc
 bluedevilglobalrc
 dolphinrc
 gwenviewrc
-kde-material-you-colors/
-DankMaterialShell/
+dgop/
 Kvantum/
 xdg-desktop-portal-kderc
 xdg-desktop-portal/
-dgop/
+dconf/
 
-# Qt auto
+# ====== Qt auto ======
 QtProject.conf
+qt5ct/
+qt6ct/
 
-# Systemd wants (auto-generated symlinks)
-systemd/user/*.wants/
+# ====== GTK generated ======
+gtkrc
+gtkrc-2.0
 
-# Misc auto
-.gsd-keyboard*
+# ====== App runtime data ======
+pulse/
+session/
+go/
+uv/
+matugen/
+libaccounts-glib/
 environment.d/
 foot/
 kilo/
 cava/
 qalculate/
-
-# Other DE leftovers
+guvcview2/
 cosmic/
 
-# II installer metadata
-illogical-impulse/installed_*
+# ====== Electron flags ======
+electron*-flags.conf
+chrome-flags.conf
+code-flags.conf
+thorium-flags.conf
 
-# Auto-generated systemd targets
+# ====== XDG ======
+user-dirs.*
+user-dirs.dirs
+user-dirs.locale
+trashrc
+
+# ====== Desktop shells (auto-generated) ======
+illogical-impulse/installed_*
+DankMaterialShell/
+
+# ====== Systemd ======
+systemd/user/*.wants/
 systemd/user/hyprland-session.target
 
-# Qt theming auto-generated
-qt5ct/
-qt6ct/
-
-# Fish shell variables (may contain exported API keys)
+# ====== Fish (may contain API keys) ======
 fish/fish_variables
 shell/fish/fish_variables
 
-# Webcam config
-guvcview2/
+# ====== Obsidian ======
+obsidian/
 
-# Personal images
+# ====== Discord ======
+vesktop/
+
+# ====== Other ======
+ii.backup-*/
+GIMP/
+Thunar/
+evolution/
+xfce4/
+libreoffice/
 eww/*/images/profile.jpg
+micro/buffers/
 
-# AI session transcripts (personal conversation history)
+# ====== AI session data ======
 CONVERSATION.md
 SESSION_LOG.md
 SESSION_SUMMARY.md
-
-# Editor artifacts
-micro/buffers/
-
-# qutebrowser auto-generated data
-qutebrowser/bookmarks/
-qutebrowser/quickmarks
-
-# Discord/Vencord
-vesktop/
-ii.backup-20260712/
-GIMP/
-
-# LibreOffice (leaks recent file names/paths)
-libreoffice/
