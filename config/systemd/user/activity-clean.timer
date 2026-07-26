@@ -1,0 +1,9 @@
+[Unit]
+Description=Activity Cleanup - Daily cleanup of old files
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+
+[Install]
+WantedBy=timers.target

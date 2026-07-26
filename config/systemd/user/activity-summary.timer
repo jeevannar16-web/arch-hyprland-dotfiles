@@ -1,0 +1,9 @@
+[Unit]
+Description=Morning Summary - Daily activity review
+
+[Timer]
+OnCalendar=Mon..Sun 08:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

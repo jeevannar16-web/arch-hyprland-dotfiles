@@ -1,0 +1,12 @@
+[Unit]
+Description=Automatic System Update
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/Jeevan/.local/bin/system-update
+TimeoutStartSec=3600
+Environment=DISPLAY=:0
+Environment=WAYLAND_DISPLAY=wayland-0
+Environment=XDG_RUNTIME_DIR=/run/user/1000

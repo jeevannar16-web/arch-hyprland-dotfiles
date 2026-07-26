@@ -1,0 +1,6 @@
+[Unit]
+Description=Activity Cleanup Service
+
+[Service]
+Type=oneshot
+ExecStart=/home/Jeevan/.local/bin/activity-clean

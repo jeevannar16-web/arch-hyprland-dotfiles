@@ -1,0 +1,11 @@
+[Unit]
+Description=Log power on and auto-detect previous shutdown
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/Jeevan/.local/bin/power-track on
+RemainAfterExit=yes
+
+[Install]
+WantedBy=default.target

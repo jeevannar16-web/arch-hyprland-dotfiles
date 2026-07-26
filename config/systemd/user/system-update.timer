@@ -1,0 +1,9 @@
+[Unit]
+Description=Weekly System Update Timer
+
+[Timer]
+OnCalendar=Sat *-*-* 04:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

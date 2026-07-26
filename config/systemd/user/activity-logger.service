@@ -1,0 +1,12 @@
+[Unit]
+Description=Activity Background Logger
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/home/Jeevan/.local/bin/activity-log
+Restart=on-failure
+RestartSec=300
+
+[Install]
+WantedBy=default.target

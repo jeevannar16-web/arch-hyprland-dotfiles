@@ -1,0 +1,6 @@
+[Unit]
+Description=Morning Summary Service
+
+[Service]
+Type=oneshot
+ExecStart=/home/Jeevan/.local/bin/activity-summary morning

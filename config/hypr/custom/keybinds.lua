@@ -41,5 +41,8 @@ hl.bind("SUPER + SHIFT + N", hl.dsp.exec_cmd("$HOME/.local/bin/wifi-auto"), { de
 hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd("$HOME/.local/bin/bt-connect"), { description = "Bluetooth: Connect S10 Pro" })
 hl.bind("SUPER + SHIFT + V", hl.dsp.exec_cmd("$HOME/.local/bin/toggle-audio"), { description = "Audio: Toggle Speaker/Bluetooth" })
 hl.bind("ALT + P", hl.dsp.global("quickshell:sessionToggle"), { description = "Session: Power menu" })
+hl.bind("ALT + T", hl.dsp.exec_cmd("$HOME/.local/bin/thunar-lock"), { description = "File Manager: Thunar (locked)" })
+hl.bind("ALT + B", hl.dsp.exec_cmd("$HOME/.local/bin/browseros-lock"), { description = "Browser: BrowserOS (locked)" })
+hl.bind("ALT + D", hl.dsp.exec_cmd("kitty --class activity -e bash -c 'activity today; echo; echo Press Enter to close...; read'"), { description = "Dashboard: Activity monitor" })
 
 -- Workspaces 1-5 only, use Super+1-5 to switch
