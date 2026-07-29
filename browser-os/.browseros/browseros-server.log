@@ -1,0 +1,13 @@
+{"level":30,"time":1785160963457,"pid":114679,"hostname":"archlinux","browserosId":"65dc81a8-735","fromConfig":true,"msg":"BrowserOS ID initialized"}
+{"level":30,"time":1785160963507,"pid":114679,"hostname":"archlinux","msg":"Connected to CDP on port 9100"}
+{"level":40,"time":1785160963513,"pid":114679,"hostname":"archlinux","msg":"Remote Hermes disabled: AGENT_RUNNER_JWT_SECRET not set"}
+{"level":30,"time":1785160963534,"pid":114679,"hostname":"archlinux","port":9200,"host":"0.0.0.0","msg":"Consolidated HTTP Server started"}
+{"level":30,"time":1785160963535,"pid":114679,"hostname":"archlinux","msg":"HTTP server listening on http://127.0.0.1:9200"}
+{"level":30,"time":1785160963535,"pid":114679,"hostname":"archlinux","msg":"Health endpoint: http://127.0.0.1:9200/system/health"}
+{"level":30,"time":1785160963535,"pid":114679,"hostname":"archlinux","msg":""}
+{"level":30,"time":1785160963535,"pid":114679,"hostname":"archlinux","msg":"Services running:"}
+{"level":30,"time":1785160963535,"pid":114679,"hostname":"archlinux","msg":"  HTTP Server: http://127.0.0.1:9200"}
+{"level":30,"time":1785160963535,"pid":114679,"hostname":"archlinux","msg":""}
+{"level":30,"time":1785160964259,"pid":114679,"hostname":"archlinux","count":45,"msg":"Fetched user integrations"}
+{"level":30,"time":1785160969209,"pid":114679,"hostname":"archlinux","attempt":1,"toolCount":6,"msg":"Klavis proxy connected"}
+{"level":30,"time":1785160969886,"pid":114679,"hostname":"archlinux","reason":"SIGTERM","msg":"Shutting down server..."}

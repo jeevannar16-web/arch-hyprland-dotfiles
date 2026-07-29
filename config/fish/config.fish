@@ -13,7 +13,11 @@ if status is-interactive
     end
     
     # Colors
-    # (handled by applycolor.sh on wallpaper change; no need to re-apply on shell start)
+    # Apply terminal colors on shell start
+    set -l seq "$HOME/.local/state/quickshell/user/generated/terminal/sequences.txt"
+    if test -f "$seq"
+        cat "$seq" 2>/dev/null
+    end
 
     # Aliases
     # kitty doesn't clear properly so we need to do this weird printing
@@ -27,6 +31,18 @@ if status is-interactive
     end
     if test "$TERM" = "xterm-kitty"
         alias ssh 'kitten ssh'
+    end
+
+    # Suppress terminal OSC escape garbage that leaks into fish as commands
+    # (e.g. after apply_anyterm writes to PTY and kitty echoes back)
+    function fish_command_not_found --on-event fish_command_not_found
+        if string match -q -- ']*' "$argv[1]" 2>/dev/null
+            return 0
+        end
+        if string match -q -- 'rgb:*' "$argv[1]" 2>/dev/null
+            return 0
+        end
+        __fish_default_command_not_found_handler $argv
     end
 end
 
