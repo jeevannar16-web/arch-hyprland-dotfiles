@@ -38,9 +38,9 @@ hl.gesture({
 
 hl.config({
     gestures = {
-        workspace_swipe_distance = 700,
-        workspace_swipe_cancel_ratio = 0.2,
-        workspace_swipe_min_speed_to_force = 5,
+        workspace_swipe_distance = 400,
+        workspace_swipe_cancel_ratio = 0.5,
+        workspace_swipe_min_speed_to_force = 10,
         workspace_swipe_direction_lock = true,
         workspace_swipe_direction_lock_threshold = 10,
         workspace_swipe_create_new = false
@@ -137,7 +137,15 @@ hl.curve("emphasizedAccel", {
 })
 hl.curve("standardDecel", {
     type = "bezier",
-    points = {{0, 0}, {0, 1}}
+    points = {{0, 0.35}, {0.1, 1}}
+})
+hl.curve("standardAccel", {
+    type = "bezier",
+    points = {{0.4, 0}, {1, 1}}
+})
+hl.curve("overshoot", {
+    type = "bezier",
+    points = {{0.34, 1.56}, {0.64, 1}}
 })
 hl.curve("menu_decel", {
     type = "bezier",
@@ -147,100 +155,96 @@ hl.curve("menu_accel", {
     type = "bezier",
     points = {{0.52, 0.03}, {0.72, 0.08}}
 })
-hl.curve("stall", {
-    type = "bezier",
-    points = {{1, -0.1}, {0.7, 0.85}}
-})
 -- Configs
 -- windows
 hl.animation({
     leaf = "windowsIn",
     enabled = true,
-    speed = 3,
-    bezier = "emphasizedDecel",
+    speed = 4,
+    bezier = "overshoot",
     style = "popin 80%"
 })
 hl.animation({
     leaf = "fadeIn",
     enabled = true,
-    speed = 3,
+    speed = 4,
     bezier = "emphasizedDecel"
 })
 hl.animation({
     leaf = "windowsOut",
     enabled = true,
-    speed = 2,
-    bezier = "emphasizedDecel",
-    style = "popin 90%"
+    speed = 4,
+    bezier = "emphasizedAccel",
+    style = "popin 80%"
 })
 hl.animation({
     leaf = "fadeOut",
     enabled = true,
-    speed = 2,
-    bezier = "emphasizedDecel"
+    speed = 4,
+    bezier = "emphasizedAccel"
 })
 hl.animation({
     leaf = "windowsMove",
     enabled = true,
-    speed = 3,
-    bezier = "emphasizedDecel",
+    speed = 5,
+    bezier = "standardDecel",
     style = "slide"
 })
 hl.animation({
     leaf = "border",
     enabled = true,
-    speed = 10,
-    bezier = "emphasizedDecel"
+    speed = 6,
+    bezier = "standardDecel"
 })
 
 -- layers
 hl.animation({
     leaf = "layersIn",
     enabled = true,
-    speed = 2.7,
+    speed = 5,
     bezier = "emphasizedDecel",
     style = "popin 93%"
 })
 hl.animation({
     leaf = "layersOut",
     enabled = true,
-    speed = 2.4,
-    bezier = "menu_accel",
-    style = "popin 94%"
+    speed = 4,
+    bezier = "emphasizedAccel",
+    style = "popin 93%"
 })
 -- fade
 hl.animation({
     leaf = "fadeLayersIn",
     enabled = true,
-    speed = 0.5,
-    bezier = "menu_decel"
+    speed = 5,
+    bezier = "emphasizedDecel"
 })
 hl.animation({
     leaf = "fadeLayersOut",
     enabled = true,
-    speed = 2.7,
-    bezier = "stall"
+    speed = 3,
+    bezier = "emphasizedAccel"
 })
 -- workspaces
 hl.animation({
     leaf = "workspaces",
     enabled = true,
-    speed = 7,
-    bezier = "menu_decel",
+    speed = 6,
+    bezier = "standardDecel",
     style = "slide"
 })
 -- specialWorkspace
 hl.animation({
     leaf = "specialWorkspaceIn",
     enabled = true,
-    speed = 2.8,
+    speed = 5,
     bezier = "emphasizedDecel",
     style = "slidevert"
 })
 hl.animation({
     leaf = "specialWorkspaceOut",
     enabled = true,
-    speed = 1.2,
+    speed = 4,
     bezier = "emphasizedAccel",
     style = "slidevert"
 })
@@ -248,7 +252,7 @@ hl.animation({
 hl.animation({
     leaf = "zoomFactor",
     enabled = true,
-    speed = 3,
+    speed = 4,
     bezier = "standardDecel"
 })
 
@@ -280,8 +284,8 @@ hl.config({
         vrr = 0,
         mouse_move_enables_dpms = true,
         key_press_enables_dpms = true,
-        animate_manual_resizes = false,
-        animate_mouse_windowdragging = false,
+        animate_manual_resizes = true,
+        animate_mouse_windowdragging = true,
         enable_swallow = false,
         swallow_regex = "(foot|kitty|alacritty|Alacritty)",
         on_focus_under_fullscreen = 2,
