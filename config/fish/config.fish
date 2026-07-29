@@ -34,13 +34,12 @@ if status is-interactive
     end
 
     # Suppress terminal OSC escape garbage that leaks into fish as commands
-    # (e.g. after apply_anyterm writes to PTY and kitty echoes back)
-    function fish_command_not_found --on-event fish_command_not_found
-        if string match -q -- ']*' "$argv[1]" 2>/dev/null
-            return 0
+    function fish_command_not_found
+        if string match -rq '^[][;]' "$argv[1]"
+            return
         end
-        if string match -q -- 'rgb:*' "$argv[1]" 2>/dev/null
-            return 0
+        if string match -rq '^rgb:' "$argv[1]"
+            return
         end
         __fish_default_command_not_found_handler $argv
     end
