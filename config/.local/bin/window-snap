@@ -1,0 +1,18 @@
+#!/bin/bash
+
+read -r mx my mw mh <<< "$(hyprctl monitors -j | jq -r '.[] | select(.focused) | "\(.x) \(.y) \(.width) \(.height)"')" 2>/dev/null
+
+case "$1" in
+  top)    x=$mx; y=$my; w=$mw; h=$((mh/2)) ;;
+  bottom) x=$mx; y=$((my+mh/2)); w=$mw; h=$((mh/2)) ;;
+  left)   x=$mx; y=$my; w=$((mw/2)); h=$mh ;;
+  right)  x=$((mx+mw/2)); y=$my; w=$((mw/2)); h=$mh ;;
+  cv)     x=$((mx+mw/4)); y=$my; w=$((mw/2)); h=$mh ;;
+  ch)     x=$mx; y=$((my+mh/4)); w=$mw; h=$((mh/2)) ;;
+  *) exit 1 ;;
+esac
+
+fs=$(hyprctl activewindow -j | jq -r '.fullscreen // 0')
+[ "$fs" != "0" ] && hyprctl dispatch "hl.dsp.window.fullscreen({mode='fullscreen',action='toggle'})" && sleep 0.1 && hyprctl dispatch "hl.dsp.window.fullscreen({mode='fullscreen',action='toggle'})" && sleep 0.1 && hyprctl dispatch "hl.dsp.window.fullscreen({mode='maximized',action='toggle'})" && sleep 0.1 && hyprctl dispatch "hl.dsp.window.fullscreen({mode='maximized',action='toggle'})" && sleep 0.1
+
+hyprctl dispatch "hl.dsp.window.float({action='toggle'})" && sleep 0.15 && hyprctl dispatch "hl.dsp.window.resize({x=$w,y=$h,'exact'})" && sleep 0.15 && hyprctl dispatch "hl.dsp.window.move({x=$x,y=$y})"
