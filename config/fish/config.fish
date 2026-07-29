@@ -13,10 +13,7 @@ if status is-interactive
     end
     
     # Colors
-    if test -f ~/.local/state/quickshell/user/generated/terminal/sequences.txt
-        # Remove [100] from OSC sequences to prevent terminal from leaking them as commands
-        string replace -a '[100]' '' <~/.local/state/quickshell/user/generated/terminal/sequences.txt 2>/dev/null
-    end
+    # (handled by applycolor.sh on wallpaper change; no need to re-apply on shell start)
 
     # Aliases
     # kitty doesn't clear properly so we need to do this weird printing
