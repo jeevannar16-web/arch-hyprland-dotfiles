@@ -12,13 +12,6 @@ if status is-interactive
         enable_transience
     end
     
-    # Colors
-    # Apply terminal colors on shell start
-    set -l seq "$HOME/.local/state/quickshell/user/generated/terminal/sequences.txt"
-    if test -f "$seq"
-        cat "$seq" 2>/dev/null
-    end
-
     # Aliases
     # kitty doesn't clear properly so we need to do this weird printing
     alias clear "printf '\033[2J\033[3J\033[1;1H'"
