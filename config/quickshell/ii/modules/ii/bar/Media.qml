@@ -18,7 +18,7 @@ Item {
     readonly property bool hasPlayer: activePlayer !== null && activePlayer !== undefined
 
     Layout.fillHeight: true
-    implicitWidth: hasPlayer ? (isPlaying ? trackRow.implicitWidth + 16 : 32) : 0
+    implicitWidth: hasPlayer ? (isPlaying ? trackRow.implicitWidth + 8 : 32) : 0
     implicitHeight: Appearance.sizes.barHeight
 
     visible: hasPlayer
@@ -74,6 +74,24 @@ Item {
         }
     }
 
+    // Progress bar line at bottom
+    Rectangle {
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        height: 2
+        visible: root.isPlaying
+        color: Appearance.colors.colPrimary
+
+        Rectangle {
+            anchors.left: parent.left
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            width: parent.width * (activePlayer?.position / activePlayer?.length || 0)
+            color: Qt.rgba(Appearance.colors.colOnPrimary.r, Appearance.colors.colOnPrimary.g, Appearance.colors.colOnPrimary.b, 0.6)
+        }
+    }
+
     MouseArea {
         anchors.fill: parent
         acceptedButtons: Qt.MiddleButton | Qt.BackButton | Qt.ForwardButton | Qt.RightButton | Qt.LeftButton
@@ -93,8 +111,8 @@ Item {
     Row {
         id: trackRow
         anchors.verticalCenter: parent.verticalCenter
-        x: 4
-        spacing: 6
+        x: 2
+        spacing: 2
 
         // Icon with progress
         Item {
@@ -135,7 +153,7 @@ Item {
             spacing: -2
 
             StyledText {
-                width: 150
+                width: 110
                 horizontalAlignment: Text.AlignLeft
                 elide: Text.ElideRight
                 color: Appearance.colors.colOnLayer1
@@ -146,12 +164,86 @@ Item {
 
             StyledText {
                 visible: activePlayer?.trackArtist
-                width: 150
+                width: 80
                 horizontalAlignment: Text.AlignLeft
                 elide: Text.ElideRight
                 color: Qt.rgba(Appearance.colors.colOnLayer1.r, Appearance.colors.colOnLayer1.g, Appearance.colors.colOnLayer1.b, 0.5)
                 font.pixelSize: 9
                 text: activePlayer?.trackArtist ?? ""
+            }
+        }
+
+        // Control buttons
+        Row {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: root.isPlaying
+            spacing: 1
+
+            // Previous
+            MaterialSymbol {
+                iconSize: 16
+                text: "skip_previous"
+                color: Appearance.colors.colOnLayer1
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: activePlayer.previous()
+                }
+            }
+
+            // Play/Pause
+            MaterialSymbol {
+                iconSize: 16
+                text: root.isPlaying ? "pause" : "play_arrow"
+                color: Appearance.colors.colPrimary
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: activePlayer.togglePlaying()
+                }
+            }
+
+            // Next
+            MaterialSymbol {
+                iconSize: 16
+                text: "skip_next"
+                color: Appearance.colors.colOnLayer1
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: activePlayer.next()
+                }
+            }
+        }
+
+        // Timer
+        Row {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: root.isPlaying
+            spacing: 0
+
+            StyledText {
+                font.pixelSize: 9
+                color: Appearance.colors.colOnLayer1
+                text: {
+                    if (!activePlayer) return "0:00";
+                    var pos = Math.floor(activePlayer.position || 0);
+                    var min = Math.floor(pos / 60);
+                    var sec = Math.floor(pos % 60);
+                    return min + ":" + (sec < 10 ? "0" : "") + sec;
+                }
+            }
+
+            StyledText {
+                font.pixelSize: 9
+                color: Qt.rgba(Appearance.colors.colOnLayer1.r, Appearance.colors.colOnLayer1.g, Appearance.colors.colOnLayer1.b, 0.5)
+                text: {
+                    if (!activePlayer) return " / 0:00";
+                    var len = Math.floor(activePlayer.length || 0);
+                    var min = Math.floor(len / 60);
+                    var sec = Math.floor(len % 60);
+                    return " / " + min + ":" + (sec < 10 ? "0" : "") + sec;
+                }
             }
         }
     }

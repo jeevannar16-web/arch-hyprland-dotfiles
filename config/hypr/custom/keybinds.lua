@@ -46,3 +46,39 @@ hl.bind("ALT + B", hl.dsp.exec_cmd("$HOME/.local/bin/browseros-lock"), { descrip
 hl.bind("ALT + D", hl.dsp.exec_cmd("kitty --class activity -e bash -c 'activity today; echo; echo Press Enter to close...; read'"), { description = "Dashboard: Activity monitor" })
 
 -- Workspaces 1-5 only, use Super+1-5 to switch
+
+-- Window positioning: SUPER+ALT + arrows/V/H to snap
+-- Monitor: 1920x1200
+local snap = function(pos)
+  hl.dispatch(hl.dsp.window.fullscreen({mode='fullscreen',action='toggle'}))
+  hl.dispatch(hl.dsp.window.fullscreen({mode='fullscreen',action='toggle'}))
+  hl.dispatch(hl.dsp.window.fullscreen({mode='maximized',action='toggle'}))
+  hl.dispatch(hl.dsp.window.fullscreen({mode='maximized',action='toggle'}))
+  hl.dispatch(hl.dsp.exec_raw('togglefloating'))
+  if pos == 'top' then
+    hl.dispatch(hl.dsp.window.resize({x=1920,y=600,'exact'}))
+    hl.dispatch(hl.dsp.window.move({x=0,y=0}))
+  elseif pos == 'bottom' then
+    hl.dispatch(hl.dsp.window.resize({x=1920,y=600,'exact'}))
+    hl.dispatch(hl.dsp.window.move({x=0,y=600}))
+  elseif pos == 'left' then
+    hl.dispatch(hl.dsp.window.resize({x=960,y=1200,'exact'}))
+    hl.dispatch(hl.dsp.window.move({x=0,y=0}))
+  elseif pos == 'right' then
+    hl.dispatch(hl.dsp.window.resize({x=960,y=1200,'exact'}))
+    hl.dispatch(hl.dsp.window.move({x=960,y=0}))
+  elseif pos == 'cv' then
+    hl.dispatch(hl.dsp.window.resize({x=960,y=1200,'exact'}))
+    hl.dispatch(hl.dsp.window.move({x=480,y=0}))
+  elseif pos == 'ch' then
+    hl.dispatch(hl.dsp.window.resize({x=1920,y=600,'exact'}))
+    hl.dispatch(hl.dsp.window.move({x=0,y=300}))
+  end
+end
+hl.bind("SUPER + ALT + Up",    function() snap('top') end,    { description = "Window: Top half" })
+hl.bind("SUPER + ALT + Down",  function() snap('bottom') end, { description = "Window: Bottom half" })
+hl.bind("SUPER + ALT + Left",  function() snap('left') end,   { description = "Window: Left half" })
+hl.bind("SUPER + ALT + Right", function() snap('right') end,  { description = "Window: Right half" })
+hl.bind("SUPER + ALT + V",     function() snap('cv') end,     { description = "Window: Center vertical" })
+hl.bind("SUPER + ALT + H",     function() snap('ch') end,     { description = "Window: Center horizontal" })
+

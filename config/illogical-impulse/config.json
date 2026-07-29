@@ -80,7 +80,7 @@
       "workspaceZoom": 1.07
     },
     "thumbnailPath": "",
-    "wallpaperPath": "/home/Jeevan/Pictures/Wallpapers/StaryNightMoon.jpg",
+    "wallpaperPath": "/home/Jeevan/Pictures/Wallpapers/cyberpunk.png",
     "widgets": {
       "clock": {
         "cookie": {
@@ -262,11 +262,11 @@
   },
   "light": {
     "antiFlashbang": {
-      "enable": false
+      "enable": true
     },
     "night": {
       "automatic": true,
-      "colorTemperature": 6034,
+      "colorTemperature": 4971,
       "from": "19:00",
       "to": "06:30"
     }

@@ -26,7 +26,8 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme Adwaita 2>/dev/null")
     hl.exec_cmd("hyprctl setcursor Adwaita 24")
 
-    -- Color generation from wallpaper
+    -- Media: playerctl poller for real-time position/length/title
+    hl.exec_cmd("$HOME/.local/bin/playerctl-poll")
     hl.exec_cmd("sleep 2 && matugen image $(hyprctl hyprpaper listloaded 2>/dev/null | head -1) 2>/dev/null &")
 
     -- Set Nepali calendar as default
