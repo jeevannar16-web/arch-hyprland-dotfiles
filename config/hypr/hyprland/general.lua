@@ -143,10 +143,6 @@ hl.curve("standardAccel", {
     type = "bezier",
     points = {{0.4, 0}, {1, 1}}
 })
-hl.curve("overshoot", {
-    type = "bezier",
-    points = {{0.34, 1.56}, {0.64, 1}}
-})
 hl.curve("menu_decel", {
     type = "bezier",
     points = {{0.1, 1}, {0, 1}}
@@ -161,7 +157,7 @@ hl.animation({
     leaf = "windowsIn",
     enabled = true,
     speed = 4,
-    bezier = "overshoot",
+    bezier = "emphasizedDecel",
     style = "popin 80%"
 })
 hl.animation({
@@ -193,8 +189,8 @@ hl.animation({
 hl.animation({
     leaf = "border",
     enabled = true,
-    speed = 6,
-    bezier = "standardDecel"
+    speed = 8,
+    bezier = "emphasizedDecel"
 })
 
 -- layers
@@ -229,8 +225,8 @@ hl.animation({
 hl.animation({
     leaf = "workspaces",
     enabled = true,
-    speed = 6,
-    bezier = "standardDecel",
+    speed = 5,
+    bezier = "emphasizedDecel",
     style = "slide"
 })
 -- specialWorkspace
