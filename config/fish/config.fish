@@ -35,6 +35,16 @@ if status is-interactive
             stty $old 2>/dev/null
         end
     end
+
+    # Also flush post-exec for extra protection
+    function __drain_post --on-event fish_postexec
+        set -l old (stty -g 2>/dev/null)
+        if test -n "$old"
+            stty -icanon min 0 time 0 2>/dev/null
+            dd count=1 bs=4096 of=/dev/null 2>/dev/null
+            stty $old 2>/dev/null
+        end
+    end
 end
 
 
