@@ -26,9 +26,14 @@ if status is-interactive
         alias ssh 'kitten ssh'
     end
 
-    # Flush terminal escape garbage from stdin before each prompt
-    function __flush_stdin --on-event fish_prompt
-        dd count=1 bs=4096 iflag=nonblock of=/dev/null 2>/dev/null
+    # Drain terminal escape garbage from stdin before each prompt
+    function __drain_stdin --on-event fish_prompt
+        set -l old (stty -g 2>/dev/null)
+        if test -n "$old"
+            stty -icanon min 0 time 0 2>/dev/null
+            dd count=1 bs=4096 of=/dev/null 2>/dev/null
+            stty $old 2>/dev/null
+        end
     end
 end
 
