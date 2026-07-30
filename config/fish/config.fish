@@ -26,15 +26,9 @@ if status is-interactive
         alias ssh 'kitten ssh'
     end
 
-    # Suppress terminal OSC escape garbage that leaks into fish as commands
-    function fish_command_not_found
-        if string match -rq '^[][;]' "$argv[1]"
-            return
-        end
-        if string match -rq '^rgb:' "$argv[1]"
-            return
-        end
-        __fish_default_command_not_found_handler $argv
+    # Flush terminal escape garbage from stdin before each prompt
+    function __flush_stdin --on-event fish_prompt
+        dd count=1 bs=4096 iflag=nonblock of=/dev/null 2>/dev/null
     end
 end
 
