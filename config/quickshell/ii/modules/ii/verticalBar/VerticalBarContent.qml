@@ -270,6 +270,7 @@ Item { // Bar content region
                         }
                         Bar.NotificationUnreadCount {
                             id: notificationUnreadCount
+                            iconColor: rightSidebarButton.colText
                         }
                     }
                     MaterialSymbol {

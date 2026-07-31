@@ -5,10 +5,12 @@ import qs.modules.common.widgets
 
 MaterialSymbol {
     id: root
-    readonly property bool showUnreadCount: Config.options.bar.indicators.notifications.showUnreadCount
+
+    property color iconColor: Appearance.colors.colOnLayer0
+
     text: Notifications.silent ? "notifications_paused" : "notifications"
     iconSize: Appearance.font.pixelSize.larger
-    color: rightSidebarButton.colText
+    color: iconColor
 
     Rectangle {
         id: notifPing
@@ -16,23 +18,19 @@ MaterialSymbol {
         anchors {
             right: parent.right
             top: parent.top
-            rightMargin: root.showUnreadCount ? 0 : 1
-            topMargin: root.showUnreadCount ? 0 : 3
         }
         radius: Appearance.rounding.full
         color: Appearance.colors.colOnLayer0
         z: 1
-
-        implicitHeight: root.showUnreadCount ? Math.max(notificationCounterText.implicitWidth, notificationCounterText.implicitHeight) : 8
-        implicitWidth: implicitHeight
+        implicitWidth: 16
+        implicitHeight: 16
 
         StyledText {
-            id: notificationCounterText
-            visible: root.showUnreadCount
             anchors.centerIn: parent
-            font.pixelSize: Appearance.font.pixelSize.smallest
+            font.pixelSize: 9
             color: Appearance.colors.colLayer0
-            text: Notifications.unread
+            text: Notifications.unread > 99 ? "99+" : Notifications.unread
+            visible: Config.options.bar.indicators.notifications.showUnreadCount
         }
     }
 }

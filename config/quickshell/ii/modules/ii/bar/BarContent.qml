@@ -228,22 +228,51 @@ Item { // Bar content region
                         }
                     }
                     Revealer {
+                        id: notifRevealer
                         reveal: Notifications.silent || Notifications.unread > 0
                         Layout.fillHeight: true
                         Layout.rightMargin: reveal ? indicatorsRowLayout.realSpacing : 0
-                        implicitHeight: reveal ? notificationUnreadCount.implicitHeight : 0
-                        implicitWidth: reveal ? notificationUnreadCount.implicitWidth : 0
+                        implicitHeight: reveal ? notifIcon.implicitHeight : 0
+                        implicitWidth: reveal ? notifIcon.implicitWidth : 0
                         Behavior on Layout.rightMargin {
                             animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
                         }
-                        NotificationUnreadCount {
-                            id: notificationUnreadCount
+                        MaterialSymbol {
+                            id: notifIcon
+                            text: Notifications.silent ? "notifications_paused" : "notifications"
+                            iconSize: Appearance.font.pixelSize.larger
+                            color: rightSidebarButton.colText
+
+                            Rectangle {
+                                id: notifBadge
+                                visible: !Notifications.silent && Notifications.unread > 0
+                                anchors {
+                                    right: parent.right
+                                    top: parent.top
+                                    rightMargin: -2
+                                    topMargin: -2
+                                }
+                                radius: Appearance.rounding.full
+                                color: Appearance.colors.colOnLayer0
+                                z: 1
+                                implicitWidth: 16
+                                implicitHeight: 16
+
+                                StyledText {
+                                    anchors.centerIn: parent
+                                    font.pixelSize: 9
+                                    color: Appearance.colors.colLayer0
+                                    text: Notifications.unread > 99 ? "99+" : Notifications.unread
+                                    visible: Config.options.bar.indicators.notifications.showUnreadCount
+                                }
+                            }
                         }
                     }
                     MaterialSymbol {
                         text: Network.materialSymbol
                         iconSize: Appearance.font.pixelSize.larger
                         color: rightSidebarButton.colText
+                        Layout.leftMargin: indicatorsRowLayout.realSpacing
                     }
                     BatteryIndicator {
                         visible: Battery.available
@@ -251,11 +280,11 @@ Item { // Bar content region
                         Layout.leftMargin: indicatorsRowLayout.realSpacing
                     }
                     MaterialSymbol {
-                        Layout.leftMargin: indicatorsRowLayout.realSpacing
                         visible: BluetoothStatus.available
                         text: BluetoothStatus.connected ? "bluetooth_connected" : BluetoothStatus.enabled ? "bluetooth" : "bluetooth_disabled"
                         iconSize: Appearance.font.pixelSize.larger
                         color: rightSidebarButton.colText
+                        Layout.leftMargin: indicatorsRowLayout.realSpacing
                     }
                 }
             }
