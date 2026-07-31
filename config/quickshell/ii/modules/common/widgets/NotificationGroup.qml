@@ -18,6 +18,9 @@ MouseArea {
     property bool multipleNotifications: notificationCount > 1
     property bool expanded: false
     property bool popup: false
+    property bool dragging: false
+    property real dragStartX: 0
+    property real dragStartY: 0
     property real padding: 10
     implicitHeight: background.implicitHeight
 
@@ -27,10 +30,21 @@ MouseArea {
     property var parentDragIndex: qmlParent?.dragIndex
     property var parentDragDistance: qmlParent?.dragDistance
     property var dragIndexDiff: Math.abs(parentDragIndex - index)
-    property real xOffset: dragIndexDiff == 0 ? parentDragDistance : 
+    property real rubberBand: 40
+    function rubberBanded(raw) {
+        var abs = Math.abs(raw)
+        if (abs <= root.rubberBand) return raw
+        return (raw < 0 ? -1 : 1) * (root.rubberBand + (abs - root.rubberBand) * 0.35)
+    }
+    property real xOffset: dragIndexDiff == 0 ? rubberBanded(parentDragDistance) : 
         Math.abs(parentDragDistance) > dragConfirmThreshold ? 0 :
-        dragIndexDiff == 1 ? (parentDragDistance * 0.3) :
-        dragIndexDiff == 2 ? (parentDragDistance * 0.1) : 0
+        dragIndexDiff == 1 ? (rubberBanded(parentDragDistance) * 0.3) :
+        dragIndexDiff == 2 ? (rubberBanded(parentDragDistance) * 0.1) : 0
+
+    property real velocityX: 0
+    property real lastDragX: 0
+    property real lastDragTime: 0
+    property real flingThreshold: 700
 
     property var firstNotif: notificationGroup?.notifications[notificationGroup.notifications.length - 1]
     property bool hasActions: firstNotif?.actions?.length > 0
@@ -43,14 +57,33 @@ MouseArea {
         return raw
     }
 
+    function appAccentColor() {
+        var name = root.displayAppName || ""
+        var hash = 0
+        for (var i = 0; i < name.length; i++) {
+            hash = ((hash << 5) - hash) + name.charCodeAt(i)
+            hash |= 0
+        }
+        var palette = [
+            Appearance.m3colors.m3primary,
+            Appearance.m3colors.m3secondary,
+            Appearance.m3colors.m3tertiary,
+            Appearance.m3colors.m3success,
+            ColorUtils.mix(Appearance.m3colors.m3primary, Appearance.m3colors.m3tertiary, 0.5),
+        ]
+        return palette[Math.abs(hash) % palette.length]
+    }
+
+    function isCriticalUrgency(u) {
+        return u === NotificationUrgency.Critical || u === "Critical" || u === "critical" || u === 2 || u === "2"
+    }
+
     function urgencyAccent() {
         if (!firstNotif) return Appearance.m3colors.m3primary
         var u = firstNotif.urgency
-        if (u === NotificationUrgency.Critical || u === "Critical" || u === 2)
+        if (root.isCriticalUrgency(u))
             return Appearance.m3colors.m3error
-        if (u === NotificationUrgency.Low || u === "Low" || u === 0)
-            return Appearance.m3colors.m3outline
-        return Appearance.m3colors.m3primary
+        return root.appAccentColor()
     }
 
     function monogramColor(name) {
@@ -84,7 +117,7 @@ MouseArea {
             root.notifications.forEach(notif => Notifications.cancelTimeout(notif.notificationId))
             if (progressAnim) progressAnim.pause()
         } else {
-            root.notifications.forEach(notif => Notifications.timeoutNotification(notif.notificationId))
+            root.notifications.forEach(notif => Notifications.resumeTimeout(notif.notificationId))
             if (progressAnim) progressAnim.resume()
         }
     }
@@ -106,27 +139,62 @@ MouseArea {
         }
     }
 
+    property bool retracting: false
     function toggleExpanded() {
-        if (expanded) implicitHeightAnim.enabled = true
-        else implicitHeightAnim.enabled = false
-        root.expanded = !root.expanded
+        if (root.expanded) {
+            // Collapse: stagger cards out in reverse order, then collapse
+            popupCard.beginRetract()
+        } else {
+            implicitHeightAnim.enabled = false
+            root.expanded = true
+        }
     }
 
-    DragManager {
-        id: dragManager
-        anchors.fill: parent
-        interactive: !expanded
-        automaticallyReset: false
-        acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
-
-        onPressed: { if (mouse.button === Qt.RightButton) root.toggleExpanded() }
-        onClicked: (mouse) => { if (mouse.button === Qt.MiddleButton) root.destroyWithAnimation() }
-        onDraggingChanged: { if (dragging) root.qmlParent.dragIndex = root.index ?? root.parent.children.indexOf(root) }
-        onDragDiffXChanged: { root.qmlParent.dragDistance = dragDiffX }
-        onDragReleased: (diffX, diffY) => {
-            if (Math.abs(diffX) > root.dragConfirmThreshold) root.destroyWithAnimation(diffX < 0)
-            else dragManager.resetDrag()
+    // Drag/swipe/right-click handling lives on the root MouseArea: it is the last
+    // item in the hit-test chain, so it only receives presses no child consumed.
+    acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+    onPressed: (mouse) => {
+        if (mouse.button === Qt.RightButton) {
+            root.toggleExpanded()
+            return
         }
+        if (mouse.button === Qt.MiddleButton) {
+            root.destroyWithAnimation()
+            return
+        }
+        root.dragStartX = mouse.x
+        root.dragStartY = mouse.y
+        root.qmlParent.dragIndex = root.index ?? root.parent.children.indexOf(root)
+    }
+    onPositionChanged: (mouse) => {
+        if (!(mouse.buttons & Qt.LeftButton)) return
+        var dx = mouse.x - root.dragStartX
+        root.qmlParent.dragDistance = dx
+        var now = Date.now()
+        var dt = Math.max(now - root.lastDragTime, 1)
+        var instant = (dx - root.lastDragX) / dt * 1000
+        root.velocityX = root.velocityX * 0.55 + instant * 0.45
+        root.lastDragX = dx
+        root.lastDragTime = now
+        root.dragging = true
+    }
+    onReleased: (mouse) => {
+        if (mouse.button !== Qt.LeftButton) return
+        root.dragging = false
+        if (Math.abs(root.qmlParent.dragDistance) > root.dragConfirmThreshold || Math.abs(root.velocityX) > root.flingThreshold) {
+            var direction = root.qmlParent.dragDistance < 0 || root.velocityX < 0 ? -1 : 1
+            root.destroyWithAnimation(direction < 0)
+        } else {
+            root.qmlParent.resetDrag()
+        }
+        root.velocityX = 0
+        root.lastDragX = 0
+    }
+    onCanceled: {
+        root.dragging = false
+        root.qmlParent.resetDrag()
+        root.velocityX = 0
+        root.lastDragX = 0
     }
 
     // Fanned shadows for stacked cards
@@ -162,16 +230,20 @@ MouseArea {
     }
 
     DropShadow {
+        id: popupShadow
         anchors.fill: background
         source: background
         visible: popup
-        radius: 28
-        samples: 56
+        radius: root.containsMouse ? 34 : 28
+        samples: 64
         horizontalOffset: 0
-        verticalOffset: 6
+        verticalOffset: root.containsMouse ? 9 : 6
         color: ColorUtils.transparentize(Appearance.m3colors.m3shadow, 0.35)
         transparentBorder: true
         cached: true
+
+        Behavior on radius { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
+        Behavior on verticalOffset { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
     }
 
     Rectangle {
@@ -185,7 +257,7 @@ MouseArea {
         border.color: popup ? ColorUtils.transparentize(Appearance.m3colors.m3outlineVariant, 0.5) : "transparent"
 
         Behavior on anchors.leftMargin {
-            enabled: !dragManager.dragging
+            enabled: !root.dragging
             NumberAnimation {
                 duration: Appearance.animation.elementMove.duration
                 easing.type: Easing.OutCubic
@@ -222,7 +294,7 @@ MouseArea {
                     image: root?.multipleNotifications ? "" : notificationGroup?.notifications[0]?.image ?? ""
                     appIcon: root.notificationGroup?.appIcon
                     summary: root.notificationGroup?.notifications[root.notificationCount - 1]?.summary
-                    urgency: root.notifications.some(n => n.urgency === NotificationUrgency.Critical.toString()) ? 
+                    urgency: root.notifications.some(n => root.isCriticalUrgency(n.urgency)) ? 
                         NotificationUrgency.Critical : NotificationUrgency.Normal
                 }
 
@@ -312,6 +384,23 @@ MouseArea {
                 spacing: 10
 
                 property bool popupHasActions: root.hasActions
+                property int retractPending: 0
+                property int retractDone: 0
+
+                function beginRetract() {
+                    retractPending = root.notificationCount
+                    retractDone = 0
+                    root.retracting = true
+                }
+
+                function onRetractDone() {
+                    retractDone++
+                    if (retractDone >= retractPending) {
+                        root.retracting = false
+                        implicitHeightAnim.enabled = true
+                        root.expanded = false
+                    }
+                }
 
                 // Header row
                 RowLayout {
@@ -329,7 +418,7 @@ MouseArea {
                             image: root.firstNotif?.image ?? ""
                             appIcon: notificationGroup?.appIcon
                             summary: root.firstNotif?.summary
-                            urgency: root.notifications.some(n => n.urgency === NotificationUrgency.Critical.toString()) ? 
+                            urgency: root.notifications.some(n => root.isCriticalUrgency(n.urgency)) ? 
                                 NotificationUrgency.Critical : NotificationUrgency.Normal
                         }
 
@@ -507,6 +596,83 @@ MouseArea {
                         required property int index
                         implicitHeight: delegateBody.implicitHeight + 8
                         width: parent.width
+                        opacity: root.retracting ? 0 : 1
+                        transform: Scale {
+                            id: delegateScale
+                            origin.y: 0
+                            xScale: 1
+                            yScale: root.retracting ? 0.92 : 1
+                        }
+
+                        // Staggered unfurl on expand
+                        Component.onCompleted: {
+                            if (root.expanded && !root.retracting) {
+                                delegateBody.opacity = 0
+                                unfurlAnim.delay = index * 40
+                                unfurlAnim.start()
+                            }
+                        }
+
+                        SequentialAnimation {
+                            id: unfurlAnim
+                            property int delay: 0
+                            running: false
+                            PauseAnimation { duration: unfurlAnim.delay }
+                            ParallelAnimation {
+                                NumberAnimation {
+                                    target: delegateBody
+                                    property: "opacity"
+                                    from: 0
+                                    to: 1
+                                    duration: 160
+                                    easing.type: Easing.OutCubic
+                                }
+                                NumberAnimation {
+                                    target: delegateScale
+                                    property: "yScale"
+                                    from: 0.9
+                                    to: 1
+                                    duration: 200
+                                    easing.type: Easing.OutBack
+                                    easing.overshoot: 1.1
+                                }
+                            }
+                        }
+
+                        // Staggered retract on collapse
+                        Connections {
+                            target: root
+                            function onRetractingChanged() {
+                                if (root.retracting) {
+                                    retractAnim.delay = index * 40
+                                    retractAnim.start()
+                                }
+                            }
+                        }
+
+                        SequentialAnimation {
+                            id: retractAnim
+                            property int delay: 0
+                            running: false
+                            PauseAnimation { duration: retractAnim.delay }
+                            ParallelAnimation {
+                                NumberAnimation {
+                                    target: delegateBody
+                                    property: "opacity"
+                                    to: 0
+                                    duration: 150
+                                    easing.type: Easing.InCubic
+                                }
+                                NumberAnimation {
+                                    target: delegateScale
+                                    property: "yScale"
+                                    to: 0.9
+                                    duration: 180
+                                    easing.type: Easing.InCubic
+                                }
+                            }
+                            ScriptAction { script: popupCard.onRetractDone() }
+                        }
 
                         Rectangle {
                             id: delegateBody
@@ -615,6 +781,24 @@ MouseArea {
                 }
             }
 
+            // Critical urgency: soft pulsing halo around the accent bar
+            Rectangle {
+                anchors.top: parent.top
+                anchors.left: parent.left
+                anchors.bottom: parent.bottom
+                width: 10
+                visible: root.popup && root.isCriticalUrgency(root.firstNotif?.urgency)
+                color: Appearance.m3colors.m3error
+                radius: 5
+                opacity: 0.12
+
+                SequentialAnimation on opacity {
+                    loops: Animation.Infinite
+                    NumberAnimation { to: 0.3; duration: 1000; easing.type: Easing.InOutSine }
+                    NumberAnimation { to: 0.12; duration: 1000; easing.type: Easing.InOutSine }
+                }
+            }
+
             // Progress bar
             Rectangle {
                 id: progressBar
@@ -642,9 +826,70 @@ MouseArea {
                         from: progressBar.width
                         to: 0
                         duration: Math.max(root.firstNotif?.timeout ?? 5000, 1000)
-                        easing.type: Easing.Linear
+                        easing.type: Easing.OutCubic
                         running: progressBar.visible
                     }
+                }
+            }
+        }
+
+        // Inner top highlight — raised glass edge
+        Rectangle {
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
+            height: 1
+            visible: root.popup
+            color: ColorUtils.transparentize("white", 0.9)
+            opacity: 0.5
+        }
+
+        // Arrival highlight sweep (glint)
+        Rectangle {
+            id: highlightSweep
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            width: parent.width * 0.55
+            x: -width
+            visible: root.popup
+            gradient: Gradient {
+                orientation: Gradient.Horizontal
+                GradientStop { position: 0.0; color: "transparent" }
+                GradientStop { position: 0.5; color: ColorUtils.transparentize("white", 0.82) }
+                GradientStop { position: 1.0; color: "transparent" }
+            }
+            opacity: 0
+
+            Component.onCompleted: {
+                if (root.popup) sweepAnim.start()
+            }
+
+            SequentialAnimation {
+                id: sweepAnim
+                running: false
+                PauseAnimation { duration: 250 }
+                ParallelAnimation {
+                    NumberAnimation {
+                        target: highlightSweep
+                        property: "opacity"
+                        to: 0.55
+                        duration: 120
+                        easing.type: Easing.OutCubic
+                    }
+                    NumberAnimation {
+                        target: highlightSweep
+                        property: "x"
+                        to: highlightSweep.parent.width
+                        duration: 650
+                        easing.type: Easing.InCubic
+                    }
+                }
+                NumberAnimation {
+                    target: highlightSweep
+                    property: "opacity"
+                    to: 0
+                    duration: 200
+                    easing.type: Easing.InCubic
                 }
             }
         }

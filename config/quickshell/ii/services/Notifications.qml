@@ -67,13 +67,14 @@ Singleton {
             const index = root.list.findIndex((notif) => notif.notificationId === notificationId);
             const notifObject = root.list[index];
             print("[Notifications] Notification timer triggered for ID: " + notificationId + ", transient: " + notifObject?.isTransient);
-            if (notifObject.isTransient) root.discardNotification(notificationId);
+            if (notifObject?.isTransient) root.discardNotification(notificationId);
             else root.timeoutNotification(notificationId);
             destroy()
         }
     }
 
     property bool silent: false
+    property var _pausedRemaining: ({})
     property int unread: 0
     property var filePath: Directories.notificationsPath
     property list<Notif> list: []
@@ -216,8 +217,22 @@ Singleton {
 
     function cancelTimeout(id) {
         const index = root.list.findIndex((notif) => notif.notificationId === id);
-        if (root.list[index] != null)
+        if (root.list[index]?.timer != null) {
+            root._pausedRemaining[id] = root.list[index].timer.remaining;
             root.list[index].timer.stop();
+        }
+    }
+
+    function resumeTimeout(id) {
+        const index = root.list.findIndex((notif) => notif.notificationId === id);
+        if (root.list[index]?.timer != null) {
+            const remaining = root._pausedRemaining[id];
+            delete root._pausedRemaining[id];
+            if (remaining > 0) {
+                root.list[index].timer.interval = Math.max(remaining, 250);
+                root.list[index].timer.start();
+            }
+        }
     }
 
     function timeoutNotification(id) {

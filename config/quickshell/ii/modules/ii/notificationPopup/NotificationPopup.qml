@@ -15,6 +15,21 @@ Scope {
     readonly property real popupRightMargin: 8
     readonly property real popupTopMargin: 16
 
+    property var _clearQueue: []
+    Timer {
+        id: clearTimer
+        interval: 45
+        repeat: true
+        onTriggered: {
+            if (_clearQueue.length === 0) {
+                stop()
+                return
+            }
+            var next = _clearQueue.shift()
+            if (next) Notifications.discardNotification(next.notificationId)
+        }
+    }
+
     PanelWindow {
         id: root
         visible: (Notifications.popupList.length > 0) && !GlobalStates.screenLocked
@@ -28,10 +43,6 @@ Scope {
             top: true
             right: true
             bottom: true
-        }
-
-        mask: Region {
-            item: listview.contentItem
         }
 
         color: "transparent"
@@ -115,7 +126,10 @@ Scope {
                                 anchors.fill: parent
                                 hoverEnabled: true
                                 cursorShape: Qt.PointingHandCursor
-                                onClicked: Notifications.popupList.forEach(n => Notifications.discardNotification(n.notificationId))
+                                onClicked: {
+                                    _clearQueue = Notifications.popupList.slice()
+                                    if (_clearQueue.length > 0) clearTimer.start()
+                                }
                             }
                         }
                     }
@@ -133,36 +147,59 @@ Scope {
                             property: "opacity"
                             from: 0
                             to: 1
-                            duration: 250
+                            duration: 280
                             easing.type: Easing.OutBack
-                            easing.overshoot: 1.2
+                            easing.overshoot: 1.08
                         }
                         NumberAnimation {
                             property: "x"
-                            from: 80
+                            from: 60
                             to: 0
-                            duration: 250
+                            duration: 280
                             easing.type: Easing.OutBack
-                            easing.overshoot: 1.2
+                            easing.overshoot: 1.08
+                        }
+                    }
+
+                    displaced: Transition {
+                        NumberAnimation {
+                            property: "y"
+                            duration: 280
+                            easing.type: Easing.OutCubic
                         }
                     }
 
                     remove: Transition {
-                        NumberAnimation {
-                            property: "opacity"
-                            from: 1
-                            to: 0
-                            duration: 200
-                            easing.type: Easing.InBack
-                            easing.overshoot: 1.5
+                        ParallelAnimation {
+                            NumberAnimation {
+                                property: "opacity"
+                                from: 1
+                                to: 0
+                                duration: 180
+                                easing.type: Easing.InCubic
+                            }
+                            NumberAnimation {
+                                property: "x"
+                                from: 0
+                                to: 120
+                                duration: 220
+                                easing.type: Easing.InBack
+                                easing.overshoot: 1.5
+                            }
+                            NumberAnimation {
+                                property: "height"
+                                to: 0
+                                duration: 260
+                                easing.type: Easing.InCubic
+                            }
                         }
+                    }
+
+                    removeDisplaced: Transition {
                         NumberAnimation {
-                            property: "x"
-                            from: 0
-                            to: 120
-                            duration: 200
-                            easing.type: Easing.InBack
-                            easing.overshoot: 1.5
+                            property: "y"
+                            duration: 280
+                            easing.type: Easing.OutCubic
                         }
                     }
                 }
