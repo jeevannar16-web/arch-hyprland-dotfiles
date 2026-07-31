@@ -135,31 +135,24 @@ MouseArea {
         visible: root.popup && root.multipleNotifications
 
         Rectangle {
-            x: 3; y: 3
-        width: parent.width
-        height: background.height
-        radius: 16
-        color: "transparent"
-        border.width: 1
-        border.color: ColorUtils.transparentize(Appearance.m3colors.m3outlineVariant, 0.6)
-        }
-        Rectangle {
-            x: 2; y: 2
-            width: parent.width
-            height: background.height
-            radius: Appearance.rounding.small
-            color: "transparent"
-            border.width: 1
-            border.color: ColorUtils.transparentize(Appearance.m3colors.m3outlineVariant, 0.55)
-        }
-        Rectangle {
-            x: 1; y: 1
+            x: 4; y: 5
             width: parent.width
             height: background.height
             radius: 16
-            color: "transparent"
+            color: ColorUtils.transparentize(Appearance.m3colors.m3surfaceContainerHigh, Appearance.backgroundTransparency * 0.3)
             border.width: 1
             border.color: ColorUtils.transparentize(Appearance.m3colors.m3outlineVariant, 0.5)
+            opacity: 0.5
+        }
+        Rectangle {
+            x: 2; y: 3
+            width: parent.width
+            height: background.height
+            radius: 16
+            color: ColorUtils.transparentize(Appearance.m3colors.m3surfaceContainerHigh, Appearance.backgroundTransparency * 0.3)
+            border.width: 1
+            border.color: ColorUtils.transparentize(Appearance.m3colors.m3outlineVariant, 0.5)
+            opacity: 0.65
         }
     }
 
@@ -172,11 +165,11 @@ MouseArea {
         anchors.fill: background
         source: background
         visible: popup
-        radius: 16
-        samples: 32
+        radius: 28
+        samples: 56
         horizontalOffset: 0
-        verticalOffset: 4
-        color: ColorUtils.transparentize(Appearance.m3colors.m3shadow, 0.45)
+        verticalOffset: 6
+        color: ColorUtils.transparentize(Appearance.m3colors.m3shadow, 0.35)
         transparentBorder: true
         cached: true
     }
@@ -185,11 +178,11 @@ MouseArea {
         id: background
         anchors.left: parent.left
         width: parent.width
-        color: popup ? Appearance.colors.colBackgroundSurfaceContainer : Appearance.colors.colLayer2
+        color: popup ? ColorUtils.transparentize(Appearance.m3colors.m3surfaceContainerHigh, Appearance.backgroundTransparency * 0.3) : Appearance.colors.colLayer2
         radius: root.popup ? 16 : Appearance.rounding.small
         anchors.leftMargin: root.xOffset
-        border.width: popup ? 1 : 0
-        border.color: popup ? ColorUtils.transparentize(Appearance.m3colors.m3outlineVariant, 0.7) : "transparent"
+        border.width: popup ? 1.5 : 0
+        border.color: popup ? ColorUtils.transparentize(Appearance.m3colors.m3outlineVariant, 0.5) : "transparent"
 
         Behavior on anchors.leftMargin {
             enabled: !dragManager.dragging
@@ -201,7 +194,7 @@ MouseArea {
 
         clip: true
         implicitHeight: root.popup ? 
-            (popupCard.implicitHeight + 20 + 20 + (multipleNotifications ? 24 : 0) + (progressBar.visible ? 3 : 0)) :
+            (popupCard.implicitHeight + 18 + 18 + (multipleNotifications ? 24 : 0) + (progressBar.visible ? 3 : 0)) :
             root.expanded ? row.implicitHeight + padding * 2 :
             Math.min(80, row.implicitHeight + padding * 2)
 
@@ -314,9 +307,9 @@ MouseArea {
                 anchors.top: parent.top
                 anchors.left: parent.left
                 anchors.right: parent.right
-                anchors.margins: 20
-                anchors.bottomMargin: 20
-                spacing: 12
+                anchors.margins: 18
+                anchors.bottomMargin: 18
+                spacing: 10
 
                 property bool popupHasActions: root.hasActions
 
@@ -348,7 +341,7 @@ MouseArea {
                             radius: 4
                             color: root.urgencyAccent()
                             border.width: 1
-                            border.color: Appearance.colors.colBackgroundSurfaceContainer
+                            border.color: Appearance.m3colors.m3surfaceContainerHigh
                         }
                     }
 
@@ -363,13 +356,37 @@ MouseArea {
                             StyledText {
                                 id: appNameText
                                 anchors.left: parent.left
-                                anchors.right: muteBtn.left
-                                anchors.rightMargin: 4
+                                anchors.right: popupTimeText.left
+                                anchors.rightMargin: 6
                                 text: root.displayAppName.toUpperCase()
                                 font.pixelSize: Appearance.font.pixelSize.smallest
                                 font.weight: Font.Medium
-                                color: Appearance.colors.colOnSurfaceVariant
+                                font.letterSpacing: 1.2
+                                color: Appearance.m3colors.m3outline
                                 elide: Text.ElideRight
+                            }
+
+                            StyledText {
+                                id: popupTimeText
+                                anchors.right: muteBtn.left
+                                anchors.rightMargin: 6
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: NotificationUtils.getFriendlyNotifTimeString(notificationGroup?.time)
+                                font.pixelSize: 9
+                                color: Appearance.m3colors.m3outline
+                                opacity: 0.45
+                            }
+
+                            StyledText {
+                                anchors.right: popupTimeText.left
+                                anchors.rightMargin: 6
+                                anchors.verticalCenter: parent.verticalCenter
+                                visible: root.multipleNotifications
+                                text: "+" + (root.notificationCount - 1)
+                                font.pixelSize: 9
+                                font.weight: Font.Medium
+                                color: root.urgencyAccent()
+                                opacity: 0.8
                             }
 
                             MaterialSymbol {
@@ -386,27 +403,6 @@ MouseArea {
                                     cursorShape: Qt.PointingHandCursor
                                     onClicked: Notifications.silent = !Notifications.silent
                                 }
-                            }
-                        }
-
-                        RowLayout {
-                            Layout.fillWidth: true
-                            spacing: 4
-
-                            StyledText {
-                                text: NotificationUtils.getFriendlyNotifTimeString(notificationGroup?.time)
-                                font.pixelSize: Appearance.font.pixelSize.smallest
-                                color: Appearance.colors.colSubtext
-                            }
-
-                            Item { Layout.fillWidth: true }
-
-                            StyledText {
-                                visible: root.multipleNotifications
-                                text: "+" + (root.notificationCount - 1)
-                                font.pixelSize: Appearance.font.pixelSize.smallest
-                                font.weight: Font.Medium
-                                color: root.urgencyAccent()
                             }
                         }
                     }
@@ -443,13 +439,22 @@ MouseArea {
                     }
                 }
 
-                // Group count bar (when stacked)
+                // Group count bar (mini-header with divider)
                 Rectangle {
                     Layout.fillWidth: true
-                    Layout.preferredHeight: root.multipleNotifications ? 28 : 0
+                    Layout.preferredHeight: root.multipleNotifications ? 32 : 0
                     visible: root.multipleNotifications
                     radius: 6
-                    color: ColorUtils.transparentize(root.urgencyAccent(), 0.85)
+                    color: ColorUtils.transparentize(root.urgencyAccent(), 0.9)
+
+                    Rectangle {
+                        anchors.top: parent.top
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        height: 1
+                        color: root.urgencyAccent()
+                        opacity: 0.15
+                    }
 
                     RowLayout {
                         anchors.fill: parent
@@ -458,25 +463,29 @@ MouseArea {
                         spacing: 6
 
                         MaterialSymbol {
-                            iconSize: 14
+                            iconSize: 12
                             text: "layers"
                             color: root.urgencyAccent()
-                            opacity: 0.7
+                            opacity: 0.6
                         }
 
                         StyledText {
                             Layout.fillWidth: true
-                            text: root.notificationCount + " notifications from " + root.displayAppName
-                            font.pixelSize: Appearance.font.pixelSize.smallest
+                            text: root.notificationCount + " " + Translation.tr("notifications") + " · " + root.displayAppName
+                            font.pixelSize: 9
+                            font.weight: Font.Medium
+                            font.letterSpacing: 0.5
                             color: root.urgencyAccent()
+                            opacity: 0.7
                             elide: Text.ElideRight
                         }
 
                         StyledText {
                             text: root.expanded ? "Less" : "Expand"
-                            font.pixelSize: Appearance.font.pixelSize.smallest
+                            font.pixelSize: 9
                             font.weight: Font.Medium
                             color: root.urgencyAccent()
+                            opacity: 0.85
 
                             MouseArea {
                                 anchors.fill: parent
@@ -540,8 +549,8 @@ MouseArea {
                 StyledText {
                     Layout.fillWidth: true
                     text: root.firstNotif?.summary || ""
-                    font.pixelSize: Appearance.font.pixelSize.large
-                    font.weight: Font.DemiBold
+                    font.pixelSize: Appearance.font.pixelSize.small
+                    font.weight: Font.Bold
                     color: Appearance.colors.colOnSurface
                     maximumLineCount: 2
                     elide: Text.ElideRight
@@ -552,8 +561,9 @@ MouseArea {
                 StyledText {
                     Layout.fillWidth: true
                     text: root.firstNotif?.body || ""
-                    font.pixelSize: Appearance.font.pixelSize.normal
+                    font.pixelSize: Appearance.font.pixelSize.smallie
                     color: Appearance.colors.colOnSurfaceVariant
+                    opacity: 0.8
                     maximumLineCount: 3
                     elide: Text.ElideRight
                     wrapMode: Text.Wrap

@@ -13,7 +13,7 @@ Scope {
     id: notificationPopup
 
     readonly property real popupRightMargin: 8
-    readonly property real popupTopMargin: 8
+    readonly property real popupTopMargin: 16
 
     PanelWindow {
         id: root
@@ -44,16 +44,26 @@ Scope {
 
             ColumnLayout {
                 anchors.fill: parent
-                spacing: 8
+                spacing: 10
 
                 Item { // Clear-all header
                     Layout.fillWidth: true
-                    Layout.preferredHeight: 28
+                    Layout.preferredHeight: 32
                     visible: Notifications.popupAppNameList.length > 1
+
+                    Rectangle {
+                        anchors.bottom: parent.bottom
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        height: 1
+                        color: Appearance.m3colors.m3outlineVariant
+                        opacity: 0.15
+                    }
 
                     RowLayout {
                         anchors.fill: parent
                         anchors.leftMargin: 4
+                        anchors.bottomMargin: 4
                         spacing: 6
 
                         MaterialSymbol {
