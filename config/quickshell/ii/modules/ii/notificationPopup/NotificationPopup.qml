@@ -56,14 +56,14 @@ Scope {
                         property: "opacity"
                         from: 0
                         to: 1
-                        duration: 150
+                        duration: 200
                         easing.type: Easing.OutCubic
                     }
                     NumberAnimation {
-                        property: "scale"
-                        from: 0.92
-                        to: 1
-                        duration: 150
+                        property: "x"
+                        from: 60
+                        to: 0
+                        duration: 200
                         easing.type: Easing.OutCubic
                     }
                 }
@@ -73,14 +73,14 @@ Scope {
                         property: "opacity"
                         from: 1
                         to: 0
-                        duration: 100
+                        duration: 150
                         easing.type: Easing.InCubic
                     }
                     NumberAnimation {
-                        property: "scale"
-                        from: 1
-                        to: 0.92
-                        duration: 100
+                        property: "x"
+                        from: 0
+                        to: 100
+                        duration: 150
                         easing.type: Easing.InCubic
                     }
                 }
