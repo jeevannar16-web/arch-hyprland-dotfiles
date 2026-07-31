@@ -227,46 +227,14 @@ Item { // Bar content region
                             color: rightSidebarButton.colText
                         }
                     }
-                    Revealer {
-                        id: notifRevealer
-                        reveal: Notifications.silent || Notifications.unread > 0
+                    NotificationUnreadCount {
+                        id: notifIndicator
+                        iconColor: rightSidebarButton.colText
                         Layout.fillHeight: true
-                        Layout.rightMargin: reveal ? indicatorsRowLayout.realSpacing : 0
-                        implicitHeight: reveal ? notifIcon.implicitHeight : 0
-                        implicitWidth: reveal ? notifIcon.implicitWidth : 0
-                        Behavior on Layout.rightMargin {
-                            animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
-                        }
-                        MaterialSymbol {
-                            id: notifIcon
-                            text: Notifications.silent ? "notifications_paused" : "notifications"
-                            iconSize: Appearance.font.pixelSize.larger
-                            color: rightSidebarButton.colText
+                        Layout.alignment: Qt.AlignVCenter
+                        notificationPanelOpen: notifPanel.open
 
-                            Rectangle {
-                                id: notifBadge
-                                visible: !Notifications.silent && Notifications.unread > 0
-                                anchors {
-                                    right: parent.right
-                                    top: parent.top
-                                    rightMargin: -2
-                                    topMargin: -2
-                                }
-                                radius: Appearance.rounding.full
-                                color: Appearance.colors.colOnLayer0
-                                z: 1
-                                implicitWidth: 16
-                                implicitHeight: 16
-
-                                StyledText {
-                                    anchors.centerIn: parent
-                                    font.pixelSize: 9
-                                    color: Appearance.colors.colLayer0
-                                    text: Notifications.unread > 99 ? "99+" : Notifications.unread
-                                    visible: Config.options.bar.indicators.notifications.showUnreadCount
-                                }
-                            }
-                        }
+                        onClicked: notifPanel.toggle()
                     }
                     MaterialSymbol {
                         text: Network.materialSymbol
@@ -317,5 +285,14 @@ Item { // Bar content region
                 }
             }
         }
+    }
+
+    NotificationPanel {
+        id: notifPanel
+        anchors.fill: parent
+        targetButton: rightSidebarButton
+        open: false
+
+        onClosed: notifIndicator.notificationPanelOpen = false
     }
 }

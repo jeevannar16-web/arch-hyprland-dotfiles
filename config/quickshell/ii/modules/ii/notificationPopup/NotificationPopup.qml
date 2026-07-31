@@ -11,6 +11,9 @@ import Quickshell.Hyprland
 Scope {
     id: notificationPopup
 
+    readonly property real popupRightMargin: 8
+    readonly property real popupTopMargin: 8
+
     PanelWindow {
         id: root
         visible: (Notifications.popupList.length > 0) && !GlobalStates.screenLocked
@@ -33,17 +36,55 @@ Scope {
         color: "transparent"
         implicitWidth: Appearance.sizes.notificationPopupWidth
 
-        NotificationListView {
-            id: listview
-            anchors {
-                top: parent.top
-                bottom: parent.bottom
-                right: parent.right
-                rightMargin: 4
-                topMargin: 4
+        Item {
+            anchors.fill: parent
+            anchors.rightMargin: popupRightMargin
+            anchors.topMargin: popupTopMargin
+
+            NotificationListView {
+                id: listview
+                anchors {
+                    top: parent.top
+                    bottom: parent.bottom
+                    right: parent.right
+                }
+                implicitWidth: parent.width - Appearance.sizes.elevationMargin * 2
+                popup: true
+
+                add: Transition {
+                    NumberAnimation {
+                        property: "opacity"
+                        from: 0
+                        to: 1
+                        duration: 150
+                        easing.type: Easing.OutCubic
+                    }
+                    NumberAnimation {
+                        property: "scale"
+                        from: 0.92
+                        to: 1
+                        duration: 150
+                        easing.type: Easing.OutCubic
+                    }
+                }
+
+                remove: Transition {
+                    NumberAnimation {
+                        property: "opacity"
+                        from: 1
+                        to: 0
+                        duration: 100
+                        easing.type: Easing.InCubic
+                    }
+                    NumberAnimation {
+                        property: "scale"
+                        from: 1
+                        to: 0.92
+                        duration: 100
+                        easing.type: Easing.InCubic
+                    }
+                }
             }
-            implicitWidth: parent.width - Appearance.sizes.elevationMargin * 2
-            popup: true
         }
     }
 }
