@@ -3,6 +3,7 @@ import qs.modules.common
 import qs.modules.common.widgets
 import qs.services
 import QtQuick
+import QtQuick.Layouts
 import QtQuick.Controls
 import Quickshell
 import Quickshell.Wayland
@@ -41,47 +42,118 @@ Scope {
             anchors.rightMargin: popupRightMargin
             anchors.topMargin: popupTopMargin
 
-            NotificationListView {
-                id: listview
-                anchors {
-                    top: parent.top
-                    bottom: parent.bottom
-                    right: parent.right
-                }
-                implicitWidth: parent.width - Appearance.sizes.elevationMargin * 2
-                popup: true
+            ColumnLayout {
+                anchors.fill: parent
+                spacing: 8
 
-                add: Transition {
-                    NumberAnimation {
-                        property: "opacity"
-                        from: 0
-                        to: 1
-                        duration: 200
-                        easing.type: Easing.OutCubic
-                    }
-                    NumberAnimation {
-                        property: "x"
-                        from: 60
-                        to: 0
-                        duration: 200
-                        easing.type: Easing.OutCubic
+                Item { // Clear-all header
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 28
+                    visible: Notifications.popupAppNameList.length > 1
+
+                    RowLayout {
+                        anchors.fill: parent
+                        anchors.leftMargin: 4
+                        spacing: 6
+
+                        MaterialSymbol {
+                            iconSize: 12
+                            text: "notifications"
+                            color: Appearance.m3colors.m3primary
+                            opacity: 0.6
+                        }
+
+                        StyledText {
+                            Layout.fillWidth: true
+                            text: Notifications.popupList.length + " notifications"
+                            font.pixelSize: Appearance.font.pixelSize.smaller
+                            font.weight: Font.Medium
+                            color: Appearance.colors.colOnSurfaceVariant
+                        }
+
+                        Rectangle {
+                            implicitWidth: clearBtn.implicitWidth + 16
+                            implicitHeight: 24
+                            radius: 12
+                            color: clearMouse.containsMouse ? Appearance.colors.colOnSurface : "transparent"
+                            opacity: clearMouse.containsMouse ? 0.1 : 0.06
+                            Behavior on opacity { NumberAnimation { duration: 100 } }
+
+                            RowLayout {
+                                anchors.centerIn: parent
+                                spacing: 4
+
+                                MaterialSymbol {
+                                    iconSize: 12
+                                    text: "clear_all"
+                                    color: Appearance.colors.colOnSurface
+                                    opacity: 0.7
+                                }
+
+                                StyledText {
+                                    id: clearBtn
+                                    text: "Clear all"
+                                    font.pixelSize: Appearance.font.pixelSize.smaller
+                                    font.weight: Font.Medium
+                                    color: Appearance.colors.colOnSurface
+                                    opacity: 0.7
+                                }
+                            }
+
+                            MouseArea {
+                                id: clearMouse
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: Notifications.popupList.forEach(n => Notifications.discardNotification(n.notificationId))
+                            }
+                        }
                     }
                 }
 
-                remove: Transition {
-                    NumberAnimation {
-                        property: "opacity"
-                        from: 1
-                        to: 0
-                        duration: 150
-                        easing.type: Easing.InCubic
+                NotificationListView {
+                    id: listview
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    implicitWidth: parent.width - Appearance.sizes.elevationMargin * 2
+                    popup: true
+
+                    add: Transition {
+                        NumberAnimation {
+                            property: "opacity"
+                            from: 0
+                            to: 1
+                            duration: 250
+                            easing.type: Easing.OutBack
+                            easing.overshoot: 1.2
+                        }
+                        NumberAnimation {
+                            property: "x"
+                            from: 80
+                            to: 0
+                            duration: 250
+                            easing.type: Easing.OutBack
+                            easing.overshoot: 1.2
+                        }
                     }
-                    NumberAnimation {
-                        property: "x"
-                        from: 0
-                        to: 100
-                        duration: 150
-                        easing.type: Easing.InCubic
+
+                    remove: Transition {
+                        NumberAnimation {
+                            property: "opacity"
+                            from: 1
+                            to: 0
+                            duration: 200
+                            easing.type: Easing.InBack
+                            easing.overshoot: 1.5
+                        }
+                        NumberAnimation {
+                            property: "x"
+                            from: 0
+                            to: 120
+                            duration: 200
+                            easing.type: Easing.InBack
+                            easing.overshoot: 1.5
+                        }
                     }
                 }
             }

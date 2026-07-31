@@ -8,9 +8,8 @@ import Quickshell.Services.Notifications
 
 /**
  * A group of notifications from the same app.
- * Similar to Android's notifications
  */
-MouseArea { // Notification group area
+MouseArea {
     id: root
     property var notificationGroup
     property var notifications: notificationGroup?.notifications ?? []
@@ -21,9 +20,9 @@ MouseArea { // Notification group area
     property real padding: 10
     implicitHeight: background.implicitHeight
 
-    property real dragConfirmThreshold: 70 // Drag further to discard notification
-    property real dismissOvershoot: 20 // Account for gaps and bouncy animations
-    property var qmlParent: root?.parent?.parent // There's something between this and the parent ListView
+    property real dragConfirmThreshold: 70
+    property real dismissOvershoot: 20
+    property var qmlParent: root?.parent?.parent
     property var parentDragIndex: qmlParent?.dragIndex
     property var parentDragDistance: qmlParent?.dragDistance
     property var dragIndexDiff: Math.abs(parentDragIndex - index)
@@ -32,26 +31,56 @@ MouseArea { // Notification group area
         dragIndexDiff == 1 ? (parentDragDistance * 0.3) :
         dragIndexDiff == 2 ? (parentDragDistance * 0.1) : 0
 
+    property var firstNotif: notificationGroup?.notifications[notificationGroup.notifications.length - 1]
+    property bool hasActions: firstNotif?.actions?.length > 0
+
+    function urgencyAccent() {
+        if (!firstNotif) return Appearance.m3colors.m3primary
+        var u = firstNotif.urgency
+        if (u === NotificationUrgency.Critical || u === "Critical" || u === 2)
+            return Appearance.m3colors.m3error
+        if (u === NotificationUrgency.Low || u === "Low" || u === 0)
+            return Appearance.m3colors.m3outline
+        return Appearance.m3colors.m3primary
+    }
+
+    function monogramColor(name) {
+        if (!name) return Appearance.m3colors.m3primaryContainer
+        var hash = 0
+        for (var i = 0; i < name.length; i++) {
+            hash = ((hash << 5) - hash) + name.charCodeAt(i)
+            hash |= 0
+        }
+        var palette = [
+            Appearance.m3colors.m3primaryContainer,
+            Appearance.m3colors.m3secondaryContainer,
+            Appearance.m3colors.m3tertiaryContainer,
+            Appearance.m3colors.m3errorContainer,
+            Appearance.m3colors.m3surfaceContainerHighest,
+        ]
+        return palette[Math.abs(hash) % palette.length]
+    }
+
     function destroyWithAnimation(left = false) {
         root.qmlParent.resetDrag()
-        background.anchors.leftMargin = background.anchors.leftMargin; // Break binding
-        destroyAnimation.left = left;
-        destroyAnimation.running = true;
+        background.anchors.leftMargin = background.anchors.leftMargin
+        destroyAnimation.left = left
+        destroyAnimation.running = true
     }
 
     hoverEnabled: true
     onContainsMouseChanged: {
-        if (!root.popup) return;
+        if (!root.popup) return
         if (root.containsMouse) {
-            root.notifications.forEach(notif => Notifications.cancelTimeout(notif.notificationId));
-            if (progressAnim) progressAnim.pause();
+            root.notifications.forEach(notif => Notifications.cancelTimeout(notif.notificationId))
+            if (progressAnim) progressAnim.pause()
         } else {
-            root.notifications.forEach(notif => Notifications.timeoutNotification(notif.notificationId));
-            if (progressAnim) progressAnim.resume();
+            root.notifications.forEach(notif => Notifications.timeoutNotification(notif.notificationId))
+            if (progressAnim) progressAnim.resume()
         }
     }
 
-    SequentialAnimation { // Drag finish animation
+    SequentialAnimation {
         id: destroyAnimation
         property bool left: true
         running: false
@@ -61,56 +90,67 @@ MouseArea { // Notification group area
             property: "leftMargin"
             to: (root.width + root.dismissOvershoot) * (destroyAnimation.left ? -1 : 1)
             duration: Appearance.animation.elementMove.duration
-            easing.type: Appearance.animation.elementMove.type
-            easing.bezierCurve: Appearance.animation.elementMove.bezierCurve
+            easing.type: Easing.OutCubic
         }
-        onFinished: () => {
-            root.notifications.forEach((notif) => {
-                Qt.callLater(() => {
-                    Notifications.discardNotification(notif.notificationId);
-                });
-            });
+        onFinished: {
+            root.notifications.forEach(notif => Qt.callLater(() => Notifications.discardNotification(notif.notificationId)))
         }
     }
 
     function toggleExpanded() {
-        if (expanded) implicitHeightAnim.enabled = true;
-        else implicitHeightAnim.enabled = false;
-        root.expanded = !root.expanded;
+        if (expanded) implicitHeightAnim.enabled = true
+        else implicitHeightAnim.enabled = false
+        root.expanded = !root.expanded
     }
 
-    DragManager { // Drag manager
+    DragManager {
         id: dragManager
         anchors.fill: parent
         interactive: !expanded
         automaticallyReset: false
         acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
 
-        onPressed: {
-            if (mouse.button === Qt.RightButton) 
-                root.toggleExpanded();
-        }
-
-        onClicked: (mouse) => {
-            if (mouse.button === Qt.MiddleButton) 
-                root.destroyWithAnimation();
-        }
-
-        onDraggingChanged: () => {
-            if (dragging) {
-                root.qmlParent.dragIndex = root.index ?? root.parent.children.indexOf(root);
-            }
-        }
-
-        onDragDiffXChanged: () => {
-            root.qmlParent.dragDistance = dragDiffX;
-        }
-
+        onPressed: { if (mouse.button === Qt.RightButton) root.toggleExpanded() }
+        onClicked: (mouse) => { if (mouse.button === Qt.MiddleButton) root.destroyWithAnimation() }
+        onDraggingChanged: { if (dragging) root.qmlParent.dragIndex = root.index ?? root.parent.children.indexOf(root) }
+        onDragDiffXChanged: { root.qmlParent.dragDistance = dragDiffX }
         onDragReleased: (diffX, diffY) => {
-            if (Math.abs(diffX) > root.dragConfirmThreshold)
-                root.destroyWithAnimation(diffX < 0);
-            else 
-                dragManager.resetDrag();
+            if (Math.abs(diffX) > root.dragConfirmThreshold) root.destroyWithAnimation(diffX < 0)
+            else dragManager.resetDrag()
+        }
+    }
+
+    // Fanned shadows for stacked cards
+    Item {
+        anchors.fill: parent
+        visible: root.popup && root.multipleNotifications
+
+        Rectangle {
+            x: 3; y: 3
+            width: parent.width
+            height: background.height
+            radius: Appearance.rounding.small
+            color: "transparent"
+            border.width: 1
+            border.color: ColorUtils.transparentize(Appearance.m3colors.m3outlineVariant, 0.85)
+        }
+        Rectangle {
+            x: 2; y: 2
+            width: parent.width
+            height: background.height
+            radius: Appearance.rounding.small
+            color: "transparent"
+            border.width: 1
+            border.color: ColorUtils.transparentize(Appearance.m3colors.m3outlineVariant, 0.8)
+        }
+        Rectangle {
+            x: 1; y: 1
+            width: parent.width
+            height: background.height
+            radius: Appearance.rounding.small
+            color: "transparent"
+            border.width: 1
+            border.color: ColorUtils.transparentize(Appearance.m3colors.m3outlineVariant, 0.75)
         }
     }
 
@@ -118,7 +158,8 @@ MouseArea { // Notification group area
         target: background
         visible: popup
     }
-    Rectangle { // Background of the notification
+
+    Rectangle {
         id: background
         anchors.left: parent.left
         width: parent.width
@@ -132,14 +173,13 @@ MouseArea { // Notification group area
             enabled: !dragManager.dragging
             NumberAnimation {
                 duration: Appearance.animation.elementMove.duration
-                easing.type: Appearance.animation.elementMove.type
-                easing.bezierCurve: Appearance.animationCurves.expressiveFastSpatial
+                easing.type: Easing.OutCubic
             }
         }
-        
+
         clip: true
         implicitHeight: root.popup ? 
-            (popupCard.implicitHeight + 14 + 14 + (progressBar.visible ? 3 : 0)) :
+            (popupCard.implicitHeight + 16 + 16 + (multipleNotifications ? 24 : 0) + (progressBar.visible ? 3 : 0)) :
             root.expanded ? row.implicitHeight + padding * 2 :
             Math.min(80, row.implicitHeight + padding * 2)
 
@@ -151,7 +191,8 @@ MouseArea { // Notification group area
         Item {
             anchors.fill: parent
 
-            RowLayout { // Left column for icon, right column for content (sidebar mode)
+            // ─── Sidebar mode ────────────────────────────────────────────────
+            RowLayout {
                 id: row
                 visible: !root.popup
                 anchors.top: parent.top
@@ -160,7 +201,7 @@ MouseArea { // Notification group area
                 anchors.margins: root.padding
                 spacing: 10
 
-                NotificationAppIcon { // Icons
+                NotificationAppIcon {
                     Layout.alignment: Qt.AlignTop
                     Layout.fillWidth: false
                     image: root?.multipleNotifications ? "" : notificationGroup?.notifications[0]?.image ?? ""
@@ -170,16 +211,13 @@ MouseArea { // Notification group area
                         NotificationUrgency.Critical : NotificationUrgency.Normal
                 }
 
-                ColumnLayout { // Content
+                ColumnLayout {
                     Layout.fillWidth: true
                     spacing: expanded ? (root.multipleNotifications ? 
-                        (notificationGroup?.notifications[root.notificationCount - 1].image != "") ? 35 : 
-                        5 : 0) : 0
-                    Behavior on spacing {
-                        animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
-                    }
+                        (notificationGroup?.notifications[root.notificationCount - 1].image != "") ? 35 : 5 : 0) : 0
+                    Behavior on spacing { animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this) }
 
-                    Item { // App name (or summary when there's only 1 notif) and time
+                    Item {
                         id: topRow
                         Layout.fillWidth: true
                         property real fontSize: Appearance.font.pixelSize.smaller
@@ -196,15 +234,9 @@ MouseArea { // Notification group area
                                 id: appName
                                 elide: Text.ElideRight
                                 Layout.fillWidth: true
-                                text: (topRow.showAppName ?
-                                    notificationGroup?.appName :
-                                    notificationGroup?.notifications[0]?.summary) || ""
-                                font.pixelSize: topRow.showAppName ?
-                                    topRow.fontSize :
-                                    Appearance.font.pixelSize.small
-                                color: topRow.showAppName ?
-                                    Appearance.colors.colSubtext :
-                                    Appearance.colors.colOnLayer2
+                                text: (topRow.showAppName ? notificationGroup?.appName : notificationGroup?.notifications[0]?.summary) || ""
+                                font.pixelSize: topRow.showAppName ? topRow.fontSize : Appearance.font.pixelSize.small
+                                color: topRow.showAppName ? Appearance.colors.colSubtext : Appearance.colors.colOnLayer2
                             }
                             StyledText {
                                 id: timeText
@@ -222,27 +254,21 @@ MouseArea { // Notification group area
                             count: root.notificationCount
                             expanded: root.expanded
                             fontSize: topRow.fontSize
-                            onClicked: { root.toggleExpanded() }
-                            altAction: () => { root.toggleExpanded() }
-
-                            StyledToolTip {
-                                text: Translation.tr("Tip: right-clicking a group\nalso expands it")
-                            }
+                            onClicked: root.toggleExpanded()
+                            altAction: () => root.toggleExpanded()
+                            StyledToolTip { text: Translation.tr("Tip: right-clicking a group\nalso expands it") }
                         }
                     }
 
-                    StyledListView { // Notification body (expanded)
+                    StyledListView {
                         id: notificationsColumn
                         implicitHeight: contentHeight
                         Layout.fillWidth: true
                         spacing: expanded ? 5 : 3
                         interactive: false
-                        Behavior on spacing {
-                            animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
-                        }
+                        Behavior on spacing { animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this) }
                         model: ScriptModel {
-                            values: root.expanded ? root.notifications.slice().reverse() : 
-                                root.notifications.slice().reverse().slice(0, 2)
+                            values: root.expanded ? root.notifications.slice().reverse() : root.notifications.slice().reverse().slice(0, 2)
                         }
                         delegate: NotificationItem {
                             required property int index
@@ -259,70 +285,130 @@ MouseArea { // Notification group area
                 }
             }
 
-            ColumnLayout { // Popup card layout
+            // ─── Popup card mode ─────────────────────────────────────────────
+                ColumnLayout {
                 id: popupCard
                 visible: root.popup
                 anchors.top: parent.top
                 anchors.left: parent.left
                 anchors.right: parent.right
-                anchors.margins: 14
-                anchors.bottomMargin: 14
-                spacing: 6
+                anchors.margins: 16
+                anchors.bottomMargin: 16
+                spacing: 8
 
-                property var firstNotif: notificationGroup?.notifications[notificationGroup.notifications.length - 1]
-                property bool hasActions: firstNotif?.actions?.length > 0
+                property bool popupHasActions: root.hasActions
 
-                RowLayout { // Header: icon + app name + time + close
-                    spacing: 10
+                // Header row
+                RowLayout {
+                    spacing: 8
                     Layout.fillWidth: true
 
-                    NotificationAppIcon {
-                        implicitSize: 28
-                        image: popupCard.firstNotif?.image ?? ""
-                        appIcon: notificationGroup?.appIcon
-                        summary: popupCard.firstNotif?.summary
-                        urgency: root.notifications.some(n => n.urgency === NotificationUrgency.Critical.toString()) ? 
-                            NotificationUrgency.Critical : NotificationUrgency.Normal
+                    Item {
+                        implicitWidth: 32
+                        implicitHeight: 32
+                        Layout.alignment: Qt.AlignTop
+
+                        NotificationAppIcon {
+                            id: headerIcon
+                            anchors.fill: parent
+                            image: root.firstNotif?.image ?? ""
+                            appIcon: notificationGroup?.appIcon
+                            summary: root.firstNotif?.summary
+                            urgency: root.notifications.some(n => n.urgency === NotificationUrgency.Critical.toString()) ? 
+                                NotificationUrgency.Critical : NotificationUrgency.Normal
+                        }
+
+                        Rectangle {
+                            anchors.bottom: parent.bottom
+                            anchors.right: parent.right
+                            width: 8
+                            height: 8
+                            radius: 4
+                            color: root.urgencyAccent()
+                            border.width: 1
+                            border.color: Appearance.colors.colBackgroundSurfaceContainer
+                        }
                     }
 
                     ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 0
 
-                        StyledText { // App name (uppercase/muted)
-                            text: (notificationGroup?.appName || popupCard.firstNotif?.appName || "").toUpperCase()
-                            font.pixelSize: Appearance.font.pixelSize.smallest
-                            font.weight: Font.Medium
-                            color: Appearance.colors.colOnSurfaceVariant
-                            elide: Text.ElideRight
+                        Item {
                             Layout.fillWidth: true
+                            Layout.preferredHeight: appNameText.implicitHeight
+
+                            StyledText {
+                                id: appNameText
+                                anchors.left: parent.left
+                                anchors.right: muteBtn.left
+                                anchors.rightMargin: 4
+                                text: (notificationGroup?.appName || popupCard.firstNotif?.appName || "").toUpperCase()
+                                font.pixelSize: Appearance.font.pixelSize.smallest
+                                font.weight: Font.Medium
+                                color: Appearance.colors.colOnSurfaceVariant
+                                elide: Text.ElideRight
+                            }
+
+                            MaterialSymbol {
+                                id: muteBtn
+                                anchors.right: parent.right
+                                anchors.verticalCenter: parent.verticalCenter
+                                iconSize: 10
+                                text: Notifications.silent ? "notifications_off" : "notifications"
+                                color: Appearance.m3colors.m3primary
+                                visible: root.containsMouse
+                                MouseArea {
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: Notifications.silent = !Notifications.silent
+                                }
+                            }
                         }
 
-                        StyledText { // Timestamp
-                            text: NotificationUtils.getFriendlyNotifTimeString(notificationGroup?.time)
-                            font.pixelSize: Appearance.font.pixelSize.smallest
-                            color: Appearance.colors.colSubtext
+                        RowLayout {
+                            Layout.fillWidth: true
+                            spacing: 4
+
+                            StyledText {
+                                text: NotificationUtils.getFriendlyNotifTimeString(notificationGroup?.time)
+                                font.pixelSize: Appearance.font.pixelSize.smallest
+                                color: Appearance.colors.colSubtext
+                            }
+
+                            Item { Layout.fillWidth: true }
+
+                            StyledText {
+                                visible: root.multipleNotifications
+                                text: "+" + (root.notificationCount - 1)
+                                font.pixelSize: Appearance.font.pixelSize.smallest
+                                font.weight: Font.Medium
+                                color: root.urgencyAccent()
+                            }
                         }
                     }
 
-                    Item { // Close button (visible on hover)
-                        implicitWidth: 22
-                        implicitHeight: 22
+                    Item {
+                        implicitWidth: 24
+                        implicitHeight: 24
                         visible: root.containsMouse
                         Layout.alignment: Qt.AlignTop
 
                         Rectangle {
                             anchors.fill: parent
-                            radius: 5
-                            color: closeMouse.containsMouse ? Appearance.colors.colLayer0Hover : "transparent"
-                            Behavior on color { ColorAnimation { duration: 100 } }
+                            radius: 6
+                            color: closeMouse.containsMouse ? Appearance.colors.colOnSurface : "transparent"
+                            opacity: 0.08
+                            Behavior on opacity { NumberAnimation { duration: 100 } }
                         }
 
                         MaterialSymbol {
                             anchors.centerIn: parent
                             iconSize: 14
                             text: "close"
-                            color: Appearance.colors.colOnLayer0
+                            color: Appearance.colors.colOnSurface
+                            opacity: 0.7
                         }
 
                         MouseArea {
@@ -330,16 +416,108 @@ MouseArea { // Notification group area
                             anchors.fill: parent
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
-                            onClicked: {
-                                root.notifications.forEach(n => Notifications.discardNotification(n.notificationId))
+                            onClicked: root.notifications.forEach(n => Notifications.discardNotification(n.notificationId))
+                        }
+                    }
+                }
+
+                // Group count bar (when stacked)
+                Rectangle {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: root.multipleNotifications ? 28 : 0
+                    visible: root.multipleNotifications
+                    radius: 6
+                    color: ColorUtils.transparentize(root.urgencyAccent(), 0.85)
+
+                    RowLayout {
+                        anchors.fill: parent
+                        anchors.leftMargin: 8
+                        anchors.rightMargin: 8
+                        spacing: 6
+
+                        MaterialSymbol {
+                            iconSize: 14
+                            text: "layers"
+                            color: root.urgencyAccent()
+                            opacity: 0.7
+                        }
+
+                        StyledText {
+                            Layout.fillWidth: true
+                            text: root.notificationCount + " notifications from " + (notificationGroup?.appName || root.firstNotif?.appName || "")
+                            font.pixelSize: Appearance.font.pixelSize.smallest
+                            color: root.urgencyAccent()
+                            elide: Text.ElideRight
+                        }
+
+                        StyledText {
+                            text: root.expanded ? "Less" : "Expand"
+                            font.pixelSize: Appearance.font.pixelSize.smallest
+                            font.weight: Font.Medium
+                            color: root.urgencyAccent()
+
+                            MouseArea {
+                                anchors.fill: parent
+                                anchors.margins: -4
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: root.toggleExpanded()
                             }
                         }
                     }
                 }
 
-                StyledText { // Title (bold)
+                // Expanded notifications
+                Repeater {
+                    model: root.expanded ? root.notifications.slice().reverse() : []
+
+                    delegate: Item {
+                        required property var modelData
+                        required property int index
+                        implicitHeight: delegateBody.implicitHeight + 8
+                        width: parent.width
+
+                        Rectangle {
+                            id: delegateBody
+                            anchors.fill: parent
+                            anchors.leftMargin: 8
+                            radius: 6
+                            color: Appearance.colors.colLayer2
+                            visible: root.expanded
+
+                            ColumnLayout {
+                                anchors.fill: parent
+                                anchors.margins: 8
+                                spacing: 4
+
+                                StyledText {
+                                    Layout.fillWidth: true
+                                    text: modelData.summary || ""
+                                    font.pixelSize: Appearance.font.pixelSize.small
+                                    font.weight: Font.DemiBold
+                                    color: Appearance.colors.colOnSurface
+                                    maximumLineCount: 1
+                                    elide: Text.ElideRight
+                                }
+                                StyledText {
+                                    Layout.fillWidth: true
+                                    text: modelData.body || ""
+                                    font.pixelSize: Appearance.font.pixelSize.small
+                                    color: Appearance.colors.colOnSurfaceVariant
+                                    maximumLineCount: 2
+                                    elide: Text.ElideRight
+                                    wrapMode: Text.Wrap
+                                    visible: text !== ""
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Title
+                StyledText {
                     Layout.fillWidth: true
-                    text: popupCard.firstNotif?.summary || ""
+                    text: root.firstNotif?.summary || ""
                     font.pixelSize: Appearance.font.pixelSize.normal
                     font.weight: Font.DemiBold
                     color: Appearance.colors.colOnSurface
@@ -348,9 +526,10 @@ MouseArea { // Notification group area
                     wrapMode: Text.Wrap
                 }
 
-                StyledText { // Body (2-3 line truncation)
+                // Body
+                StyledText {
                     Layout.fillWidth: true
-                    text: popupCard.firstNotif?.body || ""
+                    text: root.firstNotif?.body || ""
                     font.pixelSize: Appearance.font.pixelSize.small
                     color: Appearance.colors.colOnSurfaceVariant
                     maximumLineCount: 3
@@ -359,14 +538,15 @@ MouseArea { // Notification group area
                     visible: text !== ""
                 }
 
-                Flow { // Action pills
+                // Action pills
+                Flow {
                     Layout.fillWidth: true
-                    Layout.topMargin: 2
-                    spacing: 6
-                    visible: popupCard.hasActions
+                    Layout.topMargin: 4
+                    spacing: 8
+                    visible: popupCard.popupHasActions
 
                     Repeater {
-                        model: popupCard.firstNotif?.actions || []
+                        model: root.firstNotif?.actions || []
                         delegate: NotificationActionButton {
                             required property var modelData
                             implicitHeight: 28
@@ -374,12 +554,9 @@ MouseArea { // Notification group area
                             rightPadding: 12
                             buttonRadius: Appearance.rounding.full
                             buttonText: modelData.text
-                            urgency: popupCard.firstNotif?.urgency
+                            urgency: root.firstNotif?.urgency
                             font.pixelSize: Appearance.font.pixelSize.smallest
-
-                            onClicked: {
-                                Notifications.attemptInvokeAction(popupCard.firstNotif.notificationId, modelData.identifier)
-                            }
+                            onClicked: Notifications.attemptInvokeAction(root.firstNotif.notificationId, modelData.identifier)
                         }
                     }
 
@@ -387,15 +564,35 @@ MouseArea { // Notification group area
                 }
             }
 
-            Rectangle { // Progress bar (auto-dismiss timer)
+            // Urgency left-edge accent bar
+            Rectangle {
+                anchors.top: parent.top
+                anchors.left: parent.left
+                anchors.bottom: parent.bottom
+                width: 4
+                visible: root.popup
+                color: root.urgencyAccent()
+                radius: 2
+
+                Rectangle {
+                    anchors.fill: parent
+                    anchors.rightMargin: 2
+                    color: parent.color
+                    opacity: 0.3
+                    radius: 2
+                }
+            }
+
+            // Progress bar
+            Rectangle {
                 id: progressBar
                 anchors.bottom: parent.bottom
                 anchors.left: parent.left
                 anchors.right: parent.right
                 height: 3
-                visible: root.popup && (popupCard.firstNotif?.timeout ?? 0) > 0
-                color: Appearance.m3colors.m3primary
-                opacity: 0.3
+                visible: root.popup && (root.firstNotif?.timeout ?? 0) > 0
+                color: root.urgencyAccent()
+                opacity: 0.2
                 radius: height / 2
 
                 Rectangle {
@@ -403,22 +600,45 @@ MouseArea { // Notification group area
                     anchors.left: parent.left
                     anchors.top: parent.top
                     anchors.bottom: parent.bottom
-                    anchors.leftMargin: 0
                     width: progressBar.width
-                    color: Appearance.m3colors.m3primary
-                    opacity: 0.7
+                    color: root.urgencyAccent()
+                    opacity: 0.6
                     radius: height / 2
 
                     NumberAnimation on width {
                         id: progressAnim
                         from: progressBar.width
                         to: 0
-                        duration: Math.max(popupCard.firstNotif?.timeout ?? 5000, 1000)
+                        duration: Math.max(root.firstNotif?.timeout ?? 5000, 1000)
                         easing.type: Easing.Linear
                         running: progressBar.visible
                     }
                 }
             }
+        }
+
+        // Hover scale transform
+        transform: Scale {
+            origin.x: background.width / 2
+            origin.y: background.height / 2
+            xScale: (root.popup && root.containsMouse) ? 1.015 : 1.0
+            yScale: (root.popup && root.containsMouse) ? 1.015 : 1.0
+            Behavior on xScale { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
+            Behavior on yScale { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
+        }
+
+        // Subtle gradient overlay
+        Rectangle {
+            anchors.fill: parent
+            radius: parent.radius
+            visible: root.popup
+            gradient: Gradient {
+                orientation: Gradient.Vertical
+                GradientStop { position: 0.0; color: ColorUtils.transparentize("white", 0.98) }
+                GradientStop { position: 0.5; color: "transparent" }
+                GradientStop { position: 1.0; color: ColorUtils.transparentize("black", 0.98) }
+            }
+            opacity: 0.5
         }
     }
 }
