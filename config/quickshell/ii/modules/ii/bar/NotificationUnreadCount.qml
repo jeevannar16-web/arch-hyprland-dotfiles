@@ -6,8 +6,8 @@ import qs.modules.common.widgets
 Item {
     id: root
 
-    property color iconColor: Appearance.colors.colOnLayer0
-    property color accentColor: Appearance.m3colors.m3Primary
+    property color iconColor
+    property color accentColor
     property bool notificationPanelOpen: false
 
     signal clicked()
@@ -31,8 +31,10 @@ Item {
             enabled: !root.silentMode
             SequentialAnimation {
                 PropertyAction { target: icon; property: "text" }
-                NumberAnimation { target: iconScale; property: "factor"; to: 1.15; duration: 80 }
-                NumberAnimation { target: iconScale; property: "factor"; to: 1.0; duration: 120; easing.type: Easing.OutCubic }
+                NumberAnimation { target: iconScale; property: "xScale"; to: 1.15; duration: 80 }
+                NumberAnimation { target: iconScale; property: "yScale"; to: 1.15; duration: 80 }
+                NumberAnimation { target: iconScale; property: "xScale"; to: 1.0; duration: 120; easing.type: Easing.OutCubic }
+                NumberAnimation { target: iconScale; property: "yScale"; to: 1.0; duration: 120; easing.type: Easing.OutCubic }
             }
         }
 
@@ -40,8 +42,12 @@ Item {
             id: iconScale
             origin.x: icon.width / 2
             origin.y: icon.height / 2
-            factor: root.notificationPanelOpen ? 0.92 : 1.0
-            Behavior on factor {
+            xScale: root.notificationPanelOpen ? 0.92 : 1.0
+            yScale: root.notificationPanelOpen ? 0.92 : 1.0
+            Behavior on xScale {
+                NumberAnimation { duration: 120; easing.type: Easing.OutCubic }
+            }
+            Behavior on yScale {
                 NumberAnimation { duration: 120; easing.type: Easing.OutCubic }
             }
         }
@@ -57,7 +63,7 @@ Item {
             topMargin: -4
         }
         radius: Math.min(width, height) / 2
-        color: root.accentColor
+        color: root.accentColor || "#000000"
         z: 2
         implicitWidth: Math.max(badgeText.implicitWidth + 8, 16)
         implicitHeight: 16
@@ -109,8 +115,10 @@ Item {
 
     SequentialAnimation {
         id: pulseAnim
-        NumberAnimation { target: iconScale; property: "factor"; to: 1.25; duration: 100; easing.type: Easing.OutQuad }
-        NumberAnimation { target: iconScale; property: "factor"; to: 1.0; duration: 200; easing.type: Easing.OutBack }
+        NumberAnimation { target: iconScale; property: "xScale"; to: 1.25; duration: 100; easing.type: Easing.OutQuad }
+        NumberAnimation { target: iconScale; property: "yScale"; to: 1.25; duration: 100; easing.type: Easing.OutQuad }
+        NumberAnimation { target: iconScale; property: "xScale"; to: 1.0; duration: 200; easing.type: Easing.OutBack }
+        NumberAnimation { target: iconScale; property: "yScale"; to: 1.0; duration: 200; easing.type: Easing.OutBack }
     }
 
     function animateIncrement() {

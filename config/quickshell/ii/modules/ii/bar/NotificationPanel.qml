@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
-import qs
+import Quickshell
 import qs.services
 import qs.modules.common
 import qs.modules.common.widgets
@@ -23,9 +23,7 @@ Item {
     MouseArea {
         anchors.fill: parent
         acceptedButtons: Qt.AllButtons
-        propagateCompatibleEvents: false
         onClicked: root.close()
-        onPressed: root.close()
     }
 
     Item {
@@ -107,20 +105,61 @@ Item {
                         Layout.alignment: Qt.AlignVCenter
                     }
 
-                    SmallBorderedIconButton {
-                        icon: Notifications.silent ? "notifications_on" : "alert-snooze"
-                        iconSize: 16
-                        toggled: Notifications.silent
-                        onClicked: Notifications.silent = !Notifications.silent
+                    Item {
+                        implicitWidth: 28
+                        implicitHeight: 28
                         Layout.alignment: Qt.AlignVCenter
+
+                        Rectangle {
+                            anchors.fill: parent
+                            radius: 6
+                            color: snoozeMouse.containsMouse ? Appearance.colors.colOnLayer0Hover : "transparent"
+                            Behavior on color { ColorAnimation { duration: 100 } }
+                        }
+
+                        MaterialSymbol {
+                            anchors.centerIn: parent
+                            iconSize: 16
+                            text: Notifications.silent ? "notifications_on" : "alarm"
+                            color: Notifications.silent ? Appearance.m3colors.m3Primary : Appearance.colors.colOnLayer2
+                        }
+
+                        MouseArea {
+                            id: snoozeMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: Notifications.silent = !Notifications.silent
+                        }
                     }
 
-                    SmallBorderedIconButton {
-                        icon: "delete_sweep"
-                        iconSize: 16
+                    Item {
+                        implicitWidth: 28
+                        implicitHeight: 28
                         visible: Notifications.list.length > 0
-                        onClicked: Notifications.list.forEach(n => Notifications.discardNotification(n.notificationId))
                         Layout.alignment: Qt.AlignVCenter
+
+                        Rectangle {
+                            anchors.fill: parent
+                            radius: 6
+                            color: clearMouse.containsMouse ? Appearance.colors.colOnLayer0Hover : "transparent"
+                            Behavior on color { ColorAnimation { duration: 100 } }
+                        }
+
+                        MaterialSymbol {
+                            anchors.centerIn: parent
+                            iconSize: 16
+                            text: "delete_sweep"
+                            color: Appearance.colors.colOnLayer2
+                        }
+
+                        MouseArea {
+                            id: clearMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: Notifications.list.forEach(n => Notifications.discardNotification(n.notificationId))
+                        }
                     }
                 }
             }
@@ -143,10 +182,6 @@ Item {
                     anchors.margins: 4
                     implicitWidth: parent.width
                     popup: false
-
-                    StyledScrollBar {
-                        target: notifList
-                    }
                 }
 
                 StyledText {
