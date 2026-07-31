@@ -3,6 +3,7 @@ import qs.modules.common
 import qs.modules.common.functions
 import QtQuick
 import QtQuick.Layouts
+import Qt5Compat.GraphicalEffects
 import Quickshell
 import Quickshell.Services.Notifications
 
@@ -33,6 +34,14 @@ MouseArea {
 
     property var firstNotif: notificationGroup?.notifications[notificationGroup.notifications.length - 1]
     property bool hasActions: firstNotif?.actions?.length > 0
+
+    property string displayAppName: {
+        var raw = notificationGroup?.appName || firstNotif?.appName || ""
+        var generic = ["notify-send", "dunst", "dunstify", "mako", "swaync", "fnott", "deadd", "notification-daemon", "quickshell"]
+        if (generic.indexOf(raw.toLowerCase()) !== -1 || raw === "")
+            return firstNotif?.summary || raw
+        return raw
+    }
 
     function urgencyAccent() {
         if (!firstNotif) return Appearance.m3colors.m3primary
@@ -127,12 +136,12 @@ MouseArea {
 
         Rectangle {
             x: 3; y: 3
-            width: parent.width
-            height: background.height
-            radius: Appearance.rounding.small
-            color: "transparent"
-            border.width: 1
-            border.color: ColorUtils.transparentize(Appearance.m3colors.m3outlineVariant, 0.85)
+        width: parent.width
+        height: background.height
+        radius: 16
+        color: "transparent"
+        border.width: 1
+        border.color: ColorUtils.transparentize(Appearance.m3colors.m3outlineVariant, 0.6)
         }
         Rectangle {
             x: 2; y: 2
@@ -141,16 +150,16 @@ MouseArea {
             radius: Appearance.rounding.small
             color: "transparent"
             border.width: 1
-            border.color: ColorUtils.transparentize(Appearance.m3colors.m3outlineVariant, 0.8)
+            border.color: ColorUtils.transparentize(Appearance.m3colors.m3outlineVariant, 0.55)
         }
         Rectangle {
             x: 1; y: 1
             width: parent.width
             height: background.height
-            radius: Appearance.rounding.small
+            radius: 16
             color: "transparent"
             border.width: 1
-            border.color: ColorUtils.transparentize(Appearance.m3colors.m3outlineVariant, 0.75)
+            border.color: ColorUtils.transparentize(Appearance.m3colors.m3outlineVariant, 0.5)
         }
     }
 
@@ -159,12 +168,25 @@ MouseArea {
         visible: popup
     }
 
+    DropShadow {
+        anchors.fill: background
+        source: background
+        visible: popup
+        radius: 16
+        samples: 32
+        horizontalOffset: 0
+        verticalOffset: 4
+        color: ColorUtils.transparentize(Appearance.m3colors.m3shadow, 0.45)
+        transparentBorder: true
+        cached: true
+    }
+
     Rectangle {
         id: background
         anchors.left: parent.left
         width: parent.width
         color: popup ? Appearance.colors.colBackgroundSurfaceContainer : Appearance.colors.colLayer2
-        radius: Appearance.rounding.small
+        radius: root.popup ? 16 : Appearance.rounding.small
         anchors.leftMargin: root.xOffset
         border.width: popup ? 1 : 0
         border.color: popup ? ColorUtils.transparentize(Appearance.m3colors.m3outlineVariant, 0.7) : "transparent"
@@ -179,7 +201,7 @@ MouseArea {
 
         clip: true
         implicitHeight: root.popup ? 
-            (popupCard.implicitHeight + 16 + 16 + (multipleNotifications ? 24 : 0) + (progressBar.visible ? 3 : 0)) :
+            (popupCard.implicitHeight + 20 + 20 + (multipleNotifications ? 24 : 0) + (progressBar.visible ? 3 : 0)) :
             root.expanded ? row.implicitHeight + padding * 2 :
             Math.min(80, row.implicitHeight + padding * 2)
 
@@ -292,20 +314,20 @@ MouseArea {
                 anchors.top: parent.top
                 anchors.left: parent.left
                 anchors.right: parent.right
-                anchors.margins: 16
-                anchors.bottomMargin: 16
-                spacing: 8
+                anchors.margins: 20
+                anchors.bottomMargin: 20
+                spacing: 12
 
                 property bool popupHasActions: root.hasActions
 
                 // Header row
                 RowLayout {
-                    spacing: 8
+                    spacing: 12
                     Layout.fillWidth: true
 
                     Item {
-                        implicitWidth: 32
-                        implicitHeight: 32
+                        implicitWidth: 36
+                        implicitHeight: 36
                         Layout.alignment: Qt.AlignTop
 
                         NotificationAppIcon {
@@ -343,7 +365,7 @@ MouseArea {
                                 anchors.left: parent.left
                                 anchors.right: muteBtn.left
                                 anchors.rightMargin: 4
-                                text: (notificationGroup?.appName || popupCard.firstNotif?.appName || "").toUpperCase()
+                                text: root.displayAppName.toUpperCase()
                                 font.pixelSize: Appearance.font.pixelSize.smallest
                                 font.weight: Font.Medium
                                 color: Appearance.colors.colOnSurfaceVariant
@@ -444,7 +466,7 @@ MouseArea {
 
                         StyledText {
                             Layout.fillWidth: true
-                            text: root.notificationCount + " notifications from " + (notificationGroup?.appName || root.firstNotif?.appName || "")
+                            text: root.notificationCount + " notifications from " + root.displayAppName
                             font.pixelSize: Appearance.font.pixelSize.smallest
                             color: root.urgencyAccent()
                             elide: Text.ElideRight
@@ -518,7 +540,7 @@ MouseArea {
                 StyledText {
                     Layout.fillWidth: true
                     text: root.firstNotif?.summary || ""
-                    font.pixelSize: Appearance.font.pixelSize.normal
+                    font.pixelSize: Appearance.font.pixelSize.large
                     font.weight: Font.DemiBold
                     color: Appearance.colors.colOnSurface
                     maximumLineCount: 2
@@ -530,7 +552,7 @@ MouseArea {
                 StyledText {
                     Layout.fillWidth: true
                     text: root.firstNotif?.body || ""
-                    font.pixelSize: Appearance.font.pixelSize.small
+                    font.pixelSize: Appearance.font.pixelSize.normal
                     color: Appearance.colors.colOnSurfaceVariant
                     maximumLineCount: 3
                     elide: Text.ElideRight
@@ -592,7 +614,7 @@ MouseArea {
                 height: 3
                 visible: root.popup && (root.firstNotif?.timeout ?? 0) > 0
                 color: root.urgencyAccent()
-                opacity: 0.2
+                opacity: 0.3
                 radius: height / 2
 
                 Rectangle {
@@ -602,7 +624,7 @@ MouseArea {
                     anchors.bottom: parent.bottom
                     width: progressBar.width
                     color: root.urgencyAccent()
-                    opacity: 0.6
+                    opacity: 0.7
                     radius: height / 2
 
                     NumberAnimation on width {
